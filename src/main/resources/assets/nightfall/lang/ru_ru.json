@@ -42,5 +42,13 @@
   "nightfall.command.details.boss": "Босс: каждые %d ночей · следующий %d",
   "nightfall.command.details.boss_kills": "Убито боссов: %d",
   "nightfall.chat.blood_moon_survived": "Кровавая луна пережита · Регенерация и Поглощение на %d с",
-  "nightfall.command.details.rewards": "Награды: +%.0f%% опыта · лут элит %.0f%%"
+  "nightfall.command.details.rewards": "Награды: +%.0f%% опыта · лут элит %.0f%%",
+  "nightfall.command.details.profile": "Профиль: %s",
+  "nightfall.command.profile.list": "Профили: %s · активный: %s",
+  "nightfall.command.profile.applied": "Профиль применён: %s",
+  "nightfall.command.profile.unknown": "Неизвестный профиль: %s",
+  "nightfall.profile.chill": "Спокойный",
+  "nightfall.profile.normal": "Обычный",
+  "nightfall.profile.hardcore": "Хардкор",
+  "nightfall.profile.custom": "Свой"
 }

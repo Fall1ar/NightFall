@@ -42,5 +42,13 @@
   "nightfall.command.details.boss": "Boss night: every %d nights · next %d",
   "nightfall.command.details.boss_kills": "Bosses slain: %d",
   "nightfall.chat.blood_moon_survived": "Blood Moon survived · Regeneration and Absorption for %d s",
-  "nightfall.command.details.rewards": "Rewards: +%.0f%% XP · elite loot %.0f%%"
+  "nightfall.command.details.rewards": "Rewards: +%.0f%% XP · elite loot %.0f%%",
+  "nightfall.command.details.profile": "Profile: %s",
+  "nightfall.command.profile.list": "Profiles: %s · active: %s",
+  "nightfall.command.profile.applied": "Profile applied: %s",
+  "nightfall.command.profile.unknown": "Unknown profile: %s",
+  "nightfall.profile.chill": "Chill",
+  "nightfall.profile.normal": "Normal",
+  "nightfall.profile.hardcore": "Hardcore",
+  "nightfall.profile.custom": "Custom"
 }

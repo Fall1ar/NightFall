@@ -42,5 +42,13 @@
   "nightfall.command.details.boss": "Босс: әр %d түн сайын · келесі %d",
   "nightfall.command.details.boss_kills": "Өлтірілген босстар: %d",
   "nightfall.chat.blood_moon_survived": "Қанды айдан аман қалдыңыз · Регенерация және Сіңіру %d сек",
-  "nightfall.command.details.rewards": "Сыйлықтар: +%.0f%% тәжірибе · элита луты %.0f%%"
+  "nightfall.command.details.rewards": "Сыйлықтар: +%.0f%% тәжірибе · элита луты %.0f%%",
+  "nightfall.command.details.profile": "Профиль: %s",
+  "nightfall.command.profile.list": "Профильдер: %s · белсенді: %s",
+  "nightfall.command.profile.applied": "Профиль қолданылды: %s",
+  "nightfall.command.profile.unknown": "Белгісіз профиль: %s",
+  "nightfall.profile.chill": "Жайлы",
+  "nightfall.profile.normal": "Қалыпты",
+  "nightfall.profile.hardcore": "Хардкор",
+  "nightfall.profile.custom": "Жеке"
 }

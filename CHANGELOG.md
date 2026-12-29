@@ -2,6 +2,15 @@
 
 All notable changes to Nightfall are documented here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses [Semantic Versioning](https://semver.org/).
 
+## [1.4.0] - 2026-12-30
+### Added
+- Difficulty profiles: named presets of the curve and caps (`hpPerNight`, `hpCap`, `damagePerNight`, `damageCap`, `speedPerNight`, `speedCap`), `eliteChance` and `bloodMoonSpawnMultiplier`.
+  - Built-in presets `chill`, `normal` (matches the previous defaults) and `hardcore`, plus any custom presets added under `profiles` in the config.
+  - `/nightprofile <name>` applies a preset to the live values, validates and saves the config; `/nightprofile` with no argument lists the profiles and the active one.
+  - `defaultProfile` in the config decides which preset a freshly created config starts with.
+  - `/nightinfo details` now shows the active profile, reported as `custom` when the live values match no preset.
+- Profile names, command feedback and the details line localized in all 43 bundled languages.
+- Unit tests for preset detection, applying presets, custom detection, validation of the profiles map and deep copies.
 ## [1.3.0] - 2026-12-30
 
 ### Added

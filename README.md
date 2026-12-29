@@ -19,6 +19,7 @@ Nightfall is a lightweight, server-side Fabric mod for Minecraft Java Edition 26
 - **Night modifiers**: one random theme per night (Fog, Darkness, Swift, Swarm, Armored) picked deterministically from the night number, announced at sunset.
 - **Boss night** every 25 nights: a named mini-boss with its own boss bar rises near every player, drops a trophy and grants its killer a small permanent max health bonus.
 - **Rewards that scale**: extra XP from night kills, bonus loot from elites and a short survivor buff after a blood moon.
+- **Difficulty profiles**: switch the whole curve with one command — `/nightprofile chill`, `normal` or `hardcore` — or edit the presets in the config.
 - **Per-player boss bar** showing the current night and how much of it is left.
 - **Minimal chat messages** at sunset, with a warning the night before a blood moon.
 - **Localized in 43 languages**: chat, boss bar and command feedback follow each player's Minecraft language setting, with English fallback. The client does not need the mod installed.
@@ -68,6 +69,15 @@ Examples: night 1 gives +0.5 HP, +0.25 damage and +0.5% speed; night 10 gives +5
 
 Blood moon nights never get a modifier, so the two events cannot stack. `allowedModifiers` limits the pool (empty means all five), and `modifiersEnabled: false` turns modifiers off. Fog and darkness visuals are drawn by the client part of the mod; vanilla clients still get the gameplay effect of `darkness` from the server but see no fog.
 
+**Difficulty profiles**: a profile is a saved preset of `hpPerNight`, `hpCap`, `damagePerNight`, `damageCap`, `speedPerNight`, `speedCap`, `eliteChance` and `bloodMoonSpawnMultiplier`. Three come built in:
+
+| Profile | HP / night (cap) | Damage / night (cap) | Speed / night (cap) | Elite chance | Blood moon spawns |
+|---|---|---|---|---|---|
+| `chill` | 0.25 (10) | 0.1 (2) | 0.0025 (0.08) | 0.08 | 1.0x |
+| `normal` (default) | 0.5 (20) | 0.25 (4) | 0.005 (0.15) | 0.15 | 2.0x |
+| `hardcore` | 0.75 (40) | 0.4 (8) | 0.0075 (0.25) | 0.25 | 3.0x |
+
+`/nightprofile <name>` copies the preset into the live config values and saves the file; `/nightprofile` with no argument lists the available profiles and the active one. `/nightinfo details` shows the active profile, which reads `custom` once the live values no longer match any preset. Add your own presets under `profiles` in the config, and set `defaultProfile` to the preset a brand-new world starts with.
 **Boss bar**: shows the night number and progress through the night, colored purple for a normal night, yellow for an elite night and red for a blood moon.
 
 ## Commands
@@ -80,6 +90,7 @@ Blood moon nights never get a modifier, so the two events cannot stack. `allowed
 | `/nightset <n>` | Set the night number | Configurable, default level 2 |
 | `/nightadd <n>` | Add nights to the counter | Configurable, default level 2 |
 | `/nightreload` | Reload `config/nightfall.json` | Configurable, default level 2 |
+| `/nightprofile [<name>]` | Apply a difficulty profile, or list the profiles and the active one | Configurable, default level 2 |
 
 The required permission level for administrative commands is set by `commandPermissionLevel` (0–4) and takes effect after `/nightreload`.
 
@@ -133,7 +144,40 @@ The required permission level for administrative commands is set by `commandPerm
     "minecraft:ender_dragon",
     "minecraft:wither"
   ],
-  "commandPermissionLevel": 2
+  "commandPermissionLevel": 2,
+  "defaultProfile": "normal",
+  "profiles": {
+    "chill": {
+      "hpPerNight": 0.25,
+      "hpCap": 10.0,
+      "damagePerNight": 0.1,
+      "damageCap": 2.0,
+      "speedPerNight": 0.0025,
+      "speedCap": 0.08,
+      "eliteChance": 0.08,
+      "bloodMoonSpawnMultiplier": 1.0
+    },
+    "normal": {
+      "hpPerNight": 0.5,
+      "hpCap": 20.0,
+      "damagePerNight": 0.25,
+      "damageCap": 4.0,
+      "speedPerNight": 0.005,
+      "speedCap": 0.15,
+      "eliteChance": 0.15,
+      "bloodMoonSpawnMultiplier": 2.0
+    },
+    "hardcore": {
+      "hpPerNight": 0.75,
+      "hpCap": 40.0,
+      "damagePerNight": 0.4,
+      "damageCap": 8.0,
+      "speedPerNight": 0.0075,
+      "speedCap": 0.25,
+      "eliteChance": 0.25,
+      "bloodMoonSpawnMultiplier": 3.0
+    }
+  }
 }
 ```
 
@@ -148,6 +192,8 @@ The required permission level for administrative commands is set by `commandPerm
 - `allowedModifiers`: modifier ids that may be picked (`fog`, `darkness`, `swift`, `swarm`, `armored`); an empty list allows all of them.
 - `language`: `"auto"` follows each player's Minecraft language. Set a language code such as `"en_us"` to force one language for all server-side messages and entity nameplates.
 - `excludedEntities`: entity ids that never receive bonuses or elite status. The Ender Dragon and Wither are always excluded in code as well.
+- `defaultProfile`: profile applied when the config file is first created (default `normal`). Changing it later does not touch existing values; use `/nightprofile` for that.
+- `profiles`: named presets used by `/nightprofile`. The three built-in names are always available even if you remove them from the file; keys are lowercased, and out-of-range values are clamped like the main options.
 
 ## Languages
 

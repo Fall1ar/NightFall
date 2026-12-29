@@ -42,5 +42,13 @@
   "nightfall.command.details.boss": "Boss: alle %d Nächte · nächste %d",
   "nightfall.command.details.boss_kills": "Besiegte Bosse: %d",
   "nightfall.chat.blood_moon_survived": "Blutmond überlebt · Regeneration und Absorption für %d s",
-  "nightfall.command.details.rewards": "Belohnungen: +%.0f%% XP · Elite-Beute %.0f%%"
+  "nightfall.command.details.rewards": "Belohnungen: +%.0f%% XP · Elite-Beute %.0f%%",
+  "nightfall.command.details.profile": "Profil: %s",
+  "nightfall.command.profile.list": "Profile: %s · aktiv: %s",
+  "nightfall.command.profile.applied": "Profil angewendet: %s",
+  "nightfall.command.profile.unknown": "Unbekanntes Profil: %s",
+  "nightfall.profile.chill": "Gemütlich",
+  "nightfall.profile.normal": "Normal",
+  "nightfall.profile.hardcore": "Hardcore",
+  "nightfall.profile.custom": "Benutzerdefiniert"
 }

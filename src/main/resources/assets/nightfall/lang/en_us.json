@@ -21,6 +21,7 @@
   "nightfall.command.info.disabled": "disabled",
   "nightfall.command.details.header": "Night %d · survived %d",
   "nightfall.command.details.bonuses": "+%.1f HP · +%.2f DMG · +%.1f%% SPD",
+  "nightfall.command.details.profile": "Profile: %s",
   "nightfall.command.details.rewards": "Rewards: +%.0f%% XP · elite loot %.0f%%",
   "nightfall.command.details.elite": "Elite: every %d nights · next %d",
   "nightfall.command.details.blood_moon": "Blood Moon: every %d nights · next %d",
@@ -34,6 +35,9 @@
   "nightfall.command.set.next": "Next night set to %d",
   "nightfall.command.add": "Added %d nights · now %d",
   "nightfall.command.reload": "Config reloaded",
+  "nightfall.command.profile.list": "Profiles: %s · active: %s",
+  "nightfall.command.profile.applied": "Profile applied: %s",
+  "nightfall.command.profile.unknown": "Unknown profile: %s",
   "nightfall.modifier.fog": "Fog",
   "nightfall.modifier.darkness": "Darkness",
   "nightfall.modifier.swift": "Swift",
@@ -42,5 +46,9 @@
   "nightfall.chat.modifier": "Modifier: %s",
   "nightfall.command.info.modifier": "Modifier: %s",
   "nightfall.command.details.modifier": "Modifier: %s",
-  "nightfall.command.details.modifier_none": "Modifier: none"
+  "nightfall.command.details.modifier_none": "Modifier: none",
+  "nightfall.profile.chill": "Chill",
+  "nightfall.profile.normal": "Normal",
+  "nightfall.profile.hardcore": "Hardcore",
+  "nightfall.profile.custom": "Custom"
 }

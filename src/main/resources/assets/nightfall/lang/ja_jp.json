@@ -42,5 +42,13 @@
   "nightfall.command.details.boss": "ボス：%d夜ごと · 次回 %d",
   "nightfall.command.details.boss_kills": "討伐したボス：%d",
   "nightfall.chat.blood_moon_survived": "ブラッドムーンを生き延びた · 再生と吸収 %d秒",
-  "nightfall.command.details.rewards": "報酬：XP +%.0f%% · エリートドロップ %.0f%%"
+  "nightfall.command.details.rewards": "報酬：XP +%.0f%% · エリートドロップ %.0f%%",
+  "nightfall.command.details.profile": "プロファイル：%s",
+  "nightfall.command.profile.list": "プロファイル：%s · 現在：%s",
+  "nightfall.command.profile.applied": "プロファイルを適用：%s",
+  "nightfall.command.profile.unknown": "不明なプロファイル：%s",
+  "nightfall.profile.chill": "のんびり",
+  "nightfall.profile.normal": "ノーマル",
+  "nightfall.profile.hardcore": "ハードコア",
+  "nightfall.profile.custom": "カスタム"
 }

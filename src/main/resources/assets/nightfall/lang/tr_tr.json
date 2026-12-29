@@ -42,5 +42,13 @@
   "nightfall.command.details.boss": "Boss: her %d gecede · sonraki %d",
   "nightfall.command.details.boss_kills": "Yenilen bosslar: %d",
   "nightfall.chat.blood_moon_survived": "Kanlı Ay atlatıldı · %d sn Rejenerasyon ve Emilim",
-  "nightfall.command.details.rewards": "Ödüller: +%.0f%% XP · seçkin ganimeti %.0f%%"
+  "nightfall.command.details.rewards": "Ödüller: +%.0f%% XP · seçkin ganimeti %.0f%%",
+  "nightfall.command.details.profile": "Profil: %s",
+  "nightfall.command.profile.list": "Profiller: %s · etkin: %s",
+  "nightfall.command.profile.applied": "Profil uygulandı: %s",
+  "nightfall.command.profile.unknown": "Bilinmeyen profil: %s",
+  "nightfall.profile.chill": "Rahat",
+  "nightfall.profile.normal": "Normal",
+  "nightfall.profile.hardcore": "Zorlu",
+  "nightfall.profile.custom": "Özel"
 }

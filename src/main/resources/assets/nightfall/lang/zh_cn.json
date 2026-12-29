@@ -42,5 +42,13 @@
   "nightfall.command.details.boss": "首领：每 %d 夜 · 下一次 %d",
   "nightfall.command.details.boss_kills": "已击败首领：%d",
   "nightfall.chat.blood_moon_survived": "度过血月 · 生命恢复与伤害吸收 %d 秒",
-  "nightfall.command.details.rewards": "奖励：+%.0f%% 经验 · 精英战利品 %.0f%%"
+  "nightfall.command.details.rewards": "奖励：+%.0f%% 经验 · 精英战利品 %.0f%%",
+  "nightfall.command.details.profile": "配置：%s",
+  "nightfall.command.profile.list": "配置：%s · 当前：%s",
+  "nightfall.command.profile.applied": "已应用配置：%s",
+  "nightfall.command.profile.unknown": "未知配置：%s",
+  "nightfall.profile.chill": "休闲",
+  "nightfall.profile.normal": "普通",
+  "nightfall.profile.hardcore": "硬核",
+  "nightfall.profile.custom": "自定义"
 }

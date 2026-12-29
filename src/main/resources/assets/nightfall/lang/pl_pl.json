@@ -42,5 +42,13 @@
   "nightfall.command.details.boss": "Boss: co %d nocy · następny %d",
   "nightfall.command.details.boss_kills": "Pokonani bossowie: %d",
   "nightfall.chat.blood_moon_survived": "Krwawy Księżyc przetrwany · Regeneracja i Pochłanianie przez %d s",
-  "nightfall.command.details.rewards": "Nagrody: +%.0f%% XP · łup elit %.0f%%"
+  "nightfall.command.details.rewards": "Nagrody: +%.0f%% XP · łup elit %.0f%%",
+  "nightfall.command.details.profile": "Profil: %s",
+  "nightfall.command.profile.list": "Profile: %s · aktywny: %s",
+  "nightfall.command.profile.applied": "Profil zastosowany: %s",
+  "nightfall.command.profile.unknown": "Nieznany profil: %s",
+  "nightfall.profile.chill": "Spokojny",
+  "nightfall.profile.normal": "Normalny",
+  "nightfall.profile.hardcore": "Hardcore",
+  "nightfall.profile.custom": "Własny"
 }

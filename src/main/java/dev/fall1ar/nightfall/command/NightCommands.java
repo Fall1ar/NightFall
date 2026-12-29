@@ -6,6 +6,7 @@ import dev.fall1ar.nightfall.NightfallConfig;
 import dev.fall1ar.nightfall.NightfallMod;
 import dev.fall1ar.nightfall.NightfallState;
 import dev.fall1ar.nightfall.NightModifier;
+import dev.fall1ar.nightfall.Profiles;
 import dev.fall1ar.nightfall.i18n.Messages;
 import dev.fall1ar.nightfall.i18n.PlayerLanguage;
 import com.mojang.serialization.MapCodec;
@@ -14,6 +15,7 @@ import net.minecraft.commands.CommandPermissionLevels;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
 import net.minecraft.commands.arguments.IntegerArgument;
+import net.minecraft.commands.arguments.StringArgument;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.permissions.PermissionCheck;
@@ -22,6 +24,7 @@ import net.minecraft.server.permissions.PermissionSet;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Locale;
 
 /**
  * Mod commands:
@@ -30,7 +33,8 @@ import java.util.List;
  *     <li>{@code /nightreset} — operators (configurable permission level);</li>
  *     <li>{@code /nightset <n>} — operators;</li>
  *     <li>{@code /nightadd <n>} — operators;</li>
- *     <li>{@code /nightreload} — operators.</li>
+ *     <li>{@code /nightreload} — operators;</li>
+ *     <li>{@code /nightprofile [name]} — operators.</li>
  * </ul>
  */
 public final class NightCommands {
@@ -60,6 +64,21 @@ public final class NightCommands {
             dispatcher.register(Commands.literal("nightreload")
                     .requires(admin)
                     .executes(context -> reload(context.getSource())));
+            dispatcher.register(Commands.literal("nightprofile")
+                    .requires(admin)
+                    .executes(context -> profileList(context.getSource()))
+                    .then(Commands.argument("profile", StringArgument.word())
+                            .suggests((context, builder) -> {
+                                String remaining = builder.getRemaining().toLowerCase(Locale.ROOT);
+                                for (String name : NightfallMod.config().profiles.keySet()) {
+                                    if (name.startsWith(remaining)) {
+                                        builder.suggest(name);
+                                    }
+                                }
+                                return builder.buildFuture();
+                            })
+                            .executes(context -> profileApply(context.getSource(),
+                                    StringArgument.getString(context, "profile")))));
         });
     }
 
@@ -142,6 +161,8 @@ public final class NightCommands {
         }
         lines.add(header);
         lines.add(Messages.format(language, "nightfall.command.details.bonuses", hp, damage, speed));
+        lines.add(Messages.format(language, "nightfall.command.details.profile",
+                Messages.format(language, Profiles.translationKey(Profiles.activeProfile(cfg)))));
         NightModifier modifier = NightModifier.forNightOrNull(nightNumber, cfg);
         if (modifier != null) {
             lines.add(Messages.format(language, "nightfall.command.details.modifier",
@@ -221,6 +242,38 @@ public final class NightCommands {
         NightfallConfig cfg = NightfallMod.config();
         String language = PlayerLanguage.forSource(source, cfg);
         String text = Messages.format(language, "nightfall.command.add", amount, target);
+        source.sendSuccess(() -> Component.literal(text), true);
+        return 1;
+    }
+
+    private static int profileList(CommandSourceStack source) {
+        NightfallConfig cfg = NightfallMod.config();
+        String language = PlayerLanguage.forSource(source, cfg);
+        List<String> names = new ArrayList<>();
+        for (String name : cfg.profiles.keySet()) {
+            names.add(Messages.format(language, Profiles.translationKey(name)));
+        }
+        String active = Profiles.activeProfile(cfg);
+        String text = Messages.format(language, "nightfall.command.profile.list",
+                String.join(", ", names), Messages.format(language, Profiles.translationKey(active)));
+        source.sendSuccess(() -> Component.literal(text), false);
+        return 1;
+    }
+
+    private static int profileApply(CommandSourceStack source, String name) {
+        NightfallConfig cfg = NightfallMod.config();
+        String language = PlayerLanguage.forSource(source, cfg);
+        Profiles.Profile profile = Profiles.byName(cfg, name);
+        if (profile == null) {
+            String text = Messages.format(language, "nightfall.command.profile.unknown", name);
+            source.sendFailure(Component.literal(text));
+            return 0;
+        }
+        Profiles.apply(cfg, profile);
+        cfg.validate();
+        cfg.save();
+        String display = Messages.format(language, Profiles.translationKey(Profiles.normalizeName(name)));
+        String text = Messages.format(language, "nightfall.command.profile.applied", display);
         source.sendSuccess(() -> Component.literal(text), true);
         return 1;
     }

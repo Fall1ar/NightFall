@@ -42,5 +42,13 @@
   "nightfall.command.details.boss": "Boss: har %d kechada · keyingi %d",
   "nightfall.command.details.boss_kills": "O'ldirilgan bosslar: %d",
   "nightfall.chat.blood_moon_survived": "Qonli oydan omon qoldingiz · Regeneratsiya va Yutish %d soniya",
-  "nightfall.command.details.rewards": "Mukofotlar: +%.0f%% tajriba · elita luti %.0f%%"
+  "nightfall.command.details.rewards": "Mukofotlar: +%.0f%% tajriba · elita luti %.0f%%",
+  "nightfall.command.details.profile": "Profil: %s",
+  "nightfall.command.profile.list": "Profillar: %s · faol: %s",
+  "nightfall.command.profile.applied": "Profil qo'llandi: %s",
+  "nightfall.command.profile.unknown": "Noma'lum profil: %s",
+  "nightfall.profile.chill": "Xotirjam",
+  "nightfall.profile.normal": "Oddiy",
+  "nightfall.profile.hardcore": "Hardkor",
+  "nightfall.profile.custom": "Maxsus"
 }

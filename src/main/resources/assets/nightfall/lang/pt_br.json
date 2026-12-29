@@ -42,5 +42,13 @@
   "nightfall.command.details.boss": "Chefe: a cada %d noites · próximo %d",
   "nightfall.command.details.boss_kills": "Chefes derrotados: %d",
   "nightfall.chat.blood_moon_survived": "Lua de Sangue sobrevivida · Regeneração e Absorção por %d s",
-  "nightfall.command.details.rewards": "Recompensas: +%.0f%% XP · saque de elite %.0f%%"
+  "nightfall.command.details.rewards": "Recompensas: +%.0f%% XP · saque de elite %.0f%%",
+  "nightfall.command.details.profile": "Perfil: %s",
+  "nightfall.command.profile.list": "Perfis: %s · ativo: %s",
+  "nightfall.command.profile.applied": "Perfil aplicado: %s",
+  "nightfall.command.profile.unknown": "Perfil desconhecido: %s",
+  "nightfall.profile.chill": "Tranquilo",
+  "nightfall.profile.normal": "Normal",
+  "nightfall.profile.hardcore": "Hardcore",
+  "nightfall.profile.custom": "Personalizado"
 }

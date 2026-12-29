@@ -11,9 +11,11 @@ import java.io.Writer;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.ArrayList;
+import java.util.LinkedHashMap;
 import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Locale;
+import java.util.Map;
 
 /**
  * Mod settings stored in {@code config/nightfall.json}.
@@ -117,6 +119,13 @@ public final class NightfallConfig {
             "minecraft:wither"
     ));
 
+    /**
+     * Difficulty profiles: presets of the curve, caps, elite chance and blood
+     * moon spawn multiplier, applied with {@code /nightprofile <name>}.
+     */
+    public String defaultProfile = Profiles.NORMAL;
+    public Map<String, Profiles.Profile> profiles = Profiles.defaults();
+
     /** Vanilla permission level required for administrative commands (0-4, 2 = gamemasters/ops). */
     public int commandPermissionLevel = 2;
 
@@ -125,6 +134,7 @@ public final class NightfallConfig {
         if (!Files.exists(path)) {
             NightfallConfig config = new NightfallConfig();
             config.validate();
+            config.applyDefaultProfile();
             config.save(path);
             return config;
         }
@@ -213,6 +223,52 @@ public final class NightfallConfig {
             }
         }
         allowedModifiers = new ArrayList<>(allowed);
+
+        LinkedHashMap<String, Profiles.Profile> normalizedProfiles = new LinkedHashMap<>();
+        if (profiles != null) {
+            for (Map.Entry<String, Profiles.Profile> entry : profiles.entrySet()) {
+                if (entry.getKey() == null || entry.getValue() == null) {
+                    continue;
+                }
+                String key = Profiles.normalizeName(entry.getKey());
+                if (key.isEmpty()) {
+                    continue;
+                }
+                Profiles.Profile profile = entry.getValue();
+                profile.hpPerNight = Math.max(0.0, profile.hpPerNight);
+                profile.hpCap = Math.max(0.0, profile.hpCap);
+                profile.damagePerNight = Math.max(0.0, profile.damagePerNight);
+                profile.damageCap = Math.max(0.0, profile.damageCap);
+                profile.speedPerNight = Math.max(0.0, profile.speedPerNight);
+                profile.speedCap = Math.max(0.0, profile.speedCap);
+                profile.eliteChance = clamp(profile.eliteChance, 0.0, 1.0);
+                profile.bloodMoonSpawnMultiplier = clamp(profile.bloodMoonSpawnMultiplier, 0.0, 10.0);
+                normalizedProfiles.put(key, profile);
+            }
+        }
+        for (Map.Entry<String, Profiles.Profile> entry : Profiles.defaults().entrySet()) {
+            normalizedProfiles.putIfAbsent(entry.getKey(), entry.getValue());
+        }
+        profiles = normalizedProfiles;
+        defaultProfile = Profiles.normalizeName(defaultProfile);
+        if (!profiles.containsKey(defaultProfile)) {
+            defaultProfile = profiles.containsKey(Profiles.NORMAL)
+                    ? Profiles.NORMAL
+                    : profiles.keySet().iterator().next();
+        }
+    }
+
+    /** Applies the configured default profile to the main values (used for a new config). */
+    public void applyDefaultProfile() {
+        Profiles.Profile profile = profiles == null ? null : profiles.get(defaultProfile);
+        if (profile != null) {
+            Profiles.apply(this, profile);
+        }
+    }
+
+    /** Writes the current values back to {@code config/nightfall.json}. */
+    public void save() {
+        save(FabricLoader.getInstance().getConfigDir().resolve(FILE_NAME));
     }
 
     /** Copies all values from {@code other} into this instance (used by /nightreload). */
@@ -258,6 +314,15 @@ public final class NightfallConfig {
         this.particlesEnabled = other.particlesEnabled;
         this.language = other.language;
         this.excludedEntities = new ArrayList<>(other.excludedEntities);
+        this.defaultProfile = other.defaultProfile;
+        this.profiles = new LinkedHashMap<>();
+        if (other.profiles != null) {
+            for (Map.Entry<String, Profiles.Profile> entry : other.profiles.entrySet()) {
+                if (entry.getKey() != null && entry.getValue() != null) {
+                    this.profiles.put(entry.getKey(), entry.getValue().copy());
+                }
+            }
+        }
         this.commandPermissionLevel = other.commandPermissionLevel;
     }
 
