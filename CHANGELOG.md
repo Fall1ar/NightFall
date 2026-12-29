@@ -2,6 +2,17 @@
 
 All notable changes to Nightfall are documented here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses [Semantic Versioning](https://semver.org/).
 
+## [1.7.0] - 2026-12-30
+
+### Added
+
+- Support matrix in the README (Minecraft version × loader × status) covering Fabric 26.4.1, NeoForge 26.4.1 and the 1.21.1 Fabric/NeoForge options.
+- `docs/PORTING.md`: what is loader-agnostic, what a NeoForge 26.4.1 port needs, what a 1.21.1 backport needs, and the exact blockers.
+
+### Notes
+
+- No NeoForge or 1.21.1 build is shipped in this release. NeoForge 26.4.1 exists only as beta builds (26.4.1.0-beta – 26.4.1.7-beta), the repository has no NeoForge toolchain, and a 1.21.1 backport is a source fork against a different Java version and API surface. Issue #13 stays open until a port compiles and passes tests for that loader and version.
+
 ## [1.6.0] - 2026-12-30
 
 ### Added

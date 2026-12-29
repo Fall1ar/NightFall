@@ -210,6 +210,15 @@ Regional variants map to the closest bundled language (for example `en_gb` → `
 
 ## Compatibility
 
+| Minecraft | Loader | Status |
+|---|---|---|
+| 26.4.1 | Fabric | Supported (Nightfall 1.0.0 – 1.7.0, Java 25) |
+| 26.4.1 | NeoForge | Not built — NeoForge 26.4.1 is beta-only and no NeoForge project exists yet |
+| 1.21.1 | Fabric | Not built — needs a separate source set against the 1.21.1 API |
+| 1.21.1 | NeoForge | Not built — depends on both rows above |
+
+See [docs/PORTING.md](docs/PORTING.md) for what each port needs and what blocks it.
+
 - Affects any hostile mob that uses standard attack damage and movement speed attributes, including modded mobs.
 - Never affects passive mobs or bosses; add modded bosses to `excludedEntities`.
 - Works in multiplayer; state is stored per world and messages are per player.
@@ -246,6 +255,7 @@ Java 25 is required.
 ## Documentation
 
 - [docs/API.md](docs/API.md) — public state API
+- [docs/PORTING.md](docs/PORTING.md) — loader and Minecraft version support, porting notes
 - [CHANGELOG.md](CHANGELOG.md) — version history
 - [CONTRIBUTING.md](CONTRIBUTING.md) — how to contribute
 
