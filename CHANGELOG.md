@@ -2,6 +2,12 @@
 
 All notable changes to Nightfall are documented here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses [Semantic Versioning](https://semver.org/).
 
+## [1.0.1] - 2026-12-29
+
+### Added
+
+- Minimalist mod icon: a crescent moon and a single small star on a dark night sky, shown in the mod list.
+
 ## [1.0.0] - 2026-12-29
 
 First stable release.

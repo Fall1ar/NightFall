@@ -1,6 +1,6 @@
 # Nightfall — Publishing and Monetization Notes
 
-These notes describe how the mod can be distributed and monetized. Nightfall 1.0.0 is published as a GitHub release only; CurseForge and Modrinth pages have not been created.
+These notes describe how the mod can be distributed and monetized. Nightfall 1.0.1 is published as a GitHub release only; CurseForge and Modrinth pages have not been created.
 
 ## 1. Platforms
 
@@ -27,7 +27,7 @@ These notes describe how the mod can be distributed and monetized. Nightfall 1.0
 ## 2. Publishing plan
 
 1. License: MIT for the code (already in `LICENSE`).
-2. Build the jar: `./gradlew build` → `build/libs/nightfall-1.0.0.jar`.
+2. Build the jar: `./gradlew build` → `build/libs/nightfall-1.0.1.jar`.
 3. Create a CurseForge project (category Mods → Gameplay/Utility, versions 26.4.1, loader Fabric).
 4. Create a Modrinth project (same versions, tags `fabric`, `utility`).
 5. Description: 3 paragraphs + feature list + screenshot + short GIF/video.
