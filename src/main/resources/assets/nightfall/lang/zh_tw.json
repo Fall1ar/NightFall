@@ -50,5 +50,9 @@
   "nightfall.profile.chill": "休閒",
   "nightfall.profile.normal": "普通",
   "nightfall.profile.hardcore": "硬核",
-  "nightfall.profile.custom": "自訂"
+  "nightfall.profile.custom": "自訂",
+  "nightfall.chat.new_record": "新紀錄：已生存 %d 個夜晚！",
+  "nightfall.command.details.record": "紀錄：%d 個夜晚",
+  "nightfall.command.info.record": "紀錄：%d",
+  "nightfall.command.reset_record": "夜晚紀錄已清除"
 }

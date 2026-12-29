@@ -50,5 +50,9 @@
   "nightfall.profile.chill": "여유",
   "nightfall.profile.normal": "보통",
   "nightfall.profile.hardcore": "하드코어",
-  "nightfall.profile.custom": "사용자 지정"
+  "nightfall.profile.custom": "사용자 지정",
+  "nightfall.chat.new_record": "신기록: %d일 밤 생존!",
+  "nightfall.command.details.record": "기록: %d일 밤",
+  "nightfall.command.info.record": "기록: %d",
+  "nightfall.command.reset_record": "밤 기록이 초기화되었습니다"
 }

@@ -30,7 +30,7 @@ import java.util.Locale;
  * Mod commands:
  * <ul>
  *     <li>{@code /nightinfo [details]} — everyone;</li>
- *     <li>{@code /nightreset} — operators (configurable permission level);</li>
+ *     <li>{@code /nightreset [record]} — operators (configurable permission level);</li>
  *     <li>{@code /nightset <n>} — operators;</li>
  *     <li>{@code /nightadd <n>} — operators;</li>
  *     <li>{@code /nightreload} — operators;</li>
@@ -50,7 +50,9 @@ public final class NightCommands {
             PermissionProviderCheck<CommandSourceStack> admin = adminRequirement();
             dispatcher.register(Commands.literal("nightreset")
                     .requires(admin)
-                    .executes(context -> reset(context.getSource())));
+                    .executes(context -> reset(context.getSource()))
+                    .then(Commands.literal("record")
+                            .executes(context -> resetRecord(context.getSource()))));
             dispatcher.register(Commands.literal("nightset")
                     .requires(admin)
                     .then(Commands.argument("n", IntegerArgument.integer(1, 1_000_000))
@@ -145,6 +147,9 @@ public final class NightCommands {
                 text = Messages.format(language, "nightfall.command.info.day",
                         state.getNight(), nightNumber, hp, damage, speed);
             }
+            if (state.getBestNight() > 0) {
+                text = text + " · " + Messages.format(language, "nightfall.command.info.record", state.getBestNight());
+            }
             if (!cfg.enabled) {
                 text = text + " · " + Messages.format(language, "nightfall.command.info.disabled");
             }
@@ -161,6 +166,7 @@ public final class NightCommands {
         }
         lines.add(header);
         lines.add(Messages.format(language, "nightfall.command.details.bonuses", hp, damage, speed));
+        lines.add(Messages.format(language, "nightfall.command.details.record", state.getBestNight()));
         lines.add(Messages.format(language, "nightfall.command.details.profile",
                 Messages.format(language, Profiles.translationKey(Profiles.activeProfile(cfg)))));
         NightModifier modifier = NightModifier.forNightOrNull(nightNumber, cfg);
@@ -213,6 +219,17 @@ public final class NightCommands {
         NightfallConfig cfg = NightfallMod.config();
         String language = PlayerLanguage.forSource(source, cfg);
         String text = Messages.format(language, "nightfall.command.reset");
+        source.sendSuccess(() -> Component.literal(text), true);
+        return 1;
+    }
+
+    private static int resetRecord(CommandSourceStack source) {
+        MinecraftServer server = source.getServer();
+        NightfallState state = NightfallState.get(server);
+        state.resetRecord();
+        NightfallConfig cfg = NightfallMod.config();
+        String language = PlayerLanguage.forSource(source, cfg);
+        String text = Messages.format(language, "nightfall.command.reset_record");
         source.sendSuccess(() -> Component.literal(text), true);
         return 1;
     }

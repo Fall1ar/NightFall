@@ -50,5 +50,9 @@
   "nightfall.profile.chill": "Спакойны",
   "nightfall.profile.normal": "Звычайны",
   "nightfall.profile.hardcore": "Хардкор",
-  "nightfall.profile.custom": "Уласны"
+  "nightfall.profile.custom": "Уласны",
+  "nightfall.chat.new_record": "Новы рэкорд: перажыта начэй — %d!",
+  "nightfall.command.details.record": "Рэкорд: %d начэй",
+  "nightfall.command.info.record": "Рэкорд: %d",
+  "nightfall.command.reset_record": "Рэкорд начэй скінуты"
 }

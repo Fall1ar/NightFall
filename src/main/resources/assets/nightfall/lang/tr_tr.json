@@ -50,5 +50,9 @@
   "nightfall.profile.chill": "Rahat",
   "nightfall.profile.normal": "Normal",
   "nightfall.profile.hardcore": "Zorlu",
-  "nightfall.profile.custom": "Özel"
+  "nightfall.profile.custom": "Özel",
+  "nightfall.chat.new_record": "Yeni rekor: %d gece hayatta kaldınız!",
+  "nightfall.command.details.record": "Rekor: %d gece",
+  "nightfall.command.info.record": "Rekor: %d",
+  "nightfall.command.reset_record": "Gece rekoru silindi"
 }

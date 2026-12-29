@@ -30,7 +30,8 @@ public final class NightfallApi {
             double damageBonus,
             double speedBonus,
             String modifier,
-            int bossKills
+            int bossKills,
+            int bestNight
     ) {
     }
 
@@ -55,7 +56,8 @@ public final class NightfallApi {
                 DifficultyCurve.damageBonus(currentNight, cfg),
                 DifficultyCurve.speedBonus(currentNight, cfg),
                 modifier == null ? "" : modifier.id(),
-                state.getBossKills()
+                state.getBossKills(),
+                state.getBestNight()
         );
     }
 
@@ -88,6 +90,11 @@ public final class NightfallApi {
     /** Number of bosses slain in this world. */
     public static int getBossKills(MinecraftServer server) {
         return NightfallState.get(server).getBossKills();
+    }
+
+    /** Highest night counter this world has ever reached (world record). */
+    public static int getBestNight(MinecraftServer server) {
+        return NightfallState.get(server).getBestNight();
     }
 
     /** Night modifier id for a night ({@code ""} when none applies). */

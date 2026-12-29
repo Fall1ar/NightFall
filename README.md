@@ -19,6 +19,7 @@ Nightfall is a lightweight, server-side Fabric mod for Minecraft Java Edition 26
 - **Night modifiers**: one random theme per night (Fog, Darkness, Swift, Swarm, Armored) picked deterministically from the night number, announced at sunset.
 - **Boss night** every 25 nights: a named mini-boss with its own boss bar rises near every player, drops a trophy and grants its killer a small permanent max health bonus.
 - **Rewards that scale**: extra XP from night kills, bonus loot from elites and a short survivor buff after a blood moon.
+- **World record**: the highest night reached is tracked separately from the current streak, announced in chat when beaten and shown by `/nightinfo`.
 - **Difficulty profiles**: switch the whole curve with one command — `/nightprofile chill`, `normal` or `hardcore` — or edit the presets in the config.
 - **Per-player boss bar** showing the current night and how much of it is left.
 - **Minimal chat messages** at sunset, with a warning the night before a blood moon.
@@ -69,6 +70,7 @@ Examples: night 1 gives +0.5 HP, +0.25 damage and +0.5% speed; night 10 gives +5
 
 Blood moon nights never get a modifier, so the two events cannot stack. `allowedModifiers` limits the pool (empty means all five), and `modifiersEnabled: false` turns modifiers off. Fog and darkness visuals are drawn by the client part of the mod; vanilla clients still get the gameplay effect of `darkness` from the server but see no fog.
 
+**World record**: every world keeps a record of the highest night counter it has ever reached. When the counter passes it at dawn, chat shows `New record: N nights survived!` (silent on night 1 and when `announceInChat` is off). The record is shown by `/nightinfo` and `/nightinfo details`; `/nightreset` clears the streak but keeps the record, and `/nightreset record` wipes it.
 **Difficulty profiles**: a profile is a saved preset of `hpPerNight`, `hpCap`, `damagePerNight`, `damageCap`, `speedPerNight`, `speedCap`, `eliteChance` and `bloodMoonSpawnMultiplier`. Three come built in:
 
 | Profile | HP / night (cap) | Damage / night (cap) | Speed / night (cap) | Elite chance | Blood moon spawns |
@@ -84,9 +86,10 @@ Blood moon nights never get a modifier, so the two events cannot stack. `allowed
 
 | Command | Description | Permission |
 |---|---|---|
-| `/nightinfo` | Current night, active bonuses, tonight's modifier and boss night marker | Everyone |
-| `/nightinfo details` | Bonuses, rewards, modifier, next elite, blood moon and boss nights, bosses slain, excluded entity count, language | Everyone |
-| `/nightreset` | Reset the night counter to 0 | Configurable, default level 2 (gamemasters/ops) |
+| `/nightinfo` | Current night, active bonuses, tonight's modifier, boss night marker and the world record | Everyone |
+| `/nightinfo details` | Bonuses, record, profile, rewards, modifier, next elite, blood moon and boss nights, bosses slain, excluded entity count, language | Everyone |
+| `/nightreset` | Reset the night counter to 0 (the record is kept) | Configurable, default level 2 (gamemasters/ops) |
+| `/nightreset record` | Wipe the world record | Configurable, default level 2 (gamemasters/ops) |
 | `/nightset <n>` | Set the night number | Configurable, default level 2 |
 | `/nightadd <n>` | Add nights to the counter | Configurable, default level 2 |
 | `/nightreload` | Reload `config/nightfall.json` | Configurable, default level 2 |

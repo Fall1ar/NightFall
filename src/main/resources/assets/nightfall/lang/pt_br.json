@@ -50,5 +50,9 @@
   "nightfall.profile.chill": "Tranquilo",
   "nightfall.profile.normal": "Normal",
   "nightfall.profile.hardcore": "Hardcore",
-  "nightfall.profile.custom": "Personalizado"
+  "nightfall.profile.custom": "Personalizado",
+  "nightfall.chat.new_record": "Novo recorde: %d noites sobrevividas!",
+  "nightfall.command.details.record": "Recorde: %d noites",
+  "nightfall.command.info.record": "Recorde: %d",
+  "nightfall.command.reset_record": "Recorde de noites apagado"
 }

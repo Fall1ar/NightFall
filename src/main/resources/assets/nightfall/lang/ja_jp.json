@@ -50,5 +50,9 @@
   "nightfall.profile.chill": "のんびり",
   "nightfall.profile.normal": "ノーマル",
   "nightfall.profile.hardcore": "ハードコア",
-  "nightfall.profile.custom": "カスタム"
+  "nightfall.profile.custom": "カスタム",
+  "nightfall.chat.new_record": "新記録：%d 夜を生き延びました！",
+  "nightfall.command.details.record": "記録：%d 夜",
+  "nightfall.command.info.record": "記録：%d",
+  "nightfall.command.reset_record": "夜の記録を消去しました"
 }

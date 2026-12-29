@@ -2,6 +2,16 @@
 
 All notable changes to Nightfall are documented here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses [Semantic Versioning](https://semver.org/).
 
+## [1.5.0] - 2026-12-30
+### Added
+- World record: `bestNight` in the world state stores the highest night counter the world has ever reached.
+  - Updated whenever the counter passes it at dawn; a chat line `New record: N nights survived!` is sent to online players (skipped on night 1 and when `announceInChat` is off).
+  - Shown by `/nightinfo` and as a line in `/nightinfo details`.
+  - `/nightreset` keeps the record; the new `/nightreset record` wipes it.
+  - `NightfallApi.Snapshot` gains `bestNight` and `NightfallApi.getBestNight(server)` reads it directly.
+  - Existing saves load with the record set to at least their current night counter.
+- New chat and command strings localized in all 43 bundled languages.
+- Unit tests for record tracking, keeping it across `/nightreset`, wiping it and passing it again.
 ## [1.4.0] - 2026-12-30
 ### Added
 - Difficulty profiles: named presets of the curve and caps (`hpPerNight`, `hpCap`, `damagePerNight`, `damageCap`, `speedPerNight`, `speedCap`), `eliteChance` and `bloodMoonSpawnMultiplier`.

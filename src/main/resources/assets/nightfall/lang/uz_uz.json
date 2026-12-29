@@ -50,5 +50,9 @@
   "nightfall.profile.chill": "Xotirjam",
   "nightfall.profile.normal": "Oddiy",
   "nightfall.profile.hardcore": "Hardkor",
-  "nightfall.profile.custom": "Maxsus"
+  "nightfall.profile.custom": "Maxsus",
+  "nightfall.chat.new_record": "Yangi rekord: o'tkazilgan tunlar — %d!",
+  "nightfall.command.details.record": "Rekord: %d tun",
+  "nightfall.command.info.record": "Rekord: %d",
+  "nightfall.command.reset_record": "Tunlar rekordi tozalandi"
 }

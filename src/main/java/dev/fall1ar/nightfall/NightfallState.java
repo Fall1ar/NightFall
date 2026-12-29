@@ -27,6 +27,7 @@ public class NightfallState extends SavedData {
 
     public static final Codec<NightfallState> CODEC = RecordCodecBuilder.create(instance -> instance.group(
             Codec.INT.optionalFieldOf("night", 0).forGetter(NightfallState::getNight),
+            Codec.INT.optionalFieldOf("bestNight", 0).forGetter(NightfallState::getBestNight),
             Codec.BOOL.optionalFieldOf("bloodMoonActive", false).forGetter(NightfallState::isBloodMoonActive),
             Codec.LONG.optionalFieldOf("lastProcessedDay", -1L).forGetter(NightfallState::getLastProcessedDay),
             Codec.LONG.optionalFieldOf("lastAnnouncedDay", -1L).forGetter(NightfallState::getLastAnnouncedDay),
@@ -45,6 +46,7 @@ public class NightfallState extends SavedData {
     );
 
     private int night;
+    private int bestNight;
     private boolean bloodMoonActive;
     private long lastProcessedDay = -1L;
     private long lastAnnouncedDay = -1L;
@@ -55,9 +57,12 @@ public class NightfallState extends SavedData {
     public NightfallState() {
     }
 
-    private NightfallState(int night, boolean bloodMoonActive, long lastProcessedDay, long lastAnnouncedDay,
-                           boolean sleptThisNight, int bossKills, int configVersion) {
+    private NightfallState(int night, int bestNight, boolean bloodMoonActive, long lastProcessedDay,
+                           long lastAnnouncedDay, boolean sleptThisNight, int bossKills, int configVersion) {
         this.night = Math.max(0, night);
+        // Saves from before the record existed have bestNight 0; the current
+        // streak is at least as high as the counter.
+        this.bestNight = Math.max(this.night, bestNight);
         this.bloodMoonActive = bloodMoonActive;
         this.lastProcessedDay = lastProcessedDay;
         this.lastAnnouncedDay = lastAnnouncedDay;
@@ -91,8 +96,29 @@ public class NightfallState extends SavedData {
         return night;
     }
 
-    public void incrementNight() {
+    /**
+     * Advances the survived-night counter by one and updates the world record.
+     *
+     * @return {@code true} when the counter passed the previous record
+     */
+    public boolean incrementNight() {
         night++;
+        boolean record = night > bestNight;
+        if (record) {
+            bestNight = night;
+        }
+        setDirty();
+        return record;
+    }
+
+    /** Highest night counter this world has ever reached (/nightreset keeps it). */
+    public int getBestNight() {
+        return bestNight;
+    }
+
+    /** Wipes the world record (/nightreset record). */
+    public void resetRecord() {
+        bestNight = night;
         setDirty();
     }
 

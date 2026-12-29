@@ -50,5 +50,9 @@
   "nightfall.profile.chill": "Spokojny",
   "nightfall.profile.normal": "Normalny",
   "nightfall.profile.hardcore": "Hardcore",
-  "nightfall.profile.custom": "Własny"
+  "nightfall.profile.custom": "Własny",
+  "nightfall.chat.new_record": "Nowy rekord: przetrwane noce — %d!",
+  "nightfall.command.details.record": "Rekord: %d nocy",
+  "nightfall.command.info.record": "Rekord: %d",
+  "nightfall.command.reset_record": "Rekord nocy wymazany"
 }

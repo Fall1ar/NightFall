@@ -50,5 +50,9 @@
   "nightfall.profile.chill": "Жайлы",
   "nightfall.profile.normal": "Қалыпты",
   "nightfall.profile.hardcore": "Хардкор",
-  "nightfall.profile.custom": "Жеке"
+  "nightfall.profile.custom": "Жеке",
+  "nightfall.chat.new_record": "Жаңа рекорд: өткерілген түндер — %d!",
+  "nightfall.command.details.record": "Рекорд: %d түн",
+  "nightfall.command.info.record": "Рекорд: %d",
+  "nightfall.command.reset_record": "Түн рекорды қалпына келтірілді"
 }

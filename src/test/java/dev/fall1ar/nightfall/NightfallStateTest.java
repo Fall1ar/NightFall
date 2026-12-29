@@ -83,4 +83,36 @@ class NightfallStateTest {
         assertEquals(29, nightState.getNight());
         assertEquals(30, nightState.currentNightNumber(13000));
     }
+
+    @Test
+    void bestNightFollowsTheRecordAndSurvivesReset() {
+        NightfallState state = new NightfallState();
+        assertTrue(state.incrementNight());
+        assertTrue(state.incrementNight());
+        assertTrue(state.incrementNight());
+        assertEquals(3, state.getBestNight());
+
+        state.reset(DAY + 13000);
+        assertEquals(0, state.getNight());
+        assertEquals(3, state.getBestNight());
+
+        assertFalse(state.incrementNight());
+        assertFalse(state.incrementNight());
+        assertFalse(state.incrementNight());
+        assertEquals(3, state.getBestNight());
+        assertTrue(state.incrementNight());
+        assertEquals(4, state.getBestNight());
+    }
+
+    @Test
+    void resetRecordWipesTheBestNight() {
+        NightfallState state = new NightfallState();
+        state.incrementNight();
+        state.incrementNight();
+        state.reset(DAY + 13000);
+        state.resetRecord();
+        assertEquals(0, state.getBestNight());
+        assertTrue(state.incrementNight());
+        assertEquals(1, state.getBestNight());
+    }
 }

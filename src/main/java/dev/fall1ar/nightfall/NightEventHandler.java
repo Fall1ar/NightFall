@@ -63,8 +63,10 @@ public final class NightEventHandler {
                         && DifficultyCurve.isBloodMoonNight(state.getNight() + 1, cfg)) {
                     LootHandler.onBloodMoonSurvived(level, cfg);
                 }
-                if (survived) {
-                    state.incrementNight();
+                if (survived && state.incrementNight() && state.getBestNight() > 1) {
+                    if (cfg.announceInChat) {
+                        broadcast(level, cfg, "nightfall.chat.new_record", state.getBestNight());
+                    }
                 }
                 state.setLastProcessedDay(day);
                 state.setSleptThisNight(false);

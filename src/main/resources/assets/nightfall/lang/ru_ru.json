@@ -50,5 +50,9 @@
   "nightfall.profile.chill": "Спокойный",
   "nightfall.profile.normal": "Обычный",
   "nightfall.profile.hardcore": "Хардкор",
-  "nightfall.profile.custom": "Свой"
+  "nightfall.profile.custom": "Свой",
+  "nightfall.chat.new_record": "Новый рекорд: пережито ночей — %d!",
+  "nightfall.command.details.record": "Рекорд: %d ночей",
+  "nightfall.command.info.record": "Рекорд: %d",
+  "nightfall.command.reset_record": "Рекорд ночей сброшен"
 }
