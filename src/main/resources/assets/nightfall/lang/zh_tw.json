@@ -22,5 +22,14 @@
   "nightfall.command.set.current": "目前夜設為 %d",
   "nightfall.command.set.next": "下一夜設為 %d",
   "nightfall.command.add": "增加 %d 夜 · 現在 %d",
-  "nightfall.command.reload": "設定已重新載入"
+  "nightfall.command.reload": "設定已重新載入",
+  "nightfall.modifier.fog": "迷霧",
+  "nightfall.modifier.darkness": "黑暗",
+  "nightfall.modifier.swift": "迅捷",
+  "nightfall.modifier.swarm": "蜂擁",
+  "nightfall.modifier.armored": "重甲",
+  "nightfall.chat.modifier": "修正：%s",
+  "nightfall.command.info.modifier": "修正：%s",
+  "nightfall.command.details.modifier": "修正：%s",
+  "nightfall.command.details.modifier_none": "修正：無"
 }

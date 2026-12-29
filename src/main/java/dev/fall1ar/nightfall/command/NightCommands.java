@@ -4,6 +4,7 @@ import dev.fall1ar.nightfall.DifficultyCurve;
 import dev.fall1ar.nightfall.NightfallConfig;
 import dev.fall1ar.nightfall.NightfallMod;
 import dev.fall1ar.nightfall.NightfallState;
+import dev.fall1ar.nightfall.NightModifier;
 import dev.fall1ar.nightfall.i18n.Messages;
 import dev.fall1ar.nightfall.i18n.PlayerLanguage;
 import com.mojang.serialization.MapCodec;
@@ -108,6 +109,11 @@ public final class NightCommands {
             if (isNight) {
                 text = Messages.format(language, "nightfall.command.info.night",
                         nightNumber, hp, damage, speed);
+                NightModifier modifier = NightModifier.forNightOrNull(nightNumber, cfg);
+                if (modifier != null) {
+                    text = text + " · " + Messages.format(language, "nightfall.command.info.modifier",
+                            Messages.format(language, modifier.translationKey()));
+                }
                 if (cfg.bloodMoonEnabled && state.isBloodMoonActive()
                         && DifficultyCurve.isBloodMoonNight(nightNumber, cfg)) {
                     text = text + " · " + Messages.format(language, "nightfall.command.info.blood_moon");
@@ -132,6 +138,13 @@ public final class NightCommands {
         }
         lines.add(header);
         lines.add(Messages.format(language, "nightfall.command.details.bonuses", hp, damage, speed));
+        NightModifier modifier = NightModifier.forNightOrNull(nightNumber, cfg);
+        if (modifier != null) {
+            lines.add(Messages.format(language, "nightfall.command.details.modifier",
+                    Messages.format(language, modifier.translationKey())));
+        } else {
+            lines.add(Messages.format(language, "nightfall.command.details.modifier_none"));
+        }
         boolean eliteOn = cfg.eliteMobsEnabled && cfg.eliteEveryNights > 0;
         boolean bloodMoonOn = cfg.bloodMoonEnabled && cfg.bloodMoonEveryNights > 0;
         if (eliteOn) {

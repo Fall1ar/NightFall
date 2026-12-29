@@ -22,5 +22,14 @@
   "nightfall.command.set.current": "Бягучая ноч: %d",
   "nightfall.command.set.next": "Наступная ноч: %d",
   "nightfall.command.add": "Дададзена %d начэй · цяпер %d",
-  "nightfall.command.reload": "Канфіг перазагружаны"
+  "nightfall.command.reload": "Канфіг перазагружаны",
+  "nightfall.modifier.fog": "Туман",
+  "nightfall.modifier.darkness": "Цемра",
+  "nightfall.modifier.swift": "Хуткасць",
+  "nightfall.modifier.swarm": "Рой",
+  "nightfall.modifier.armored": "Браніраваныя",
+  "nightfall.chat.modifier": "Мадыфікатар: %s",
+  "nightfall.command.info.modifier": "Мадыфікатар: %s",
+  "nightfall.command.details.modifier": "Мадыфікатар: %s",
+  "nightfall.command.details.modifier_none": "Мадыфікатар: няма"
 }

@@ -41,3 +41,6 @@ replay_*.log
 
 # local tooling
 /tools/
+
+# runtime
+logs/

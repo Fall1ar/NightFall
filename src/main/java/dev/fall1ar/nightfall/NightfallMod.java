@@ -2,7 +2,9 @@ package dev.fall1ar.nightfall;
 
 import dev.fall1ar.nightfall.command.NightCommands;
 import dev.fall1ar.nightfall.i18n.Messages;
+import dev.fall1ar.nightfall.network.ModifierVisualPayload;
 import net.fabricmc.api.ModInitializer;
+import net.fabricmc.fabric.api.networking.v1.PayloadTypeRegistry;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -28,9 +30,11 @@ public class NightfallMod implements ModInitializer {
     @Override
     public void onInitialize() {
         config = NightfallConfig.load();
+        PayloadTypeRegistry.clientboundPlay().register(ModifierVisualPayload.TYPE, ModifierVisualPayload.CODEC);
         NightEventHandler.register();
         MobSpawnHandler.register();
         BloodMoonHandler.register();
+        ModifierEffects.register();
         NightBossBar.register();
         NightCommands.register();
         LOGGER.info("Nightfall initialized (enabled={}, languages={})", config.enabled, Messages.languageCount());

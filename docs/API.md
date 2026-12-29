@@ -24,6 +24,7 @@ NightfallApi.Snapshot snapshot = NightfallApi.snapshot(server);
 | `hpBonus` | `double` | Current max health bonus |
 | `damageBonus` | `double` | Current attack damage bonus |
 | `speedBonus` | `double` | Current movement speed bonus fraction |
+| `modifier` | `String` | Id of tonight's modifier (`fog`, `darkness`, `swift`, `swarm`, `armored`), or `""` when none applies |
 
 ## Getters
 
@@ -38,6 +39,7 @@ boolean bloodMoonNight = NightfallApi.isBloodMoonNight(10);
 double hp = NightfallApi.hpBonus(10);
 double damage = NightfallApi.damageBonus(10);
 double speed = NightfallApi.speedBonus(10);
+String modifier = NightfallApi.modifierId(10);
 ```
 
 - `getSurvivedNights(server)` — number of nights survived so far (0 before the first dawn).
@@ -46,5 +48,6 @@ double speed = NightfallApi.speedBonus(10);
 - `isBloodMoonActive(server)` — whether a blood moon is currently running.
 - `isEliteNight(int night)` / `isBloodMoonNight(int night)` — event schedule checks using the current config.
 - `hpBonus(int night)` / `damageBonus(int night)` / `speedBonus(int night)` — bonus values for a night using the current config.
+- `modifierId(int night)` — id of the night modifier for that night, or `""` when modifiers are disabled or the night is a blood moon.
 
 The API reads the live reloadable config, so values change after `/nightreload` or a config reload.

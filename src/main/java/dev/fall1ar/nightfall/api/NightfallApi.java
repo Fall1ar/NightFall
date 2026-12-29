@@ -2,6 +2,7 @@ package dev.fall1ar.nightfall.api;
 
 import dev.fall1ar.nightfall.DifficultyCurve;
 import dev.fall1ar.nightfall.NightfallConfig;
+import dev.fall1ar.nightfall.NightModifier;
 import dev.fall1ar.nightfall.NightfallMod;
 import dev.fall1ar.nightfall.NightfallState;
 import net.minecraft.server.MinecraftServer;
@@ -26,7 +27,8 @@ public final class NightfallApi {
             boolean eliteNight,
             double hpBonus,
             double damageBonus,
-            double speedBonus
+            double speedBonus,
+            String modifier
     ) {
     }
 
@@ -37,6 +39,7 @@ public final class NightfallApi {
         long clock = server.overworld().getOverworldClockTime();
         boolean night = NightfallState.isNightTime(clock);
         int currentNight = state.currentNightNumber(clock);
+        NightModifier modifier = NightModifier.forNightOrNull(currentNight, cfg);
         return new Snapshot(
                 cfg.enabled,
                 state.getNight(),
@@ -47,7 +50,8 @@ public final class NightfallApi {
                 DifficultyCurve.isEliteNight(currentNight, cfg),
                 DifficultyCurve.hpBonus(currentNight, cfg),
                 DifficultyCurve.damageBonus(currentNight, cfg),
-                DifficultyCurve.speedBonus(currentNight, cfg)
+                DifficultyCurve.speedBonus(currentNight, cfg),
+                modifier == null ? "" : modifier.id()
         );
     }
 
@@ -71,6 +75,12 @@ public final class NightfallApi {
 
     public static boolean isEliteNight(int night) {
         return DifficultyCurve.isEliteNight(night, NightfallMod.config());
+    }
+
+    /** Night modifier id for a night ({@code ""} when none applies). */
+    public static String modifierId(int night) {
+        NightModifier modifier = NightModifier.forNightOrNull(night, NightfallMod.config());
+        return modifier == null ? "" : modifier.id();
     }
 
     public static boolean isBloodMoonNight(int night) {

@@ -22,5 +22,14 @@
   "nightfall.command.set.current": "Τρέχουσα νύχτα: %d",
   "nightfall.command.set.next": "Επόμενη νύχτα: %d",
   "nightfall.command.add": "Προστέθηκαν %d νύχτες · τώρα %d",
-  "nightfall.command.reload": "Η ρύθμιση επαναφορτώθηκε"
+  "nightfall.command.reload": "Η ρύθμιση επαναφορτώθηκε",
+  "nightfall.modifier.fog": "Fog",
+  "nightfall.modifier.darkness": "Darkness",
+  "nightfall.modifier.swift": "Swift",
+  "nightfall.modifier.swarm": "Swarm",
+  "nightfall.modifier.armored": "Armored",
+  "nightfall.chat.modifier": "Modifier: %s",
+  "nightfall.command.info.modifier": "Modifier: %s",
+  "nightfall.command.details.modifier": "Modifier: %s",
+  "nightfall.command.details.modifier_none": "Modifier: none"
 }

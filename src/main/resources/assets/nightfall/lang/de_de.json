@@ -22,5 +22,14 @@
   "nightfall.command.set.current": "Aktuelle Nacht: %d",
   "nightfall.command.set.next": "Nächste Nacht: %d",
   "nightfall.command.add": "%d Nächte hinzugefügt · jetzt %d",
-  "nightfall.command.reload": "Konfiguration neu geladen"
+  "nightfall.command.reload": "Konfiguration neu geladen",
+  "nightfall.modifier.fog": "Nebel",
+  "nightfall.modifier.darkness": "Dunkelheit",
+  "nightfall.modifier.swift": "Schnelligkeit",
+  "nightfall.modifier.swarm": "Schwarm",
+  "nightfall.modifier.armored": "Gepanzert",
+  "nightfall.chat.modifier": "Modifikator: %s",
+  "nightfall.command.info.modifier": "Modifikator: %s",
+  "nightfall.command.details.modifier": "Modifikator: %s",
+  "nightfall.command.details.modifier_none": "Modifikator: keiner"
 }

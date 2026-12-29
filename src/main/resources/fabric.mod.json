@@ -14,10 +14,15 @@
   "icon": "assets/nightfall/icon.png",
   "environment": "*",
   "entrypoints": {
-    "main": ["dev.fall1ar.nightfall.NightfallMod"]
+    "main": ["dev.fall1ar.nightfall.NightfallMod"],
+    "client": ["dev.fall1ar.nightfall.client.NightfallClient"]
   },
   "mixins": [
-    "nightfall.mixins.json"
+    "nightfall.mixins.json",
+    {
+      "config": "nightfall.client.mixins.json",
+      "environment": "client"
+    }
   ],
   "depends": {
     "fabricloader": ">=0.20.1",

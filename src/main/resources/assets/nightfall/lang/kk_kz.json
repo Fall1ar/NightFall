@@ -22,5 +22,14 @@
   "nightfall.command.set.current": "Ағымдағы түн: %d",
   "nightfall.command.set.next": "Келесі түн: %d",
   "nightfall.command.add": "%d түн қосылды · қазір %d",
-  "nightfall.command.reload": "Конфигурация қайта жүктелді"
+  "nightfall.command.reload": "Конфигурация қайта жүктелді",
+  "nightfall.modifier.fog": "Тұман",
+  "nightfall.modifier.darkness": "Қараңғылық",
+  "nightfall.modifier.swift": "Жылдамдық",
+  "nightfall.modifier.swarm": "Үйір",
+  "nightfall.modifier.armored": "Сауытты",
+  "nightfall.chat.modifier": "Модификатор: %s",
+  "nightfall.command.info.modifier": "Модификатор: %s",
+  "nightfall.command.details.modifier": "Модификатор: %s",
+  "nightfall.command.details.modifier_none": "Модификатор: жоқ"
 }

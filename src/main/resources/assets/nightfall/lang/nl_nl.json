@@ -22,5 +22,14 @@
   "nightfall.command.set.current": "Huidige nacht: %d",
   "nightfall.command.set.next": "Volgende nacht: %d",
   "nightfall.command.add": "%d nachten toegevoegd · nu %d",
-  "nightfall.command.reload": "Configuratie herladen"
+  "nightfall.command.reload": "Configuratie herladen",
+  "nightfall.modifier.fog": "Fog",
+  "nightfall.modifier.darkness": "Darkness",
+  "nightfall.modifier.swift": "Swift",
+  "nightfall.modifier.swarm": "Swarm",
+  "nightfall.modifier.armored": "Armored",
+  "nightfall.chat.modifier": "Modifier: %s",
+  "nightfall.command.info.modifier": "Modifier: %s",
+  "nightfall.command.details.modifier": "Modifier: %s",
+  "nightfall.command.details.modifier_none": "Modifier: none"
 }

@@ -22,5 +22,14 @@
   "nightfall.command.set.current": "현재 밤을 %d로 설정",
   "nightfall.command.set.next": "다음 밤을 %d로 설정",
   "nightfall.command.add": "%d밤 추가 · 현재 %d",
-  "nightfall.command.reload": "설정 다시 불러옴"
+  "nightfall.command.reload": "설정 다시 불러옴",
+  "nightfall.modifier.fog": "안개",
+  "nightfall.modifier.darkness": "어둠",
+  "nightfall.modifier.swift": "신속",
+  "nightfall.modifier.swarm": "무리",
+  "nightfall.modifier.armored": "중갑",
+  "nightfall.chat.modifier": "변형: %s",
+  "nightfall.command.info.modifier": "변형: %s",
+  "nightfall.command.details.modifier": "변형: %s",
+  "nightfall.command.details.modifier_none": "변형: 없음"
 }

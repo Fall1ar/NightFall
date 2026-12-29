@@ -38,11 +38,33 @@ public final class EliteMobHandler {
         return 0;
     }
 
-    /** Pure elite roll check, also used by unit tests. */
+    /** Elite chance for a night, including the {@code armored} modifier multiplier. */
+    public static double eliteChance(int night, NightfallConfig cfg, NightModifier modifier) {
+        double chance = cfg.eliteChance;
+        if (modifier == NightModifier.ARMORED) {
+            chance = chance * cfg.armoredEliteMultiplier;
+        }
+        return Math.max(0.0, Math.min(1.0, chance));
+    }
+
+    /** Pure elite roll check without a night modifier, also used by unit tests. */
     public static boolean shouldMakeElite(int night, NightfallConfig cfg, double roll) {
-        return cfg.eliteMobsEnabled
-                && DifficultyCurve.isEliteNight(night, cfg)
-                && roll < cfg.eliteChance;
+        return shouldMakeElite(night, cfg, roll, null);
+    }
+
+    /**
+     * Elite roll including the active night modifier. Elites normally only spawn
+     * on elite nights; an {@code armored} night also gives every other night a
+     * base elite chance, so there are always more elites than usual.
+     */
+    public static boolean shouldMakeElite(int night, NightfallConfig cfg, double roll, NightModifier modifier) {
+        if (!cfg.eliteMobsEnabled) {
+            return false;
+        }
+        if (DifficultyCurve.isEliteNight(night, cfg)) {
+            return roll < eliteChance(night, cfg, modifier);
+        }
+        return modifier == NightModifier.ARMORED && roll < cfg.eliteChance;
     }
 
     public static void makeElite(LivingEntity living, int night, NightfallConfig cfg, ServerLevel level) {

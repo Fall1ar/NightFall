@@ -11,8 +11,8 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.level.Level;
 
 /**
- * Tracks the time of day in the overworld: announces sunset, starts blood moons
- * and counts a survived night at dawn.
+ * Tracks the time of day in the overworld: announces sunset and the night's
+ * modifier, starts blood moons and counts a survived night at dawn.
  */
 public final class NightEventHandler {
     private NightEventHandler() {
@@ -75,6 +75,7 @@ public final class NightEventHandler {
             int nightNumber = state.getNight() + 1;
             boolean bloodMoon = DifficultyCurve.isBloodMoonNight(nightNumber, cfg);
             boolean elite = DifficultyCurve.isEliteNight(nightNumber, cfg);
+            NightModifier modifier = NightModifier.forNightOrNull(nightNumber, cfg);
             state.setBloodMoonActive(bloodMoon);
             state.setDirty();
             if (bloodMoon) {
@@ -90,6 +91,9 @@ public final class NightEventHandler {
                     key = "nightfall.chat.night";
                 }
                 broadcast(level, cfg, key, nightNumber);
+                if (modifier != null) {
+                    broadcastModifier(level, cfg, modifier);
+                }
                 if (!bloodMoon && DifficultyCurve.isBloodMoonNight(nightNumber + 1, cfg)) {
                     broadcast(level, cfg, "nightfall.chat.blood_moon_tomorrow");
                 }
@@ -101,6 +105,15 @@ public final class NightEventHandler {
         for (ServerPlayer player : level.getPlayers(p -> true)) {
             String language = PlayerLanguage.of(player, cfg);
             player.sendSystemMessage(Component.literal(Messages.format(language, key, args)));
+        }
+    }
+
+    private static void broadcastModifier(ServerLevel level, NightfallConfig cfg, NightModifier modifier) {
+        for (ServerPlayer player : level.getPlayers(p -> true)) {
+            String language = PlayerLanguage.of(player, cfg);
+            String name = Messages.format(language, modifier.translationKey());
+            player.sendSystemMessage(Component.literal(
+                    Messages.format(language, "nightfall.chat.modifier", name)));
         }
     }
 }

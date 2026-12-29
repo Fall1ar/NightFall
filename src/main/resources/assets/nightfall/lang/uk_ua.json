@@ -22,5 +22,14 @@
   "nightfall.command.set.current": "Поточна ніч: %d",
   "nightfall.command.set.next": "Наступна ніч: %d",
   "nightfall.command.add": "Додано %d ночей · тепер %d",
-  "nightfall.command.reload": "Конфіг перезавантажено"
+  "nightfall.command.reload": "Конфіг перезавантажено",
+  "nightfall.modifier.fog": "Туман",
+  "nightfall.modifier.darkness": "Темрява",
+  "nightfall.modifier.swift": "Стрімкість",
+  "nightfall.modifier.swarm": "Рій",
+  "nightfall.modifier.armored": "Броньовані",
+  "nightfall.chat.modifier": "Модифікатор: %s",
+  "nightfall.command.info.modifier": "Модифікатор: %s",
+  "nightfall.command.details.modifier": "Модифікатор: %s",
+  "nightfall.command.details.modifier_none": "Модифікатор: немає"
 }

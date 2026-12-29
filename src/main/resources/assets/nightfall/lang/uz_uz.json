@@ -22,5 +22,14 @@
   "nightfall.command.set.current": "Joriy tun: %d",
   "nightfall.command.set.next": "Keyingi tun: %d",
   "nightfall.command.add": "%d tun qo‘shildi · endi %d",
-  "nightfall.command.reload": "Konfiguratsiya qayta yuklandi"
+  "nightfall.command.reload": "Konfiguratsiya qayta yuklandi",
+  "nightfall.modifier.fog": "Tuman",
+  "nightfall.modifier.darkness": "Qorong'ulik",
+  "nightfall.modifier.swift": "Tezkorlik",
+  "nightfall.modifier.swarm": "To'da",
+  "nightfall.modifier.armored": "Zirhli",
+  "nightfall.chat.modifier": "Modifikator: %s",
+  "nightfall.command.info.modifier": "Modifikator: %s",
+  "nightfall.command.details.modifier": "Modifikator: %s",
+  "nightfall.command.details.modifier_none": "Modifikator: yo'q"
 }

@@ -25,6 +25,8 @@ public final class MobSpawnHandler {
             Identifier.fromNamespaceAndPath(NightfallMod.MOD_ID, "night_damage");
     private static final Identifier SPEED_MODIFIER_ID =
             Identifier.fromNamespaceAndPath(NightfallMod.MOD_ID, "night_speed");
+    private static final Identifier SWIFT_MODIFIER_ID =
+            Identifier.fromNamespaceAndPath(NightfallMod.MOD_ID, "modifier_swift");
 
     private MobSpawnHandler() {
     }
@@ -56,6 +58,7 @@ public final class MobSpawnHandler {
             if (night <= 0) {
                 return;
             }
+            NightModifier modifier = NightModifier.forNightOrNull(night, cfg);
             double hpBonus = DifficultyCurve.hpBonus(night, cfg);
             double damageBonus = DifficultyCurve.damageBonus(night, cfg);
             double speedBonus = DifficultyCurve.speedBonus(night, cfg);
@@ -71,11 +74,15 @@ public final class MobSpawnHandler {
                 applyModifier(living, Attributes.MOVEMENT_SPEED, SPEED_MODIFIER_ID, speedBonus,
                         AttributeModifier.Operation.ADD_MULTIPLIED_BASE);
             }
+            if (modifier == NightModifier.SWIFT && cfg.swiftSpeedBonus > 0.0) {
+                applyModifier(living, Attributes.MOVEMENT_SPEED, SWIFT_MODIFIER_ID, cfg.swiftSpeedBonus,
+                        AttributeModifier.Operation.ADD_MULTIPLIED_BASE);
+            }
             if (cfg.bloodMoonMobsDontBurn && state.isBloodMoonActive()
                     && DifficultyCurve.isBloodMoonNight(night, cfg)) {
                 entity.addTag(BloodMoonHandler.BLOOD_MOON_TAG);
             }
-            if (EliteMobHandler.shouldMakeElite(night, cfg, level.getRandom().nextDouble())) {
+            if (EliteMobHandler.shouldMakeElite(night, cfg, level.getRandom().nextDouble(), modifier)) {
                 EliteMobHandler.makeElite(living, night, cfg, level);
             }
             if (hpBonus > 0.0) {

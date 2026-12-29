@@ -8,7 +8,7 @@
 
 **Every survived night makes hostile mobs a little stronger. Day stays vanilla.**
 
-Nightfall is a lightweight, server-side Fabric mod for Minecraft Java Edition 26.4.1. Each night you survive raises the health, damage and speed of newly spawned hostile mobs along a clear, capped curve. Every fifth night is an elite night, every tenth night is a blood moon, and the game tells you exactly what is coming.
+Nightfall is a lightweight, server-side Fabric mod for Minecraft Java Edition 26.4.1. Each night you survive raises the health, damage and speed of newly spawned hostile mobs along a clear, capped curve. Every night brings its own modifier, every fifth night is an elite night, every tenth night is a blood moon, and the game tells you exactly what is coming.
 
 ## Features
 
@@ -16,6 +16,7 @@ Nightfall is a lightweight, server-side Fabric mod for Minecraft Java Edition 26
 - **Readable difficulty curve** with caps, so late nights stay challenging instead of impossible.
 - **Elite nights** every 5 nights: some mobs spawn with armor, a sword, a potion effect and a nameplate.
 - **Blood moons** every 10 nights: extra hostile spawns around every player and mobs that do not burn in sunlight.
+- **Night modifiers**: one random theme per night (Fog, Darkness, Swift, Swarm, Armored) picked deterministically from the night number, announced at sunset.
 - **Per-player boss bar** showing the current night and how much of it is left.
 - **Minimal chat messages** at sunset, with a warning the night before a blood moon.
 - **Localized in 43 languages**: chat, boss bar and command feedback follow each player's Minecraft language setting, with English fallback. The client does not need the mod installed.
@@ -28,7 +29,7 @@ Nightfall is a lightweight, server-side Fabric mod for Minecraft Java Edition 26
 Requirements: Minecraft Java 26.4.1, Fabric Loader 0.20.1 or newer, Fabric API, Java 25.
 
 1. Install Fabric Loader for Minecraft 26.4.1 on your server (and client, if you play singleplayer).
-2. Put [Fabric API](https://modrinth.com/mod/fabric-api) and `nightfall-1.0.1.jar` into the `mods/` folder.
+2. Put [Fabric API](https://modrinth.com/mod/fabric-api) and `nightfall-<version>.jar` into the `mods/` folder.
 3. Start the game or server. The config file is created at `config/nightfall.json`.
 
 Nightfall is server-side: players joining a server do not need the mod. Installing it on a client is only useful for singleplayer or LAN worlds.
@@ -49,14 +50,26 @@ Examples: night 1 gives +0.5 HP, +0.25 damage and +0.5% speed; night 10 gives +5
 
 **Blood moons** (every 10 nights by default): the night starts with a horn and particles, extra hostile mobs spawn around players every 5 seconds up to a configurable nearby cap, and mobs spawned during the blood moon are immune to sunlight. Players are warned the night before.
 
+**Night modifiers**: every night except a blood moon gets one modifier, chosen by a stable hash of the night number, so it is the same after a restart and after `/nightreload`. It is announced in chat at sunset and listed by `/nightinfo`.
+
+| Modifier | Effect | Config |
+|---|---|---|
+| `fog` | Thick fog closes in around players | — |
+| `darkness` | Sky light does not count for monster spawns; only block light does | — |
+| `swift` | Hostile mobs get an extra +25% movement speed | `swiftSpeedBonus` |
+| `swarm` | Two extra hostile spawn attempts per player every 5 seconds | `swarmSpawnMultiplier` |
+| `armored` | Elite chance is multiplied by 3, and armored nights can roll elites even when it is not an elite night | `armoredEliteMultiplier` |
+
+Blood moon nights never get a modifier, so the two events cannot stack. `allowedModifiers` limits the pool (empty means all five), and `modifiersEnabled: false` turns modifiers off. Fog and darkness visuals are drawn by the client part of the mod; vanilla clients still get the gameplay effect of `darkness` from the server but see no fog.
+
 **Boss bar**: shows the night number and progress through the night, colored purple for a normal night, yellow for an elite night and red for a blood moon.
 
 ## Commands
 
 | Command | Description | Permission |
 |---|---|---|
-| `/nightinfo` | Current night and active bonuses | Everyone |
-| `/nightinfo details` | Bonuses, next elite night, next blood moon, excluded entity count, language | Everyone |
+| `/nightinfo` | Current night, active bonuses and tonight's modifier | Everyone |
+| `/nightinfo details` | Bonuses, modifier, next elite night, next blood moon, excluded entity count, language | Everyone |
 | `/nightreset` | Reset the night counter to 0 | Configurable, default level 2 (gamemasters/ops) |
 | `/nightset <n>` | Set the night number | Configurable, default level 2 |
 | `/nightadd <n>` | Add nights to the counter | Configurable, default level 2 |
@@ -87,6 +100,11 @@ The required permission level for administrative commands is set by `commandPerm
   "bloodMoonSpawnMultiplier": 2.0,
   "bloodMoonMobCap": 40,
   "bloodMoonMobsDontBurn": true,
+  "modifiersEnabled": true,
+  "allowedModifiers": [],
+  "swiftSpeedBonus": 0.25,
+  "armoredEliteMultiplier": 3.0,
+  "swarmSpawnMultiplier": 2.0,
   "bossBarEnabled": true,
   "bossBarOnlyAtNight": true,
   "soundsEnabled": true,
@@ -103,6 +121,7 @@ The required permission level for administrative commands is set by `commandPerm
 - `countOnlyWhenSleeping`: when `true`, a night only counts if at least one player slept through it.
 - `bloodMoonSpawnMultiplier`: extra spawn attempts per player every 5 seconds (2.0 = two attempts).
 - `bloodMoonMobCap`: maximum nearby monsters around a player during a blood moon (0 disables the cap).
+- `allowedModifiers`: modifier ids that may be picked (`fog`, `darkness`, `swift`, `swarm`, `armored`); an empty list allows all of them.
 - `language`: `"auto"` follows each player's Minecraft language. Set a language code such as `"en_us"` to force one language for all server-side messages and entity nameplates.
 - `excludedEntities`: entity ids that never receive bonuses or elite status. The Ender Dragon and Wither are always excluded in code as well.
 
@@ -119,7 +138,7 @@ Regional variants map to the closest bundled language (for example `en_gb` → `
 - Affects any hostile mob that uses standard attack damage and movement speed attributes, including modded mobs.
 - Never affects passive mobs or bosses; add modded bosses to `excludedEntities`.
 - Works in multiplayer; state is stored per world and messages are per player.
-- No mixins are required for difficulty scaling. One small mixin makes blood-moon mobs immune to sunlight.
+- No mixins are required for difficulty scaling. Small mixins make blood-moon mobs immune to sunlight and let the `darkness` modifier ignore sky light; a client-only mixin draws the `fog` and `darkness` visuals.
 
 ## API
 
@@ -131,6 +150,7 @@ int survived = snapshot.survivedNights();
 int night = snapshot.currentNight();
 boolean bloodMoon = snapshot.bloodMoonActive();
 double hpBonus = snapshot.hpBonus();
+String modifier = snapshot.modifier();
 ```
 
 See [docs/API.md](docs/API.md) for the full list of methods.

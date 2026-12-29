@@ -22,5 +22,14 @@
   "nightfall.command.set.current": "Mevcut gece: %d",
   "nightfall.command.set.next": "Sonraki gece: %d",
   "nightfall.command.add": "%d gece eklendi · şimdi %d",
-  "nightfall.command.reload": "Yapılandırma yeniden yüklendi"
+  "nightfall.command.reload": "Yapılandırma yeniden yüklendi",
+  "nightfall.modifier.fog": "Sis",
+  "nightfall.modifier.darkness": "Karanlık",
+  "nightfall.modifier.swift": "Çeviklik",
+  "nightfall.modifier.swarm": "Sürü",
+  "nightfall.modifier.armored": "Zırhlı",
+  "nightfall.chat.modifier": "Değiştirici: %s",
+  "nightfall.command.info.modifier": "Değiştirici: %s",
+  "nightfall.command.details.modifier": "Değiştirici: %s",
+  "nightfall.command.details.modifier_none": "Değiştirici: yok"
 }

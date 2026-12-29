@@ -56,6 +56,20 @@ public final class NightfallConfig {
     /** Mobs spawned during a blood moon are shielded from sunlight. */
     public boolean bloodMoonMobsDontBurn = true;
 
+    /**
+     * Night modifiers: one random theme per night, chosen deterministically from
+     * the night number. Blood moon nights skip modifiers.
+     */
+    public boolean modifiersEnabled = true;
+    /** Modifier ids that may be picked; an empty list allows every modifier. */
+    public List<String> allowedModifiers = new ArrayList<>();
+    /** Extra movement speed for the {@code swift} modifier (0.25 = +25%). */
+    public double swiftSpeedBonus = 0.25;
+    /** Elite chance multiplier for the {@code armored} modifier. */
+    public double armoredEliteMultiplier = 3.0;
+    /** Extra hostile spawn attempts per player every 5 seconds during a {@code swarm} night. */
+    public double swarmSpawnMultiplier = 2.0;
+
     /** Boss bar with the current night. */
     public boolean bossBarEnabled = true;
     public boolean bossBarOnlyAtNight = true;
@@ -125,6 +139,9 @@ public final class NightfallConfig {
         bloodMoonEveryNights = Math.max(0, bloodMoonEveryNights);
         bloodMoonSpawnMultiplier = clamp(bloodMoonSpawnMultiplier, 0.0, 10.0);
         bloodMoonMobCap = Math.max(0, bloodMoonMobCap);
+        swiftSpeedBonus = clamp(swiftSpeedBonus, 0.0, 2.0);
+        armoredEliteMultiplier = clamp(armoredEliteMultiplier, 1.0, 10.0);
+        swarmSpawnMultiplier = clamp(swarmSpawnMultiplier, 0.0, 10.0);
 
         commandPermissionLevel = (int) clamp(commandPermissionLevel, 0, 4);
 
@@ -148,6 +165,21 @@ public final class NightfallConfig {
             }
         }
         excludedEntities = new ArrayList<>(normalized);
+
+        if (allowedModifiers == null) {
+            allowedModifiers = new ArrayList<>();
+        }
+        LinkedHashSet<String> allowed = new LinkedHashSet<>();
+        for (String id : allowedModifiers) {
+            if (id == null) {
+                continue;
+            }
+            String value = id.trim().toLowerCase(Locale.ROOT);
+            if (NightModifier.byId(value).isPresent()) {
+                allowed.add(value);
+            }
+        }
+        allowedModifiers = new ArrayList<>(allowed);
     }
 
     /** Copies all values from {@code other} into this instance (used by /nightreload). */
@@ -169,6 +201,11 @@ public final class NightfallConfig {
         this.bloodMoonSpawnMultiplier = other.bloodMoonSpawnMultiplier;
         this.bloodMoonMobCap = other.bloodMoonMobCap;
         this.bloodMoonMobsDontBurn = other.bloodMoonMobsDontBurn;
+        this.modifiersEnabled = other.modifiersEnabled;
+        this.allowedModifiers = new ArrayList<>(other.allowedModifiers);
+        this.swiftSpeedBonus = other.swiftSpeedBonus;
+        this.armoredEliteMultiplier = other.armoredEliteMultiplier;
+        this.swarmSpawnMultiplier = other.swarmSpawnMultiplier;
         this.bossBarEnabled = other.bossBarEnabled;
         this.bossBarOnlyAtNight = other.bossBarOnlyAtNight;
         this.soundsEnabled = other.soundsEnabled;

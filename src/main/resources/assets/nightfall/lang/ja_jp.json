@@ -22,5 +22,14 @@
   "nightfall.command.set.current": "現在の夜を %d に設定",
   "nightfall.command.set.next": "次の夜を %d に設定",
   "nightfall.command.add": "%d夜追加 · 現在 %d",
-  "nightfall.command.reload": "設定を再読み込み"
+  "nightfall.command.reload": "設定を再読み込み",
+  "nightfall.modifier.fog": "霧",
+  "nightfall.modifier.darkness": "暗闇",
+  "nightfall.modifier.swift": "俊足",
+  "nightfall.modifier.swarm": "大群",
+  "nightfall.modifier.armored": "重装",
+  "nightfall.chat.modifier": "モディファイア：%s",
+  "nightfall.command.info.modifier": "モディファイア：%s",
+  "nightfall.command.details.modifier": "モディファイア：%s",
+  "nightfall.command.details.modifier_none": "モディファイア：なし"
 }

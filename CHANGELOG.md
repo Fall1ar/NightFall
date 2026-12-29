@@ -2,6 +2,27 @@
 
 All notable changes to Nightfall are documented here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses [Semantic Versioning](https://semver.org/).
 
+## [1.1.0] - 2026-12-30
+
+### Added
+
+- Night modifiers: every night that is not a blood moon rolls one theme from the night number, so the pick never changes after a restart or `/nightreload`.
+  - `fog` — thick fog closes in around players.
+  - `darkness` — sky light no longer counts; only torches and other block light keep monsters away.
+  - `swift` — hostile mobs move 25% faster on top of the curve.
+  - `swarm` — two extra hostile spawn attempts per player every 5 seconds.
+  - `armored` — elites are three times as likely.
+- The active modifier is announced in chat at sunset and shown by `/nightinfo` and `/nightinfo details`.
+- Config options `modifiersEnabled`, `allowedModifiers`, `swiftSpeedBonus`, `armoredEliteMultiplier` and `swarmSpawnMultiplier`.
+- `NightfallApi.Snapshot.modifier` and `NightfallApi.modifierId(int)`.
+- Translation keys for modifier names and messages in all 43 bundled languages.
+- Unit tests for modifier determinism, allowed list, blood moon exclusion and elite chance.
+
+### Changed
+
+- Blood moon spawn logic moved into a shared `HostileSpawner` helper used by both blood moons and swarm nights.
+- Fog and darkness visuals are sent to clients that have the mod installed; the gameplay effect of darkness applies on the server even for vanilla clients.
+
 ## [1.0.1] - 2026-12-29
 
 ### Added

@@ -22,5 +22,14 @@
   "nightfall.command.set.current": "Trenutna noč: %d",
   "nightfall.command.set.next": "Naslednja noč: %d",
   "nightfall.command.add": "Dodanih %d noči · zdaj %d",
-  "nightfall.command.reload": "Konfiguracija ponovno naložena"
+  "nightfall.command.reload": "Konfiguracija ponovno naložena",
+  "nightfall.modifier.fog": "Fog",
+  "nightfall.modifier.darkness": "Darkness",
+  "nightfall.modifier.swift": "Swift",
+  "nightfall.modifier.swarm": "Swarm",
+  "nightfall.modifier.armored": "Armored",
+  "nightfall.chat.modifier": "Modifier: %s",
+  "nightfall.command.info.modifier": "Modifier: %s",
+  "nightfall.command.details.modifier": "Modifier: %s",
+  "nightfall.command.details.modifier_none": "Modifier: none"
 }
