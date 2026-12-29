@@ -2,7 +2,11 @@ package dev.fall1ar.nightfall.command;
 
 import dev.fall1ar.nightfall.DifficultyCurve;
 import dev.fall1ar.nightfall.NightfallConfig;
+import dev.fall1ar.nightfall.NightfallMod;
 import dev.fall1ar.nightfall.NightfallState;
+import dev.fall1ar.nightfall.i18n.Messages;
+import dev.fall1ar.nightfall.i18n.PlayerLanguage;
+import com.mojang.serialization.MapCodec;
 import net.fabricmc.fabric.api.command.v2.CommandRegistrationCallback;
 import net.minecraft.commands.CommandPermissionLevels;
 import net.minecraft.commands.CommandSourceStack;
@@ -10,67 +14,144 @@ import net.minecraft.commands.Commands;
 import net.minecraft.commands.arguments.IntegerArgument;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.MinecraftServer;
+import net.minecraft.server.permissions.PermissionCheck;
+import net.minecraft.server.permissions.PermissionProviderCheck;
+import net.minecraft.server.permissions.PermissionSet;
 
-import java.util.Locale;
+import java.util.ArrayList;
+import java.util.List;
 
 /**
- * Команды мода:
+ * Mod commands:
  * <ul>
- *     <li>{@code /nightinfo} — всем;</li>
- *     <li>{@code /nightreset} — операторам (уровень 2);</li>
- *     <li>{@code /nightset <n>} — операторам (уровень 2).</li>
+ *     <li>{@code /nightinfo [details]} — everyone;</li>
+ *     <li>{@code /nightreset} — operators (configurable permission level);</li>
+ *     <li>{@code /nightset <n>} — operators;</li>
+ *     <li>{@code /nightadd <n>} — operators;</li>
+ *     <li>{@code /nightreload} — operators.</li>
  * </ul>
  */
 public final class NightCommands {
     private NightCommands() {
     }
 
-    public static void register(NightfallConfig config) {
+    public static void register() {
         CommandRegistrationCallback.EVENT.register((dispatcher, registryAccess, environment) -> {
             dispatcher.register(Commands.literal("nightinfo")
-                    .executes(context -> info(context.getSource(), config)));
-
+                    .executes(context -> info(context.getSource(), false))
+                    .then(Commands.literal("details")
+                            .executes(context -> info(context.getSource(), true))));
+            PermissionProviderCheck<CommandSourceStack> admin = adminRequirement();
             dispatcher.register(Commands.literal("nightreset")
-                    .requires(Commands.hasPermission(CommandPermissionLevels.LEVEL_GAMEMASTERS))
+                    .requires(admin)
                     .executes(context -> reset(context.getSource())));
-
             dispatcher.register(Commands.literal("nightset")
-                    .requires(Commands.hasPermission(CommandPermissionLevels.LEVEL_GAMEMASTERS))
+                    .requires(admin)
                     .then(Commands.argument("n", IntegerArgument.integer(1, 1_000_000))
                             .executes(context -> set(context.getSource(),
                                     IntegerArgument.getInteger(context, "n")))));
+            dispatcher.register(Commands.literal("nightadd")
+                    .requires(admin)
+                    .then(Commands.argument("n", IntegerArgument.integer(1, 1_000_000))
+                            .executes(context -> add(context.getSource(),
+                                    IntegerArgument.getInteger(context, "n")))));
+            dispatcher.register(Commands.literal("nightreload")
+                    .requires(admin)
+                    .executes(context -> reload(context.getSource())));
         });
     }
 
-    private static int info(CommandSourceStack source, NightfallConfig config) {
+    /**
+     * Permission predicate for administrative commands. It reads the configured
+     * level on every check, so changing {@code commandPermissionLevel} and running
+     * {@code /nightreload} takes effect without a restart.
+     */
+    private static PermissionProviderCheck<CommandSourceStack> adminRequirement() {
+        PermissionCheck dynamic = new PermissionCheck() {
+            @Override
+            public boolean check(PermissionSet permissions) {
+                return permissionCheck(NightfallMod.config().commandPermissionLevel).check(permissions);
+            }
+
+            @Override
+            public MapCodec<? extends PermissionCheck> codec() {
+                return CommandPermissionLevels.LEVEL_GAMEMASTERS.codec();
+            }
+        };
+        return new PermissionProviderCheck<CommandSourceStack>(dynamic).cast();
+    }
+
+    private static PermissionCheck permissionCheck(int level) {
+        return switch (level) {
+            case 0 -> CommandPermissionLevels.LEVEL_ALL;
+            case 1 -> CommandPermissionLevels.LEVEL_MODERATORS;
+            case 2 -> CommandPermissionLevels.LEVEL_GAMEMASTERS;
+            case 3 -> CommandPermissionLevels.LEVEL_ADMINS;
+            default -> CommandPermissionLevels.LEVEL_OWNERS;
+        };
+    }
+
+    private static int info(CommandSourceStack source, boolean details) {
+        NightfallConfig cfg = NightfallMod.config();
         MinecraftServer server = source.getServer();
         NightfallState state = NightfallState.get(server);
         long clockTime = server.overworld().getOverworldClockTime();
         boolean isNight = NightfallState.isNightTime(clockTime);
-        int nightNumber = state.getNight() + 1;
+        int nightNumber = state.currentNightNumber(clockTime);
+        double hp = DifficultyCurve.hpBonus(nightNumber, cfg);
+        double damage = DifficultyCurve.damageBonus(nightNumber, cfg);
+        double speed = DifficultyCurve.speedBonus(nightNumber, cfg) * 100.0;
+        String language = PlayerLanguage.forSource(source, cfg);
 
-        Component message;
-        if (isNight) {
-            message = Component.literal(String.format(Locale.ROOT,
-                    "Ночь %d (идёт). Бонусы мобов: +%.1f HP, +%.2f урона, +%.1f%% скорости.",
-                    nightNumber,
-                    DifficultyCurve.hpBonus(nightNumber, config),
-                    DifficultyCurve.damageBonus(nightNumber, config),
-                    DifficultyCurve.speedBonus(nightNumber, config) * 100.0));
-        } else {
-            message = Component.literal(String.format(Locale.ROOT,
-                    "Пройдено ночей: %d. Следующая ночь — %d: +%.1f HP, +%.2f урона, +%.1f%% скорости.",
-                    state.getNight(),
-                    nightNumber,
-                    DifficultyCurve.hpBonus(nightNumber, config),
-                    DifficultyCurve.damageBonus(nightNumber, config),
-                    DifficultyCurve.speedBonus(nightNumber, config) * 100.0));
+        if (!details) {
+            String text;
+            if (isNight) {
+                text = Messages.format(language, "nightfall.command.info.night",
+                        nightNumber, hp, damage, speed);
+                if (cfg.bloodMoonEnabled && state.isBloodMoonActive()
+                        && DifficultyCurve.isBloodMoonNight(nightNumber, cfg)) {
+                    text = text + " · " + Messages.format(language, "nightfall.command.info.blood_moon");
+                }
+            } else {
+                text = Messages.format(language, "nightfall.command.info.day",
+                        state.getNight(), nightNumber, hp, damage, speed);
+            }
+            if (!cfg.enabled) {
+                text = text + " · " + Messages.format(language, "nightfall.command.info.disabled");
+            }
+            final String line = text;
+            source.sendSuccess(() -> Component.literal(line), false);
+            return 1;
         }
-        if (!config.enabled) {
-            message = message.copy().append(Component.literal(" (мод выключен в конфиге)"));
+
+        List<String> lines = new ArrayList<>();
+        String header = Messages.format(language, "nightfall.command.details.header",
+                nightNumber, state.getNight());
+        if (!cfg.enabled) {
+            header = header + " · " + Messages.format(language, "nightfall.command.info.disabled");
         }
-        Component result = message;
-        source.sendSuccess(() -> result, false);
+        lines.add(header);
+        lines.add(Messages.format(language, "nightfall.command.details.bonuses", hp, damage, speed));
+        boolean eliteOn = cfg.eliteMobsEnabled && cfg.eliteEveryNights > 0;
+        boolean bloodMoonOn = cfg.bloodMoonEnabled && cfg.bloodMoonEveryNights > 0;
+        if (eliteOn) {
+            lines.add(Messages.format(language, "nightfall.command.details.elite",
+                    cfg.eliteEveryNights, DifficultyCurve.nextEliteNight(nightNumber, cfg)));
+        }
+        if (bloodMoonOn) {
+            lines.add(Messages.format(language, "nightfall.command.details.blood_moon",
+                    cfg.bloodMoonEveryNights, DifficultyCurve.nextBloodMoonNight(nightNumber, cfg)));
+        }
+        if (!eliteOn && !bloodMoonOn) {
+            lines.add(Messages.format(language, "nightfall.command.details.events_off"));
+        }
+        lines.add(Messages.format(language, "nightfall.command.details.excluded",
+                cfg.excludedEntities.size()));
+        lines.add(Messages.format(language, "nightfall.command.details.language", language));
+        for (String text : lines) {
+            final String line = text;
+            source.sendSuccess(() -> Component.literal(line), false);
+        }
         return 1;
     }
 
@@ -78,7 +159,10 @@ public final class NightCommands {
         MinecraftServer server = source.getServer();
         NightfallState state = NightfallState.get(server);
         state.reset(server.overworld().getOverworldClockTime());
-        source.sendSuccess(() -> Component.literal("Счётчик ночей сброшен: пройдено ночей — 0."), true);
+        NightfallConfig cfg = NightfallMod.config();
+        String language = PlayerLanguage.forSource(source, cfg);
+        String text = Messages.format(language, "nightfall.command.reset");
+        source.sendSuccess(() -> Component.literal(text), true);
         return 1;
     }
 
@@ -87,13 +171,35 @@ public final class NightCommands {
         NightfallState state = NightfallState.get(server);
         long clockTime = server.overworld().getOverworldClockTime();
         state.setNightForCommand(nightNumber, clockTime);
-        if (NightfallState.isNightTime(clockTime)) {
-            source.sendSuccess(() -> Component.literal(String.format(Locale.ROOT,
-                    "Текущая ночь установлена: %d.", nightNumber)), true);
-        } else {
-            source.sendSuccess(() -> Component.literal(String.format(Locale.ROOT,
-                    "Следующая ночь установлена: %d.", nightNumber)), true);
-        }
+        NightfallConfig cfg = NightfallMod.config();
+        String language = PlayerLanguage.forSource(source, cfg);
+        String key = NightfallState.isNightTime(clockTime)
+                ? "nightfall.command.set.current"
+                : "nightfall.command.set.next";
+        String text = Messages.format(language, key, nightNumber);
+        source.sendSuccess(() -> Component.literal(text), true);
+        return 1;
+    }
+
+    private static int add(CommandSourceStack source, int amount) {
+        MinecraftServer server = source.getServer();
+        NightfallState state = NightfallState.get(server);
+        long clockTime = server.overworld().getOverworldClockTime();
+        int current = state.currentNightNumber(clockTime);
+        int target = current + amount;
+        state.setNightForCommand(target, clockTime);
+        NightfallConfig cfg = NightfallMod.config();
+        String language = PlayerLanguage.forSource(source, cfg);
+        String text = Messages.format(language, "nightfall.command.add", amount, target);
+        source.sendSuccess(() -> Component.literal(text), true);
+        return 1;
+    }
+
+    private static int reload(CommandSourceStack source) {
+        NightfallConfig cfg = NightfallMod.reloadConfig();
+        String language = PlayerLanguage.forSource(source, cfg);
+        String text = Messages.format(language, "nightfall.command.reload");
+        source.sendSuccess(() -> Component.literal(text), true);
         return 1;
     }
 }

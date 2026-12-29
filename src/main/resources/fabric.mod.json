@@ -6,13 +6,18 @@
   "description": "Every survived night makes hostile mobs a little stronger. Day stays vanilla.",
   "authors": ["Fall1ar"],
   "contact": {
-    "sources": "https://github.com/Fall1ar/nightfall"
+    "homepage": "https://github.com/Fall1ar/nightfall",
+    "sources": "https://github.com/Fall1ar/nightfall",
+    "issues": "https://github.com/Fall1ar/nightfall/issues"
   },
   "license": "MIT",
   "environment": "*",
   "entrypoints": {
     "main": ["dev.fall1ar.nightfall.NightfallMod"]
   },
+  "mixins": [
+    "nightfall.mixins.json"
+  ],
   "depends": {
     "fabricloader": ">=0.20.1",
     "minecraft": "~26.4.1",

@@ -9,17 +9,20 @@ import net.minecraft.world.level.saveddata.SavedData;
 import net.minecraft.world.level.saveddata.SavedDataType;
 
 /**
- * Состояние мира Nightfall, сохраняется в NBT мира.
+ * Per-world Nightfall state stored in the overworld's {@code SavedData} (NBT).
  *
- * <p>{@code night} — количество пережитых ночей (растёт на рассвете).
- * До первой ночи значение 0, поэтому ночь в процессе имеет номер
- * {@code night + 1}. Бонусы мобам выдаются по номеру текущей ночи:
- * ночью — {@code night + 1}, днём — последняя пережитая ночь ({@code night}).
+ * <p>{@code night} is the number of survived nights (incremented at dawn).
+ * Before the first night the value is 0, so the night in progress has number
+ * {@code night + 1}. Mobs receive bonuses based on the current night number:
+ * at night it is {@code night + 1}, during the day it is the last survived night.
+ *
+ * <p>This class and its getters form the stable state API exposed through
+ * {@link dev.fall1ar.nightfall.api.NightfallApi}.
  */
 public class NightfallState extends SavedData {
     public static final int FORMAT_VERSION = 1;
     public static final int DAY_TICKS = 24000;
-    /** Тик заката: с этого момента начинается ночь. */
+    /** Sunset tick: the night starts here. */
     public static final int SUNSET_TICK = 12000;
 
     public static final Codec<NightfallState> CODEC = RecordCodecBuilder.create(instance -> instance.group(
@@ -35,8 +38,8 @@ public class NightfallState extends SavedData {
             Identifier.fromNamespaceAndPath(NightfallMod.MOD_ID, "state"),
             NightfallState::new,
             CODEC,
-            // Файл всегда пишется текущей версией данных, поэтому тип только
-            // формальный — нужен конструктору SavedDataType.
+            // The file is always written in the current format, so the type is only
+            // formal — SavedDataType requires a data fixer type.
             DataFixTypes.SAVED_DATA_WORLD_CLOCKS
     );
 
@@ -60,25 +63,27 @@ public class NightfallState extends SavedData {
         this.configVersion = configVersion;
     }
 
+    /** Returns the state of the given server's overworld, creating it if needed. */
     public static NightfallState get(MinecraftServer server) {
         return server.overworld().getDataStorage().computeIfAbsent(TYPE);
     }
 
-    /** Номер игрового дня по абсолютному времени часов мира. */
+    /** Game day index from the absolute overworld clock time. */
     public static long dayIndex(long clockTime) {
         return Math.floorDiv(clockTime, DAY_TICKS);
     }
 
-    /** Идёт ли сейчас ночь (после заката, до рассвета). */
+    /** Whether it is currently night (after sunset, before dawn). */
     public static boolean isNightTime(long clockTime) {
         return Math.floorMod(clockTime, DAY_TICKS) >= SUNSET_TICK;
     }
 
-    /** Номер ночи, по которому сейчас считаются бонусы. */
+    /** Night number used for bonuses right now. */
     public int currentNightNumber(long clockTime) {
         return night + (isNightTime(clockTime) ? 1 : 0);
     }
 
+    /** Number of survived nights. */
     public int getNight() {
         return night;
     }
@@ -88,7 +93,7 @@ public class NightfallState extends SavedData {
         setDirty();
     }
 
-    /** Сбрасывает счётчик в 0 (команда /nightreset). */
+    /** Resets the counter to 0 (/nightreset). */
     public void reset(long clockTime) {
         long day = dayIndex(clockTime);
         boolean isNight = isNightTime(clockTime);
@@ -96,15 +101,15 @@ public class NightfallState extends SavedData {
         bloodMoonActive = false;
         sleptThisNight = false;
         lastProcessedDay = day;
-        // Если сейчас ночь, закат этого дня уже был; иначе следующий закат
-        // должен объявить ночь 1.
+        // At night this day's sunset already happened; during the day the next
+        // sunset must announce night 1.
         lastAnnouncedDay = isNight ? day : day - 1;
         setDirty();
     }
 
     /**
-     * Устанавливает номер ночи (команда /nightset): текущей, если сейчас ночь,
-     * или следующей, если сейчас день.
+     * Sets the night number (/nightset): the current night if it is night now,
+     * or the next night if it is day.
      */
     public void setNightForCommand(int requestedNight, long clockTime) {
         long day = dayIndex(clockTime);

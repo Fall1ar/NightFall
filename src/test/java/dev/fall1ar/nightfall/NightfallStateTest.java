@@ -44,7 +44,7 @@ class NightfallStateTest {
         state.incrementNight();
         assertEquals(3, state.getNight());
 
-        long nightTime = DAY + 13000; // ночь второго дня
+        long nightTime = DAY + 13000; // night of the second day
         state.reset(nightTime);
 
         assertEquals(0, state.getNight());

@@ -10,46 +10,97 @@ import java.io.Reader;
 import java.io.Writer;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.util.ArrayList;
+import java.util.LinkedHashSet;
+import java.util.List;
+import java.util.Locale;
 
 /**
- * Настройки мода, хранятся в {@code config/nightfall.json}.
- * Значения по умолчанию совпадают с docs/DESIGN.md.
+ * Mod settings stored in {@code config/nightfall.json}.
+ * Defaults match docs/DESIGN.md.
  */
 public final class NightfallConfig {
     private static final Gson GSON = new GsonBuilder().setPrettyPrinting().create();
     private static final String FILE_NAME = "nightfall.json";
 
+    /** Master switch. When false, no bonuses, events, announcements or boss bar are applied. */
     public boolean enabled = true;
+    /** When true, a night only counts if at least one player slept through it. */
     public boolean countOnlyWhenSleeping = false;
 
+    /** Bonus max health per night and its cap. */
     public double hpPerNight = 0.5;
     public double hpCap = 20.0;
+    /** Bonus attack damage per night and its cap. */
     public double damagePerNight = 0.25;
     public double damageCap = 4.0;
+    /** Bonus movement speed per night (0.005 = +0.5%) and its cap. */
     public double speedPerNight = 0.005;
     public double speedCap = 0.15;
 
+    /** Chat announcements on sunset. */
     public boolean announceInChat = true;
+
+    /** Elite mobs: one may spawn every {@code eliteEveryNights} nights with {@code eliteChance} probability. */
+    public boolean eliteMobsEnabled = true;
+    public int eliteEveryNights = 5;
+    public double eliteChance = 0.15;
+
+    /** Blood moons: every {@code bloodMoonEveryNights} nights spawns are denser and mobs do not burn in sunlight. */
+    public boolean bloodMoonEnabled = true;
+    public int bloodMoonEveryNights = 10;
+    /** Extra spawn attempts per player every 5 seconds during a blood moon (2.0 = two attempts). */
+    public double bloodMoonSpawnMultiplier = 2.0;
+    /** Upper bound of nearby monsters around a player during a blood moon (lag protection). */
+    public int bloodMoonMobCap = 40;
+    /** Mobs spawned during a blood moon are shielded from sunlight. */
+    public boolean bloodMoonMobsDontBurn = true;
+
+    /** Boss bar with the current night. */
+    public boolean bossBarEnabled = true;
+    public boolean bossBarOnlyAtNight = true;
+
+    /** Sounds and particles for elite mobs and blood moons. */
+    public boolean soundsEnabled = true;
+    public boolean particlesEnabled = true;
+
+    /**
+     * Message language: {@code "auto"} follows each player's Minecraft language,
+     * any other value forces that language code (for example {@code "en_us"}).
+     */
+    public String language = "auto";
+
+    /**
+     * Entity ids that never receive Nightfall bonuses or elite status.
+     * Bosses (Ender Dragon, Wither) are always excluded in code as well.
+     */
+    public List<String> excludedEntities = new ArrayList<>(List.of(
+            "minecraft:ender_dragon",
+            "minecraft:wither"
+    ));
+
+    /** Vanilla permission level required for administrative commands (0-4, 2 = gamemasters/ops). */
+    public int commandPermissionLevel = 2;
 
     public static NightfallConfig load() {
         Path path = FabricLoader.getInstance().getConfigDir().resolve(FILE_NAME);
         if (!Files.exists(path)) {
             NightfallConfig config = new NightfallConfig();
+            config.validate();
             config.save(path);
             return config;
         }
-
         try (Reader reader = Files.newBufferedReader(path)) {
             NightfallConfig config = GSON.fromJson(reader, NightfallConfig.class);
             if (config == null) {
                 throw new JsonParseException("empty config file");
             }
             config.validate();
-            // Перезаписываем файл, чтобы новые поля появились в конфиге игрока.
+            // Rewrite the file so newly added fields appear in the player's config.
             config.save(path);
             return config;
         } catch (IOException | JsonParseException e) {
-            NightfallMod.LOGGER.error("Не удалось прочитать {}, используются значения по умолчанию", path, e);
+            NightfallMod.LOGGER.error("Could not read {}, using defaults", path, e);
             NightfallConfig config = new NightfallConfig();
             config.validate();
             return config;
@@ -57,8 +108,8 @@ public final class NightfallConfig {
     }
 
     /**
-     * Приводит коэффициенты к безопасным значениям: отрицательные бонусы
-     * запрещены, чтобы мод не ослаблял мобов.
+     * Clamps coefficients to safe values: negative bonuses are forbidden so the mod
+     * never weakens mobs, probabilities stay within 0..1 and lists are normalized.
      */
     public void validate() {
         hpPerNight = Math.max(0.0, hpPerNight);
@@ -67,6 +118,71 @@ public final class NightfallConfig {
         damageCap = Math.max(0.0, damageCap);
         speedPerNight = Math.max(0.0, speedPerNight);
         speedCap = Math.max(0.0, speedCap);
+
+        eliteEveryNights = Math.max(0, eliteEveryNights);
+        eliteChance = clamp(eliteChance, 0.0, 1.0);
+
+        bloodMoonEveryNights = Math.max(0, bloodMoonEveryNights);
+        bloodMoonSpawnMultiplier = clamp(bloodMoonSpawnMultiplier, 0.0, 10.0);
+        bloodMoonMobCap = Math.max(0, bloodMoonMobCap);
+
+        commandPermissionLevel = (int) clamp(commandPermissionLevel, 0, 4);
+
+        if (language == null || language.isBlank()) {
+            language = "auto";
+        } else {
+            language = language.trim().toLowerCase(Locale.ROOT).replace('-', '_');
+        }
+
+        if (excludedEntities == null) {
+            excludedEntities = new ArrayList<>();
+        }
+        LinkedHashSet<String> normalized = new LinkedHashSet<>();
+        for (String id : excludedEntities) {
+            if (id == null) {
+                continue;
+            }
+            String value = id.trim().toLowerCase(Locale.ROOT);
+            if (!value.isEmpty()) {
+                normalized.add(value);
+            }
+        }
+        excludedEntities = new ArrayList<>(normalized);
+    }
+
+    /** Copies all values from {@code other} into this instance (used by /nightreload). */
+    public void copyFrom(NightfallConfig other) {
+        this.enabled = other.enabled;
+        this.countOnlyWhenSleeping = other.countOnlyWhenSleeping;
+        this.hpPerNight = other.hpPerNight;
+        this.hpCap = other.hpCap;
+        this.damagePerNight = other.damagePerNight;
+        this.damageCap = other.damageCap;
+        this.speedPerNight = other.speedPerNight;
+        this.speedCap = other.speedCap;
+        this.announceInChat = other.announceInChat;
+        this.eliteMobsEnabled = other.eliteMobsEnabled;
+        this.eliteEveryNights = other.eliteEveryNights;
+        this.eliteChance = other.eliteChance;
+        this.bloodMoonEnabled = other.bloodMoonEnabled;
+        this.bloodMoonEveryNights = other.bloodMoonEveryNights;
+        this.bloodMoonSpawnMultiplier = other.bloodMoonSpawnMultiplier;
+        this.bloodMoonMobCap = other.bloodMoonMobCap;
+        this.bloodMoonMobsDontBurn = other.bloodMoonMobsDontBurn;
+        this.bossBarEnabled = other.bossBarEnabled;
+        this.bossBarOnlyAtNight = other.bossBarOnlyAtNight;
+        this.soundsEnabled = other.soundsEnabled;
+        this.particlesEnabled = other.particlesEnabled;
+        this.language = other.language;
+        this.excludedEntities = new ArrayList<>(other.excludedEntities);
+        this.commandPermissionLevel = other.commandPermissionLevel;
+    }
+
+    private static double clamp(double value, double min, double max) {
+        if (Double.isNaN(value)) {
+            return min;
+        }
+        return Math.max(min, Math.min(max, value));
     }
 
     private void save(Path path) {
@@ -76,7 +192,7 @@ public final class NightfallConfig {
                 GSON.toJson(this, writer);
             }
         } catch (IOException e) {
-            NightfallMod.LOGGER.error("Не удалось сохранить {}", path, e);
+            NightfallMod.LOGGER.error("Could not save {}", path, e);
         }
     }
 }

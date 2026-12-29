@@ -1,5 +1,7 @@
 package dev.fall1ar.nightfall;
 
+import dev.fall1ar.nightfall.i18n.Messages;
+import dev.fall1ar.nightfall.i18n.PlayerLanguage;
 import net.fabricmc.fabric.api.entity.event.v1.EntitySleepEvents;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import net.minecraft.network.chat.Component;
@@ -9,28 +11,27 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.level.Level;
 
 /**
- * Следит за временем суток в обычном мире: объявляет закат и засчитывает
- * пережитую ночь на рассвете.
+ * Tracks the time of day in the overworld: announces sunset, starts blood moons
+ * and counts a survived night at dawn.
  */
 public final class NightEventHandler {
     private NightEventHandler() {
     }
 
-    public static void register(NightfallConfig config) {
+    public static void register() {
         ServerTickEvents.END_LEVEL_TICK.register(level -> {
-            if (!config.enabled) {
+            if (!NightfallMod.config().enabled) {
                 return;
             }
             if (level.dimension() != Level.OVERWORLD) {
                 return;
             }
-            tickOverworld(level, config);
+            tickOverworld(level);
         });
-
-        // Запоминаем, что ночью хотя бы один игрок спал — нужно для
-        // countOnlyWhenSleeping.
+        // Remember whether at least one player slept this night — needed for countOnlyWhenSleeping.
         EntitySleepEvents.START_SLEEPING.register((entity, sleepingPos) -> {
-            if (!config.enabled || !(entity instanceof ServerPlayer)) {
+            NightfallConfig cfg = NightfallMod.config();
+            if (!cfg.enabled || !(entity instanceof ServerPlayer)) {
                 return;
             }
             if (!(entity.level() instanceof ServerLevel level) || level.dimension() != Level.OVERWORLD) {
@@ -46,17 +47,17 @@ public final class NightEventHandler {
         });
     }
 
-    private static void tickOverworld(ServerLevel level, NightfallConfig config) {
+    private static void tickOverworld(ServerLevel level) {
+        NightfallConfig cfg = NightfallMod.config();
         MinecraftServer server = level.getServer();
         NightfallState state = NightfallState.get(server);
         long clockTime = level.getOverworldClockTime();
         long day = NightfallState.dayIndex(clockTime);
         boolean isNight = NightfallState.isNightTime(clockTime);
-
         if (!isNight) {
-            // Рассвет нового дня. day == 0 — старт нового мира, ночь ещё не шла.
+            // Dawn of a new day. day == 0 is a fresh world where no night has passed yet.
             if (day > 0 && day > state.getLastProcessedDay()) {
-                boolean survived = !config.countOnlyWhenSleeping || state.hasSleptThisNight();
+                boolean survived = !cfg.countOnlyWhenSleeping || state.hasSleptThisNight();
                 if (survived) {
                     state.incrementNight();
                 }
@@ -67,20 +68,39 @@ public final class NightEventHandler {
             }
             return;
         }
-
-        // Закат: объявляем номер наступающей ночи один раз за игровой день.
+        // Sunset: announce the upcoming night once per game day.
         if (state.getLastAnnouncedDay() != day) {
             state.setLastAnnouncedDay(day);
             state.setSleptThisNight(false);
             int nightNumber = state.getNight() + 1;
+            boolean bloodMoon = DifficultyCurve.isBloodMoonNight(nightNumber, cfg);
+            boolean elite = DifficultyCurve.isEliteNight(nightNumber, cfg);
+            state.setBloodMoonActive(bloodMoon);
             state.setDirty();
-            if (config.announceInChat) {
-                broadcast(server, String.format("Ночь %d. Мобы стали сильнее.", nightNumber));
+            if (bloodMoon) {
+                BloodMoonHandler.onStart(level, cfg);
+            }
+            if (cfg.announceInChat) {
+                String key;
+                if (bloodMoon) {
+                    key = "nightfall.chat.blood_moon";
+                } else if (elite) {
+                    key = "nightfall.chat.elite";
+                } else {
+                    key = "nightfall.chat.night";
+                }
+                broadcast(level, cfg, key, nightNumber);
+                if (!bloodMoon && DifficultyCurve.isBloodMoonNight(nightNumber + 1, cfg)) {
+                    broadcast(level, cfg, "nightfall.chat.blood_moon_tomorrow");
+                }
             }
         }
     }
 
-    private static void broadcast(MinecraftServer server, String message) {
-        server.getPlayerList().broadcastSystemMessage(Component.literal(message), false);
+    private static void broadcast(ServerLevel level, NightfallConfig cfg, String key, Object... args) {
+        for (ServerPlayer player : level.getPlayers(p -> true)) {
+            String language = PlayerLanguage.of(player, cfg);
+            player.sendSystemMessage(Component.literal(Messages.format(language, key, args)));
+        }
     }
 }
