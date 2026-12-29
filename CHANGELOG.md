@@ -3,7 +3,9 @@
 All notable changes to Nightfall are documented here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses [Semantic Versioning](https://semver.org/).
 
 ## [1.5.0] - 2026-12-30
+
 ### Added
+
 - World record: `bestNight` in the world state stores the highest night counter the world has ever reached.
   - Updated whenever the counter passes it at dawn; a chat line `New record: N nights survived!` is sent to online players (skipped on night 1 and when `announceInChat` is off).
   - Shown by `/nightinfo` and as a line in `/nightinfo details`.
@@ -12,8 +14,11 @@ All notable changes to Nightfall are documented here. The format follows [Keep a
   - Existing saves load with the record set to at least their current night counter.
 - New chat and command strings localized in all 43 bundled languages.
 - Unit tests for record tracking, keeping it across `/nightreset`, wiping it and passing it again.
+
 ## [1.4.0] - 2026-12-30
+
 ### Added
+
 - Difficulty profiles: named presets of the curve and caps (`hpPerNight`, `hpCap`, `damagePerNight`, `damageCap`, `speedPerNight`, `speedCap`), `eliteChance` and `bloodMoonSpawnMultiplier`.
   - Built-in presets `chill`, `normal` (matches the previous defaults) and `hardcore`, plus any custom presets added under `profiles` in the config.
   - `/nightprofile <name>` applies a preset to the live values, validates and saves the config; `/nightprofile` with no argument lists the profiles and the active one.
@@ -21,6 +26,7 @@ All notable changes to Nightfall are documented here. The format follows [Keep a
   - `/nightinfo details` now shows the active profile, reported as `custom` when the live values match no preset.
 - Profile names, command feedback and the details line localized in all 43 bundled languages.
 - Unit tests for preset detection, applying presets, custom detection, validation of the profiles map and deep copies.
+
 ## [1.3.0] - 2026-12-30
 
 ### Added
@@ -33,7 +39,7 @@ All notable changes to Nightfall are documented here. The format follows [Keep a
 - Translation keys for the blood moon survivor message and the rewards line in all 43 bundled languages.
 - Unit tests for XP scaling and caps, elite loot chance, drop kind rolls and config clamping.
 
-
+## [1.2.0] - 2026-12-30
 
 ### Added
 
@@ -49,7 +55,7 @@ All notable changes to Nightfall are documented here. The format follows [Keep a
 - Boss name, trophy, chat lines and command lines localized in all 43 bundled languages.
 - Unit tests for the boss schedule, boss health formula, permanent reward cap, boss mob validation and config clamping.
 
-
+## [1.1.0] - 2026-12-30
 
 ### Added
 
