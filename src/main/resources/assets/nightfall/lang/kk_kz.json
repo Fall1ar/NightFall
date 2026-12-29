@@ -40,5 +40,7 @@
   "nightfall.boss.trophy": "Nightfall кубогі",
   "nightfall.command.info.boss": "Босс түні",
   "nightfall.command.details.boss": "Босс: әр %d түн сайын · келесі %d",
-  "nightfall.command.details.boss_kills": "Өлтірілген босстар: %d"
+  "nightfall.command.details.boss_kills": "Өлтірілген босстар: %d",
+  "nightfall.chat.blood_moon_survived": "Қанды айдан аман қалдыңыз · Регенерация және Сіңіру %d сек",
+  "nightfall.command.details.rewards": "Сыйлықтар: +%.0f%% тәжірибе · элита луты %.0f%%"
 }

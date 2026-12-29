@@ -1,6 +1,7 @@
 package dev.fall1ar.nightfall.command;
 
 import dev.fall1ar.nightfall.DifficultyCurve;
+import dev.fall1ar.nightfall.LootHandler;
 import dev.fall1ar.nightfall.NightfallConfig;
 import dev.fall1ar.nightfall.NightfallMod;
 import dev.fall1ar.nightfall.NightfallState;
@@ -147,6 +148,13 @@ public final class NightCommands {
                     Messages.format(language, modifier.translationKey())));
         } else {
             lines.add(Messages.format(language, "nightfall.command.details.modifier_none"));
+        }
+        boolean xpOn = cfg.xpBonusEnabled && cfg.xpBonusPerNight > 0.0;
+        boolean lootOn = cfg.eliteLootEnabled && cfg.eliteLootChance > 0.0;
+        if (xpOn || lootOn) {
+            double xpPercent = LootHandler.xpBonusMultiplier(nightNumber, cfg) * 100.0;
+            double lootPercent = lootOn ? cfg.eliteLootChance * 100.0 : 0.0;
+            lines.add(Messages.format(language, "nightfall.command.details.rewards", xpPercent, lootPercent));
         }
         boolean eliteOn = cfg.eliteMobsEnabled && cfg.eliteEveryNights > 0;
         boolean bloodMoonOn = cfg.bloodMoonEnabled && cfg.bloodMoonEveryNights > 0;

@@ -2,7 +2,19 @@
 
 All notable changes to Nightfall are documented here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses [Semantic Versioning](https://semver.org/).
 
-## [1.2.0] - 2026-12-30
+## [1.3.0] - 2026-12-30
+
+### Added
+
+- Reward scaling so long survival pays off:
+  - Hostile mobs killed at night drop extra XP: +5% per night, capped at +100% (`xpBonusEnabled`, `xpBonusPerNight`, `xpBonusCap`).
+  - Elites have a 35% chance to drop bonus loot (`eliteLootEnabled`, `eliteLootChance`): enchanted gear (tier and enchantment level grow with the night), a small stack of valuables (iron, gold, emeralds, diamonds from night 20) or a bottle o' enchanting.
+  - Surviving a blood moon gives every overworld player Regeneration I and Absorption I for 5 minutes (`bloodMoonSurvivorBuffEnabled`, `bloodMoonSurvivorBuffSeconds`) with a chat line.
+- `/nightinfo details` shows the current XP bonus and elite loot chance.
+- Translation keys for the blood moon survivor message and the rewards line in all 43 bundled languages.
+- Unit tests for XP scaling and caps, elite loot chance, drop kind rolls and config clamping.
+
+
 
 ### Added
 

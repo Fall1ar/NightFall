@@ -40,5 +40,7 @@
   "nightfall.boss.trophy": "Nightfall kubogi",
   "nightfall.command.info.boss": "Boss kechasi",
   "nightfall.command.details.boss": "Boss: har %d kechada · keyingi %d",
-  "nightfall.command.details.boss_kills": "O'ldirilgan bosslar: %d"
+  "nightfall.command.details.boss_kills": "O'ldirilgan bosslar: %d",
+  "nightfall.chat.blood_moon_survived": "Qonli oydan omon qoldingiz · Regeneratsiya va Yutish %d soniya",
+  "nightfall.command.details.rewards": "Mukofotlar: +%.0f%% tajriba · elita luti %.0f%%"
 }

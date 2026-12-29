@@ -35,6 +35,7 @@ public class NightfallMod implements ModInitializer {
         MobSpawnHandler.register();
         BloodMoonHandler.register();
         BossNightHandler.register();
+        LootHandler.register();
         ModifierEffects.register();
         NightBossBar.register();
         NightCommands.register();

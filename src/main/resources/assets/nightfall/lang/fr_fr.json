@@ -40,5 +40,7 @@
   "nightfall.boss.trophy": "Trophée de Nightfall",
   "nightfall.command.info.boss": "Nuit du boss",
   "nightfall.command.details.boss": "Boss : toutes les %d nuits · prochaine %d",
-  "nightfall.command.details.boss_kills": "Boss vaincus : %d"
+  "nightfall.command.details.boss_kills": "Boss vaincus : %d",
+  "nightfall.chat.blood_moon_survived": "Lune de sang survécue · Régénération et Absorption pendant %d s",
+  "nightfall.command.details.rewards": "Récompenses : +%.0f%% XP · butin d'élite %.0f%%"
 }

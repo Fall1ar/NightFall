@@ -40,5 +40,7 @@
   "nightfall.boss.trophy": "夜臨戰利品",
   "nightfall.command.info.boss": "首領之夜",
   "nightfall.command.details.boss": "首領：每 %d 夜 · 下一次 %d",
-  "nightfall.command.details.boss_kills": "已擊敗首領：%d"
+  "nightfall.command.details.boss_kills": "已擊敗首領：%d",
+  "nightfall.chat.blood_moon_survived": "度過血月 · 生命恢復與傷害吸收 %d 秒",
+  "nightfall.command.details.rewards": "獎勵：+%.0f%% 經驗 · 精英戰利品 %.0f%%"
 }

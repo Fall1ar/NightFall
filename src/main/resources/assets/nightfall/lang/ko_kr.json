@@ -40,5 +40,7 @@
   "nightfall.boss.trophy": "나이트폴 트로피",
   "nightfall.command.info.boss": "보스의 밤",
   "nightfall.command.details.boss": "보스: %d일 밤마다 · 다음 %d",
-  "nightfall.command.details.boss_kills": "처치한 보스: %d"
+  "nightfall.command.details.boss_kills": "처치한 보스: %d",
+  "nightfall.chat.blood_moon_survived": "블러드 문 생존 · 재생과 흡수 %d초",
+  "nightfall.command.details.rewards": "보상: XP +%.0f%% · 엘리트 전리품 %.0f%%"
 }

@@ -40,5 +40,7 @@
   "nightfall.boss.trophy": "Trofeum Nightfall",
   "nightfall.command.info.boss": "Noc bossa",
   "nightfall.command.details.boss": "Boss: co %d nocy · następny %d",
-  "nightfall.command.details.boss_kills": "Pokonani bossowie: %d"
+  "nightfall.command.details.boss_kills": "Pokonani bossowie: %d",
+  "nightfall.chat.blood_moon_survived": "Krwawy Księżyc przetrwany · Regeneracja i Pochłanianie przez %d s",
+  "nightfall.command.details.rewards": "Nagrody: +%.0f%% XP · łup elit %.0f%%"
 }

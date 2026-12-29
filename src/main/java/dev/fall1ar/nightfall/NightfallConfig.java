@@ -70,6 +70,16 @@ public final class NightfallConfig {
     public double bossKillBonusHealth = 1.0;
     public double bossKillBonusHealthCap = 5.0;
 
+    /** Reward scaling: extra XP from hostile kills, bonus loot from elites, survivor buff. */
+    public boolean xpBonusEnabled = true;
+    /** Extra XP fraction per night (0.05 = +5%) and its cap. */
+    public double xpBonusPerNight = 0.05;
+    public double xpBonusCap = 1.0;
+    public boolean eliteLootEnabled = true;
+    public double eliteLootChance = 0.35;
+    public boolean bloodMoonSurvivorBuffEnabled = true;
+    public int bloodMoonSurvivorBuffSeconds = 300;
+
     /**
      * Night modifiers: one random theme per night, chosen deterministically from
      * the night number. Blood moon nights skip modifiers.
@@ -158,6 +168,10 @@ public final class NightfallConfig {
         bossMob = normalizeBossMob(bossMob);
         bossKillBonusHealth = clamp(bossKillBonusHealth, 0.0, 20.0);
         bossKillBonusHealthCap = clamp(bossKillBonusHealthCap, 0.0, 100.0);
+        xpBonusPerNight = clamp(xpBonusPerNight, 0.0, 10.0);
+        xpBonusCap = clamp(xpBonusCap, 0.0, 100.0);
+        eliteLootChance = clamp(eliteLootChance, 0.0, 1.0);
+        bloodMoonSurvivorBuffSeconds = (int) clamp(bloodMoonSurvivorBuffSeconds, 0, 3600);
         swiftSpeedBonus = clamp(swiftSpeedBonus, 0.0, 2.0);
         armoredEliteMultiplier = clamp(armoredEliteMultiplier, 1.0, 10.0);
         swarmSpawnMultiplier = clamp(swarmSpawnMultiplier, 0.0, 10.0);
@@ -226,6 +240,13 @@ public final class NightfallConfig {
         this.bossMob = other.bossMob;
         this.bossKillBonusHealth = other.bossKillBonusHealth;
         this.bossKillBonusHealthCap = other.bossKillBonusHealthCap;
+        this.xpBonusEnabled = other.xpBonusEnabled;
+        this.xpBonusPerNight = other.xpBonusPerNight;
+        this.xpBonusCap = other.xpBonusCap;
+        this.eliteLootEnabled = other.eliteLootEnabled;
+        this.eliteLootChance = other.eliteLootChance;
+        this.bloodMoonSurvivorBuffEnabled = other.bloodMoonSurvivorBuffEnabled;
+        this.bloodMoonSurvivorBuffSeconds = other.bloodMoonSurvivorBuffSeconds;
         this.modifiersEnabled = other.modifiersEnabled;
         this.allowedModifiers = new ArrayList<>(other.allowedModifiers);
         this.swiftSpeedBonus = other.swiftSpeedBonus;

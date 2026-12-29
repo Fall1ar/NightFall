@@ -40,5 +40,7 @@
   "nightfall.boss.trophy": "Nightfall Kupası",
   "nightfall.command.info.boss": "Boss gecesi",
   "nightfall.command.details.boss": "Boss: her %d gecede · sonraki %d",
-  "nightfall.command.details.boss_kills": "Yenilen bosslar: %d"
+  "nightfall.command.details.boss_kills": "Yenilen bosslar: %d",
+  "nightfall.chat.blood_moon_survived": "Kanlı Ay atlatıldı · %d sn Rejenerasyon ve Emilim",
+  "nightfall.command.details.rewards": "Ödüller: +%.0f%% XP · seçkin ganimeti %.0f%%"
 }

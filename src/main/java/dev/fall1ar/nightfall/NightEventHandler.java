@@ -59,6 +59,10 @@ public final class NightEventHandler {
             if (day > 0 && day > state.getLastProcessedDay()) {
                 BossNightHandler.onDawn(level, cfg);
                 boolean survived = !cfg.countOnlyWhenSleeping || state.hasSleptThisNight();
+                if (survived && state.isBloodMoonActive()
+                        && DifficultyCurve.isBloodMoonNight(state.getNight() + 1, cfg)) {
+                    LootHandler.onBloodMoonSurvived(level, cfg);
+                }
                 if (survived) {
                     state.incrementNight();
                 }

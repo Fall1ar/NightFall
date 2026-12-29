@@ -40,5 +40,7 @@
   "nightfall.boss.trophy": "Трофей Найтфолла",
   "nightfall.command.info.boss": "Ніч боса",
   "nightfall.command.details.boss": "Бос: кожні %d ночей · наступний %d",
-  "nightfall.command.details.boss_kills": "Вбито босів: %d"
+  "nightfall.command.details.boss_kills": "Вбито босів: %d",
+  "nightfall.chat.blood_moon_survived": "Криваву луну пережито · Регенерація та Поглинання на %d с",
+  "nightfall.command.details.rewards": "Нагороди: +%.0f%% досвіду · лут еліт %.0f%%"
 }
