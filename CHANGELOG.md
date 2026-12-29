@@ -2,6 +2,17 @@
 
 All notable changes to Nightfall are documented here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses [Semantic Versioning](https://semver.org/).
 
+## [1.6.0] - 2026-12-30
+
+### Added
+
+- Config option `bloodMoonMobs`: entity ids that blood moons may spawn, default `minecraft:zombie`, `minecraft:skeleton`, `minecraft:spider`, `minecraft:creeper`.
+  - The list is trimmed, lowercased and deduplicated on load; an empty list falls back to the defaults.
+  - Ids in `excludedEntities` are skipped, and the Ender Dragon and Wither are never spawned; if everything is excluded it falls back to the non-excluded defaults.
+  - Unknown ids and entity types that are not mobs are ignored when spawning.
+- Blood moons are explicitly overworld-only: spawns, the horn/particle cue and the red boss bar apply to overworld players only, and players in other dimensions get no announcement or boss bar color.
+- Unit tests for spawn list parsing, exclusion filtering, config validation, deep copies and dimension handling.
+
 ## [1.5.0] - 2026-12-30
 
 ### Added

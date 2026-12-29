@@ -15,7 +15,7 @@ Nightfall is a lightweight, server-side Fabric mod for Minecraft Java Edition 26
 - **Night counter** stored per world; survives restarts and player deaths.
 - **Readable difficulty curve** with caps, so late nights stay challenging instead of impossible.
 - **Elite nights** every 5 nights: some mobs spawn with armor, a sword, a potion effect and a nameplate.
-- **Blood moons** every 10 nights: extra hostile spawns around every player and mobs that do not burn in sunlight.
+- **Blood moons** every 10 nights: extra hostile spawns around every player from a configurable mob list, and mobs that do not burn in sunlight.
 - **Night modifiers**: one random theme per night (Fog, Darkness, Swift, Swarm, Armored) picked deterministically from the night number, announced at sunset.
 - **Boss night** every 25 nights: a named mini-boss with its own boss bar rises near every player, drops a trophy and grants its killer a small permanent max health bonus.
 - **Rewards that scale**: extra XP from night kills, bonus loot from elites and a short survivor buff after a blood moon.
@@ -52,7 +52,7 @@ Examples: night 1 gives +0.5 HP, +0.25 damage and +0.5% speed; night 10 gives +5
 
 **Elite nights** (every 5 nights by default): each newly spawned hostile mob has a 15% chance to become elite. Elites wear armor and carry a sword that improve with the night number (leather/stone before night 15, iron from night 15, diamond from night 30), get one of Speed, Fire Resistance or Regeneration, a localized nameplate prefix and a particle/sound cue.
 
-**Blood moons** (every 10 nights by default): the night starts with a horn and particles, extra hostile mobs spawn around players every 5 seconds up to a configurable nearby cap, and mobs spawned during the blood moon are immune to sunlight. Players are warned the night before.
+**Blood moons** (every 10 nights by default): the night starts with a horn and particles, extra hostile mobs spawn around players every 5 seconds up to a configurable nearby cap, and mobs spawned during the blood moon are immune to sunlight. Players are warned the night before. Blood moons only happen in the overworld: spawns, the horn/particle cue and the red boss bar apply to players in the overworld, while players in the Nether, the End or a custom dimension see no blood moon announcement and get no red boss bar. The spawned mobs come from `bloodMoonMobs` (default zombie, skeleton, spider, creeper); ids listed in `excludedEntities` are skipped, and the Ender Dragon and Wither are never spawned. If the list ends up empty or contains only excluded ids, it falls back to the default mobs that are not excluded.
 
 **Boss night** (every 25 nights by default): a named mini-boss, the Herald of the Long Night, rises near every overworld player at nightfall. It is an enlarged (1.6x) zombie or skeleton with diamond armor and sword, fire resistance, regeneration, knockback resistance and custom health `(20 + curve bonus) * bossHealthMultiplier` (130 HP on night 25 with defaults). It has its own red boss bar, visible only to players in its dimension. Killing it drops a Nightfall Trophy (a named, glinted nether star), counts the kill in the world state and gives the killer a permanent +1 max health per kill up to +5. If it is still alive at dawn it vanishes and the night still counts. Set `bossMob` to `minecraft:skeleton` for a skeleton boss instead of the default zombie.
 
@@ -120,6 +120,7 @@ The required permission level for administrative commands is set by `commandPerm
   "bloodMoonSpawnMultiplier": 2.0,
   "bloodMoonMobCap": 40,
   "bloodMoonMobsDontBurn": true,
+  "bloodMoonMobs": ["minecraft:zombie", "minecraft:skeleton", "minecraft:spider", "minecraft:creeper"],
   "bossNightEnabled": true,
   "bossNightEveryNights": 25,
   "bossHealthMultiplier": 4.0,
@@ -187,6 +188,7 @@ The required permission level for administrative commands is set by `commandPerm
 - `countOnlyWhenSleeping`: when `true`, a night only counts if at least one player slept through it.
 - `bloodMoonSpawnMultiplier`: extra spawn attempts per player every 5 seconds (2.0 = two attempts).
 - `bloodMoonMobCap`: maximum nearby monsters around a player during a blood moon (0 disables the cap).
+- `bloodMoonMobs`: entity ids blood moons may spawn (default `minecraft:zombie`, `minecraft:skeleton`, `minecraft:spider`, `minecraft:creeper`). Entries are trimmed and lowercased, duplicates are dropped, unknown or non-mob ids are ignored at spawn time, and anything in `excludedEntities` is skipped.
 - `bossMob`: `minecraft:zombie` or `minecraft:skeleton`; any other value falls back to a zombie.
 - `bossKillBonusHealth` / `bossKillBonusHealthCap`: permanent max health the boss killer gains per kill and the total cap (0 disables the reward).
 - `xpBonusPerNight` / `xpBonusCap`: extra XP fraction per night (0.05 = +5%) and its cap (1.0 = +100%).

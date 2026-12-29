@@ -59,6 +59,12 @@ public final class NightfallConfig {
     public boolean bloodMoonMobsDontBurn = true;
 
     /**
+     * Entity ids that blood moons may spawn around players (default zombie,
+     * skeleton, spider, creeper). Ids in {@code excludedEntities} are skipped.
+     */
+    public List<String> bloodMoonMobs = new ArrayList<>(BloodMoonHandler.DEFAULT_SPAWN_IDS);
+
+    /**
      * Boss night: every {@code bossNightEveryNights} nights a named mini-boss
      * rises near each overworld player.
      */
@@ -173,6 +179,7 @@ public final class NightfallConfig {
         bloodMoonEveryNights = Math.max(0, bloodMoonEveryNights);
         bloodMoonSpawnMultiplier = clamp(bloodMoonSpawnMultiplier, 0.0, 10.0);
         bloodMoonMobCap = Math.max(0, bloodMoonMobCap);
+        bloodMoonMobs = BloodMoonHandler.normalizeSpawnList(bloodMoonMobs);
         bossNightEveryNights = Math.max(0, bossNightEveryNights);
         bossHealthMultiplier = clamp(bossHealthMultiplier, 1.0, 50.0);
         bossMob = normalizeBossMob(bossMob);
@@ -290,6 +297,7 @@ public final class NightfallConfig {
         this.bloodMoonSpawnMultiplier = other.bloodMoonSpawnMultiplier;
         this.bloodMoonMobCap = other.bloodMoonMobCap;
         this.bloodMoonMobsDontBurn = other.bloodMoonMobsDontBurn;
+        this.bloodMoonMobs = new ArrayList<>(other.bloodMoonMobs);
         this.bossNightEnabled = other.bossNightEnabled;
         this.bossNightEveryNights = other.bossNightEveryNights;
         this.bossHealthMultiplier = other.bossHealthMultiplier;
