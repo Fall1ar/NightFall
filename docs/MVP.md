@@ -1,46 +1,31 @@
-# Nightfall — MVP (v0.1)
+# Nightfall — MVP (v0.1) status
 
-Цель: за 2–3 недели получить мод, который можно выложить на CurseForge и Modrinth и который не стыдно показать.
+Goal: a mod that can be published and shown without embarrassment. This page records what the original MVP included and its current status; all items were completed by v1.0.0.
 
-## Что входит
+## Included
 
-1. **Счётчик ночей** — `NightfallState`, сохраняется в мире, переживает перезапуск и смерть игрока.
-2. **Кривая сложности** — HP, урон, скорость с потолками. Применяется к новым враждебным мобам при спавне.
-3. **Сообщение в чат на закате** — «Ночь N. Мобы стали сильнее.»
-4. **Команды** — `/nightinfo`, `/nightreset`, `/nightset <n>`.
-5. **Конфиг** — `config/nightfall.json` с коэффициентами и выключателями.
-6. **Публикация** — CurseForge + Modrinth, описание, скриншот, короткий трейлер.
+1. **Night counter** — `NightfallState`, saved per world, survives restarts and player death.
+2. **Difficulty curve** — HP, damage and speed with caps, applied to new hostile mobs at spawn.
+3. **Chat message at sunset** — localized short night message.
+4. **Commands** — `/nightinfo`, `/nightreset`, `/nightset <n>` (plus `/nightadd`, `/nightreload` in 1.0).
+5. **Config** — `config/nightfall.json` with coefficients and switches.
+6. **Publication** — CurseForge and Modrinth pages were planned but have not been created; the repository and GitHub release are ready.
 
-## Что осознанно вырезано из v0.1
+## Deliberately left out of v0.1 (later delivered)
 
-- Кровавые ночи (v0.2)
-- Элитные мобы с бронёй и оружием (v0.2)
-- Боссбар и визуальные эффекты (v0.3)
-- Порт на NeoForge (v0.4+)
-- GUI-настройки в игре (никогда, если не попросят)
+- Blood moons — delivered in v0.2.
+- Elite mobs with armor and weapons — delivered in v0.2.
+- Boss bar and visual effects — delivered in v0.3.
+- NeoForge port — not delivered in 1.0 (see ROADMAP).
+- In-game GUI settings — not planned.
 
-## Критерии готовности
+## Completion checklist
 
-- [ ] Новый мир: ночь 1, мобы с базовыми статами. — формула из DESIGN считает бонус от номера ночи, поэтому на ночи 1 уже даётся +0.5 HP; нужно решение: оставить формулу или считать бонус от числа пережитых ночей.
-- [x] `/nightset 30` → мобы с потолковыми бонусами (урон +4 и скорость +15% — потолок; HP +15 из +20, потолок HP достигается на 40-й ночи).
-- [x] Перезапуск мира сохраняет счётчик.
-- [x] Смерть игрока не сбрасывает счётчик (счётчик хранится в `SavedData` мира, а не у игрока).
-- [x] Мирные мобы и боссы не затронуты.
-- [x] Мод собирается `./gradlew build` на JDK 25.
-- [x] jar загружается в Fabric 26.4.1 без ошибок.
-- [ ] Страницы на CurseForge и Modrinth опубликованы.
-
-## Оценка времени
-
-| Этап | Дни |
-|---|---|
-| Настройка проекта (Loom, Gradle, Fabric API) | 1 |
-| `NightfallState` + сохранение | 1–2 |
-| `DifficultyCurve` + тесты | 1 |
-| `MobSpawnHandler` (атрибуты) | 2–3 |
-| `NightEventHandler` (закат/рассвет) | 1–2 |
-| Команды + конфиг | 1–2 |
-| Тесты в игре, багфиксы | 2–3 |
-| Публикация, описание, трейлер | 2 |
-
-Итого: ~11–16 рабочих дней. Реалистично — 2–3 недели в свободном режиме.
+- [x] New world: night 1 uses the documented formula (+0.5 HP, +0.25 damage, +0.5% speed). The formula was kept by explicit owner decision.
+- [x] `/nightset 30` → mobs receive capped damage (+4) and speed (+15%); health is +15 of +20 and reaches the cap on night 40.
+- [x] Restarting the world preserves the counter.
+- [x] Player death does not reset the counter (`SavedData` per world).
+- [x] Passive mobs and bosses are unaffected.
+- [x] `./gradlew build` succeeds on JDK 25.
+- [x] The jar loads in Fabric 26.4.1 without errors (dev server smoke test).
+- [ ] CurseForge and Modrinth pages published.

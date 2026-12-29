@@ -1,133 +1,141 @@
-# Nightfall — дизайн
+# Nightfall — Design
 
-## 1. Идея
+## 1. Idea
 
-**Nightfall** — мод для Minecraft Java Edition (Fabric), который превращает выживание в гонку со временем.
+**Nightfall** is a Minecraft Java Edition (Fabric) mod that turns survival into a race against time. Every survived night makes hostile mobs a little stronger. The day stays vanilla: build, craft, recover, prepare. At night the world tests how ready you are.
 
-Каждая пережитая ночь делает враждебных мобов немного сильнее. День остаётся обычным: днём игрок строит базу, крафтит, восстанавливается, готовится. Ночью мир проверяет, насколько он готов.
+This is not a hardcore mode and not "mobs from hell". It is a **clear, readable curve** that does not kill the player on night 5 and does not turn night 50 into endless hell. The player always knows which night it is and what is coming.
 
-Это не хардкор-режим и не «мобы из ада». Это **понятная, читаемая кривая**, которая не убивает игрока на 5-й ночи и не превращает 50-ю в бесконечный ад. Игрок всегда знает, какой сейчас день и что его ждёт.
+### Tone and promise
 
-### Тон и обещание игроку
+- "Night 1 is normal. Night 7 already bites. Night 30 — you prepared or you did not."
+- Every sunset sends a short chat message; every tenth sunset is an event.
+- No hidden mechanics. Everything that happens is explained by a message.
 
-- «Ночь 1 — обычная. Ночь 7 — уже кусается. Ночь 30 — ты готовился или нет.»
-- Каждый закат — сообщение в чат, каждый 10-й закат — событие.
-- Никаких скрытых механик. Всё, что происходит, объясняется сообщением.
+### Difference from similar mods
 
-### Чем отличается от конкурентов
-
-| Мод | Проблема | Наше отличие |
+| Mod | Problem | Our difference |
 |---|---|---|
-| New Challenge | 10 скачиваний, требует чужой движок, случайные баффы без кривой | Своя чистая кривая, без зависимостей, объяснимо игроку |
-| Nightmare | Застрял на 1.21.4 | 26.4.1 с первого дня |
-| More Danger | Только 26.3, настройки вручную, не про эскалацию | Автоматическая эскалация, минимум настроек |
-| Undead Nights | Только зомби-орды | Все враждебные мобы, общая система |
+| New Challenge | Very few downloads, requires another engine, random buffs without a curve | Own clean curve, no dependencies, understandable to the player |
+| Nightmare | Stuck on 1.21.4 | 26.4.1 from day one |
+| More Danger | Only 26.3, manual settings, not about escalation | Automatic escalation, minimal settings |
+| Undead Nights | Zombie hordes only | All hostile mobs, one shared system |
 
-## 2. Ключевые механики
+## 2. Core mechanics
 
-### 2.1. Счётчик ночей
+### 2.1 Night counter
 
-- Хранится в мире (`SavedData` / NBT мира), у каждого мира свой.
-- Увеличивается на 1 при каждом наступлении рассвета, если игрок(и) спали или ночь была пережита (см. 2.2).
-- Начальное значение: 0. Первая ночь — ночь 1.
-- Не сбрасывается после смерти игрока. Сбрасывается только командой `/nightreset`.
+- Stored per world (`SavedData` / world NBT); each world has its own value.
+- Increases by 1 at each dawn if the night was survived (see 2.2).
+- Starts at 0. The first night is night 1.
+- Not reset when a player dies. Reset only with `/nightreset`.
 
-### 2.2. Что считается «пережитой ночью»
+### 2.2 What counts as a "survived night"
 
-Варианты:
+By default a night counts when it changes to day, even if nobody slept, so players cannot skip nights by staying awake. With `countOnlyWhenSleeping = true`, a night only counts if at least one player slept through it. The sleep flag is set when a player starts sleeping at night in the overworld.
 
-1. **Спал хотя бы один игрок** — ночь засчитана. Просто и честно.
-2. **Ночь сменилась днём** — ночь засчитана, даже если никто не спал.
+### 2.3 Difficulty curve
 
-Базово: засчитывать ночь, если она сменилась днём (вариант 2). Это не даёт игроку «пропускать» ночи, не ложась спать. В конфиге можно переключить на «только если спали».
+All bonuses apply to **new** hostile mobs at spawn time. Mobs already in the world are unchanged, which avoids surprises and bugs.
 
-### 2.3. Кривая сложности
+**Base growth (every night):**
 
-Все бонусы применяются к **новым** мобам в момент спавна. Уже существующие мобы не меняются — это защищает от багов и внезапных смертей.
-
-**Базовый рост (каждую ночь):**
-
-| Параметр | Прирост за ночь | Потолок |
+| Stat | Per night | Cap |
 |---|---|---|
-| Максимальное здоровье | +0.5 HP | +20 HP |
-| Урон атаки | +0.25 | +4 |
-| Скорость передвижения | +0.5% | +15% |
+| Max health | +0.5 HP | +20 HP |
+| Attack damage | +0.25 | +4.0 |
+| Movement speed | +0.5% | +15% |
 
-Формула:
+Formulas:
 
 ```
 hp_bonus(n)      = min(n * 0.5, 20.0)
 damage_bonus(n)  = min(n * 0.25, 4.0)
-speed_bonus(n)   = min(n * 0.005, 0.15)   // множитель к базовой скорости
+speed_bonus(n)   = min(n * 0.005, 0.15)   // multiplier on base speed
 ```
 
-Где `n` — номер ночи.
+where `n` is the night number.
 
-**Примеры:**
+**Examples:**
 
-| Ночь | HP | Урон | Скорость |
+| Night | HP | Damage | Speed |
 |---|---|---|---|
 | 1 | +0.5 | +0.25 | +0.5% |
 | 5 | +2.5 | +1.25 | +2.5% |
-| 10 | +5 | +2.5 | +5% |
-| 20 | +10 | +5 → потолок +4 | +10% |
-| 40 | +20 → потолок | +4 | +15% |
-| 100 | +20 | +4 | +15% |
+| 10 | +5.0 | +2.5 | +5% |
+| 20 | +10.0 | +4.0 (cap) | +10% |
+| 40 | +20.0 (cap) | +4.0 | +15% (cap) |
+| 100 | +20.0 | +4.0 | +15% |
 
-Потолки важны: без них зомби с 100 HP и уроном 25 на 50-й ночи делают игру непроходимой.
+The caps matter: without them a zombie with 100 HP and 25 damage on night 50 would make the game unplayable.
 
-### 2.4. Элитные мобы (каждые 5 ночей)
+Night 1 deliberately uses the same formula (+0.5 HP, +0.25 damage, +0.5% speed); this was an explicit design decision.
 
-- На ночах, кратных 5 (5, 10, 15, …), с шансом 15% спавнится элитный моб.
-- Элита получает одну из особенностей:
-  - броня (кожаная → железная → алмазная, в зависимости от номера ночи),
-  - оружие (каменный меч → железный → алмазный),
-  - зелье-эффект: скорость, огнестойкость, регенерация (короткий).
-- Визуальная метка: имя с префиксом «Элитный » + эффект частиц.
-- Элита не спавнится на ночах ниже 5-й.
+### 2.4 Elite mobs (every 5 nights)
 
-### 2.5. Кровавые ночи (каждые 10 ночей)
+- On nights divisible by 5 (5, 10, 15, …) each newly spawned hostile mob has a 15% chance to become elite.
+- Elites receive:
+  - armor (leather before night 15, iron from night 15, diamond from night 30),
+  - a sword of the same tier (stone, iron, diamond),
+  - one potion effect: Speed, Fire Resistance or Regeneration,
+  - a localized nameplate prefix and a soul-fire particle/sound cue.
+- No elites spawn before night 5.
+- Elite nights are highlighted in chat and with a yellow boss bar.
 
-- Каждая 10-я ночь (10, 20, 30, …) — кровавая.
-- Эффекты:
-  - спавн в 2–3 раза плотнее обычного (множитель к лимиту мобов),
-  - мобы не горят на солнце до рассвета (или горят медленнее),
-  - сообщение в чат: «Кровавая ночь. Они идут.»
-  - красное небо / красная луна (опционально, через ресурспак или клиентский слой — вырезать из MVP).
-- Длительность: до рассвета.
+### 2.5 Blood moons (every 10 nights)
 
-### 2.6. Уведомления
+- Every tenth night (10, 20, 30, …) is a blood moon.
+- Effects:
+  - extra hostile spawn attempts around every overworld player every 5 seconds (`bloodMoonSpawnMultiplier`, default 2.0) up to `bloodMoonMobCap` nearby monsters (default 40),
+  - mobs spawned during the blood moon carry a tag and do not burn in sunlight (`bloodMoonMobsDontBurn`),
+  - a horn and soul-fire particles play for players at sunset,
+  - chat message at sunset and a warning on the night before,
+  - red boss bar for the whole night.
+- Lasts until dawn.
+- A red sky/resource pack layer is intentionally not part of the mod.
 
-- На закате: `Ночь 7. Мобы стали сильнее.` (в чат всем игрокам).
-- Перед кровавой ночью: `Ночь 10. Кровавая ночь.`
-- Опционально: боссбар с номером ночи (клиентская часть, можно вырезать из MVP).
+### 2.6 Notifications
 
-### 2.7. Команды
+- At sunset, in each player's language: `Night 7`, `Night 10 · Elite` or `Blood Moon · Night 10`.
+- The night before a blood moon: `Blood Moon tomorrow`.
+- Boss bar with the current night and progress through the night.
+- Command feedback and errors are localized per player.
 
-| Команда | Описание | Права |
+### 2.7 Commands
+
+| Command | Description | Permission |
 |---|---|---|
-| `/nightinfo` | Показывает номер ночи и текущие бонусы | все |
-| `/nightreset` | Сбрасывает счётчик на 0 | оператор |
-| `/nightset <n>` | Устанавливает номер ночи | оператор |
+| `/nightinfo` | Current night and bonuses | Everyone |
+| `/nightinfo details` | Bonuses, next elite night, next blood moon, excluded count, language | Everyone |
+| `/nightreset` | Reset the counter to 0 | Configurable, default level 2 |
+| `/nightset <n>` | Set the night number | Configurable, default level 2 |
+| `/nightadd <n>` | Add nights | Configurable, default level 2 |
+| `/nightreload` | Reload the config | Configurable, default level 2 |
 
-## 3. Состояние мира
+### 2.8 Localization
 
-Хранится в `SavedData` мира (сериализация в NBT):
+All chat announcements, boss bar text and command feedback are generated on the server from language files bundled in the mod jar. The player's Minecraft language is read from the client information packet, so the correct language is sent even when the client does not have Nightfall installed. Unknown languages and missing keys fall back to English. Elite nameplates are shared entity names and therefore use the server language (English unless `language` forces another language).
+
+## 3. World state
+
+Stored in the overworld's `SavedData` (serialized to NBT):
 
 ```
 NightfallState {
-  int night;                // текущая ночь (0 = ещё не было ночей)
-  boolean bloodMoonActive;  // идёт ли кровавая ночь
-  long lastProcessedDay;    // защита от двойного срабатывания
-  int configVersion;        // версия формата для миграций
+  int night;                // survived nights (0 = no night survived yet)
+  boolean bloodMoonActive;  // whether a blood moon is running
+  long lastProcessedDay;    // prevents counting a day twice
+  long lastAnnouncedDay;    // prevents announcing a sunset twice
+  boolean sleptThisNight;   // for countOnlyWhenSleeping
+  int configVersion;        // state format version for migrations
 }
 ```
 
-Почему не конфиг: у каждого мира своя история. Конфиг — только для настроек мода (включить/выключить механики, коэффициенты).
+The state is per world because each world has its own history. The config only holds mod settings.
 
-## 4. Конфигурация
+## 4. Configuration
 
-Файл `config/nightfall.json` (создаётся при первом запуске):
+File `config/nightfall.json` (created on first start):
 
 ```json
 {
@@ -139,25 +147,41 @@ NightfallState {
   "damageCap": 4.0,
   "speedPerNight": 0.005,
   "speedCap": 0.15,
+  "announceInChat": true,
+  "eliteMobsEnabled": true,
   "eliteEveryNights": 5,
   "eliteChance": 0.15,
+  "bloodMoonEnabled": true,
   "bloodMoonEveryNights": 10,
-  "announceInChat": true
+  "bloodMoonSpawnMultiplier": 2.0,
+  "bloodMoonMobCap": 40,
+  "bloodMoonMobsDontBurn": true,
+  "bossBarEnabled": true,
+  "bossBarOnlyAtNight": true,
+  "soundsEnabled": true,
+  "particlesEnabled": true,
+  "language": "auto",
+  "excludedEntities": ["minecraft:ender_dragon", "minecraft:wither"],
+  "commandPermissionLevel": 2
 }
 ```
 
-## 5. Совместимость и ограничения
+Invalid values are clamped on load: negative coefficients become 0, probabilities stay in 0..1, intervals and caps cannot be negative, and entity ids are normalized to lowercase. New fields are written back to the file on load.
 
-- Работает с любыми враждебными мобами (через атрибуты), не только с зомби.
-- Не трогает боссов (Ender Dragon, Wither) — отдельный список исключений.
-- Не работает на мирных мобах.
-- Совместим с другими модами, если они не перезаписывают атрибуты мобов при спавне.
-- Не требует клиентской установки, кроме команды `/nightinfo` (она регистрируется на сервере; клиенту не нужен мод, чтобы её вызвать).
+## 5. Compatibility and limitations
 
-## 6. Что НЕ входит в мод
+- Works with any hostile mob that has standard attack damage and movement speed attributes, not just zombies.
+- Never touches bosses (Ender Dragon, Wither) and any entity listed in `excludedEntities`.
+- Does not affect passive mobs.
+- Compatible with other mods unless they overwrite mob attributes at spawn.
+- Server-side: no client installation is needed for messages, boss bar, commands or mechanics.
+- Blood-moon sunlight immunity uses one mixin on `Mob#isSunBurnTick` and is applied only to tagged mobs.
 
-- Новые сущности, биомы, измерения.
-- Кастомные модели и анимации.
-- GUI-настройки в игре.
-- Мультиплеер-балансировка под PvP.
-- Кроссплатформенность с Bedrock.
+## 6. Out of scope
+
+- New entities, biomes or dimensions.
+- Custom models and animations.
+- In-game GUI settings.
+- PvP-specific multiplayer balance.
+- Bedrock cross-play.
+- A NeoForge build (see ROADMAP; Fabric only in 1.0.0).

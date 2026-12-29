@@ -1,41 +1,161 @@
 # Nightfall
 
-> Приватный репозиторий с полным описанием идеи, дизайна и плана разработки мода для Minecraft.
-> Публичным станет позже — когда будет готов MVP.
+[![Build](https://github.com/Fall1ar/nightfall/actions/workflows/build.yml/badge.svg)](https://github.com/Fall1ar/nightfall/actions/workflows/build.yml)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+![Minecraft](https://img.shields.io/badge/Minecraft-26.4.1-62b47a)
+![Fabric](https://img.shields.io/badge/loader-Fabric-dbb86b)
+![Java](https://img.shields.io/badge/Java-25-orange)
 
-**Одна строка:** мод для Minecraft (Fabric, 26.4.1), в котором каждая пережитая ночь делает мобов чуть сильнее.
+**Every survived night makes hostile mobs a little stronger. Day stays vanilla.**
 
-**Статус:** MVP v0.1 реализован: счётчик ночей сохраняется в мире, кривая сложности применяется к новым враждебным мобам, на закате приходит сообщение в чат, работают `/nightinfo`, `/nightreset`, `/nightset`, конфиг `config/nightfall.json`. `./gradlew build` → `nightfall-0.1.0.jar`; мод проверен на dev-сервере Fabric 26.4.1. Осталась публикация на CurseForge и Modrinth.
+Nightfall is a lightweight, server-side Fabric mod for Minecraft Java Edition 26.4.1. Each night you survive raises the health, damage and speed of newly spawned hostile mobs along a clear, capped curve. Every fifth night is an elite night, every tenth night is a blood moon, and the game tells you exactly what is coming.
 
-## Зачем это нужно
+## Features
 
-- Ниша с живым, но вялым спросом: конкуренты либо сырые (10 скачиваний за 3 недели), либо не обновлены под 26.x.
-- Чистая серверная логика: никакого рендера, моделей и анимаций — только Java, события и атрибуты сущностей.
-- Реальный путь к монетизации через CurseForge (70% автору) и Modrinth (75% рекламного дохода).
-- Хорошее портфолио: репозиторий с модом, скачиваниями и живыми обновлениями.
+- **Night counter** stored per world; survives restarts and player deaths.
+- **Readable difficulty curve** with caps, so late nights stay challenging instead of impossible.
+- **Elite nights** every 5 nights: some mobs spawn with armor, a sword, a potion effect and a nameplate.
+- **Blood moons** every 10 nights: extra hostile spawns around every player and mobs that do not burn in sunlight.
+- **Per-player boss bar** showing the current night and how much of it is left.
+- **Minimal chat messages** at sunset, with a warning the night before a blood moon.
+- **Localized in 43 languages**: chat, boss bar and command feedback follow each player's Minecraft language setting, with English fallback. The client does not need the mod installed.
+- **Server-side**: install it on the server only; vanilla clients can join and see everything.
+- **Configurable**: every mechanic has a toggle and tunable values in `config/nightfall.json`.
+- **Stable API** for other mods and command blocks via `NightfallApi`.
 
-## Документы
+## Installation
 
-| Файл | Что внутри |
-|---|---|
-| [docs/DESIGN.md](docs/DESIGN.md) | Полный дизайн: механики, кривая сложности, формулы, состояния мира |
-| [docs/TECH.md](docs/TECH.md) | Техническая архитектура: стек, структура проекта, классы, события |
-| [docs/MVP.md](docs/MVP.md) | Что входит в первую версию и что осознанно вырезано |
-| [docs/ROADMAP.md](docs/ROADMAP.md) | Версии 0.1 → 1.0 и что после |
-| [docs/PUBLISHING.md](docs/PUBLISHING.md) | Как выкладывать и зарабатывать: CurseForge, Modrinth, правила |
+Requirements: Minecraft Java 26.4.1, Fabric Loader 0.20.1 or newer, Fabric API, Java 25.
 
-## Целевая платформа
+1. Install Fabric Loader for Minecraft 26.4.1 on your server (and client, if you play singleplayer).
+2. Put [Fabric API](https://modrinth.com/mod/fabric-api) and `nightfall-1.0.0.jar` into the `mods/` folder.
+3. Start the game or server. The config file is created at `config/nightfall.json`.
 
-| Параметр | Значение |
-|---|---|
-| Minecraft Java | 26.4.1 (вышла 17.12.2026), совместимость `~26.4` |
-| Загрузчик | Fabric Loader 0.20.1 |
-| Fabric API | 0.170.1+26.4.1 |
-| Java | 25 (Gradle тоже на Java 25) |
-| Gradle | 9.9.4 (wrapper), Loom 1.20-SNAPSHOT |
-| Маппинги | не нужны: с 26.1 jar не обфусцирован, Mojang-имена |
-| Сторона | server-side; клиентская часть — только команда `/nightinfo` |
+Nightfall is server-side: players joining a server do not need the mod. Installing it on a client is only useful for singleplayer or LAN worlds.
 
-## Лицензия
+## How it works
 
-MIT (файл [LICENSE](LICENSE)). Если захочешь закрыть код перед публикацией — заменить на ARR.
+Bonuses are applied to hostile mobs at spawn time. Mobs already in the world are left untouched. The formula uses the current night number `n`:
+
+| Stat | Per night | Cap | Formula |
+|---|---|---|---|
+| Max health | +0.5 HP | +20 HP | `min(n * 0.5, 20)` |
+| Attack damage | +0.25 | +4.0 | `min(n * 0.25, 4.0)` |
+| Movement speed | +0.5% | +15% | `min(n * 0.005, 0.15)` |
+
+Examples: night 1 gives +0.5 HP, +0.25 damage and +0.5% speed; night 10 gives +5 HP, +2.5 damage and +5% speed; night 40 reaches the health and speed caps; damage reaches its cap on night 16.
+
+**Elite nights** (every 5 nights by default): each newly spawned hostile mob has a 15% chance to become elite. Elites wear armor and carry a sword that improve with the night number (leather/stone before night 15, iron from night 15, diamond from night 30), get one of Speed, Fire Resistance or Regeneration, a localized nameplate prefix and a particle/sound cue.
+
+**Blood moons** (every 10 nights by default): the night starts with a horn and particles, extra hostile mobs spawn around players every 5 seconds up to a configurable nearby cap, and mobs spawned during the blood moon are immune to sunlight. Players are warned the night before.
+
+**Boss bar**: shows the night number and progress through the night, colored purple for a normal night, yellow for an elite night and red for a blood moon.
+
+## Commands
+
+| Command | Description | Permission |
+|---|---|---|
+| `/nightinfo` | Current night and active bonuses | Everyone |
+| `/nightinfo details` | Bonuses, next elite night, next blood moon, excluded entity count, language | Everyone |
+| `/nightreset` | Reset the night counter to 0 | Configurable, default level 2 (gamemasters/ops) |
+| `/nightset <n>` | Set the night number | Configurable, default level 2 |
+| `/nightadd <n>` | Add nights to the counter | Configurable, default level 2 |
+| `/nightreload` | Reload `config/nightfall.json` | Configurable, default level 2 |
+
+The required permission level for administrative commands is set by `commandPermissionLevel` (0–4) and takes effect after `/nightreload`.
+
+## Configuration
+
+`config/nightfall.json` is created on first start. Defaults:
+
+```json
+{
+  "enabled": true,
+  "countOnlyWhenSleeping": false,
+  "hpPerNight": 0.5,
+  "hpCap": 20.0,
+  "damagePerNight": 0.25,
+  "damageCap": 4.0,
+  "speedPerNight": 0.005,
+  "speedCap": 0.15,
+  "announceInChat": true,
+  "eliteMobsEnabled": true,
+  "eliteEveryNights": 5,
+  "eliteChance": 0.15,
+  "bloodMoonEnabled": true,
+  "bloodMoonEveryNights": 10,
+  "bloodMoonSpawnMultiplier": 2.0,
+  "bloodMoonMobCap": 40,
+  "bloodMoonMobsDontBurn": true,
+  "bossBarEnabled": true,
+  "bossBarOnlyAtNight": true,
+  "soundsEnabled": true,
+  "particlesEnabled": true,
+  "language": "auto",
+  "excludedEntities": [
+    "minecraft:ender_dragon",
+    "minecraft:wither"
+  ],
+  "commandPermissionLevel": 2
+}
+```
+
+- `countOnlyWhenSleeping`: when `true`, a night only counts if at least one player slept through it.
+- `bloodMoonSpawnMultiplier`: extra spawn attempts per player every 5 seconds (2.0 = two attempts).
+- `bloodMoonMobCap`: maximum nearby monsters around a player during a blood moon (0 disables the cap).
+- `language`: `"auto"` follows each player's Minecraft language. Set a language code such as `"en_us"` to force one language for all server-side messages and entity nameplates.
+- `excludedEntities`: entity ids that never receive bonuses or elite status. The Ender Dragon and Wither are always excluded in code as well.
+
+## Languages
+
+Chat announcements, the boss bar and command feedback are sent in the player's own Minecraft language, resolved server-side from the mod jar. Unknown or unsupported languages fall back to English.
+
+Bundled languages (43): English (`en_us`), Russian (`ru_ru`), Ukrainian (`uk_ua`), Belarusian (`be_by`), Spanish (`es_es`), Chinese Simplified (`zh_cn`), Chinese Traditional (`zh_tw`), Japanese (`ja_jp`), Korean (`ko_kr`), German (`de_de`), French (`fr_fr`), Italian (`it_it`), Portuguese (`pt_br`), Dutch (`nl_nl`), Swedish (`sv_se`), Danish (`da_dk`), Norwegian (`nb_no`), Finnish (`fi_fi`), Polish (`pl_pl`), Czech (`cs_cz`), Slovak (`sk_sk`), Hungarian (`hu_hu`), Romanian (`ro_ro`), Bulgarian (`bg_bg`), Greek (`el_gr`), Turkish (`tr_tr`), Arabic (`ar_sa`), Hebrew (`he_il`), Hindi (`hi_in`), Indonesian (`id_id`), Vietnamese (`vi_vn`), Thai (`th_th`), Malay (`ms_my`), Kazakh (`kk_kz`), Uzbek (`uz_uz`), Georgian (`ka_ge`), Persian (`fa_ir`), Croatian (`hr_hr`), Serbian (`sr_rs`), Lithuanian (`lt_lt`), Latvian (`lv_lv`), Estonian (`et_ee`), Slovenian (`sl_si`).
+
+Regional variants map to the closest bundled language (for example `en_gb` → `en_us`, `es_mx` → `es_es`, `zh_hk` → `zh_tw`, `pt_pt` → `pt_br`). Elite mob nameplates are shared entity names, so they use the server language (English unless `language` is forced).
+
+## Compatibility
+
+- Affects any hostile mob that uses standard attack damage and movement speed attributes, including modded mobs.
+- Never affects passive mobs or bosses; add modded bosses to `excludedEntities`.
+- Works in multiplayer; state is stored per world and messages are per player.
+- No mixins are required for difficulty scaling. One small mixin makes blood-moon mobs immune to sunlight.
+
+## API
+
+Other mods can read Nightfall state through `dev.fall1ar.nightfall.api.NightfallApi`:
+
+```java
+NightfallApi.Snapshot snapshot = NightfallApi.snapshot(server);
+int survived = snapshot.survivedNights();
+int night = snapshot.currentNight();
+boolean bloodMoon = snapshot.bloodMoonActive();
+double hpBonus = snapshot.hpBonus();
+```
+
+See [docs/API.md](docs/API.md) for the full list of methods.
+
+## Building
+
+Java 25 is required.
+
+```bash
+./gradlew build     # jar and sources jar in build/libs/
+./gradlew test      # unit tests
+./gradlew runServer # development server
+./gradlew runClient # development client
+```
+
+## Documentation
+
+- [docs/DESIGN.md](docs/DESIGN.md) — mechanics, formulas, state and configuration
+- [docs/TECH.md](docs/TECH.md) — architecture, classes, events, tests and build
+- [docs/API.md](docs/API.md) — public state API
+- [docs/ROADMAP.md](docs/ROADMAP.md) — release history and future plans
+- [CHANGELOG.md](CHANGELOG.md) — version history
+- [CONTRIBUTING.md](CONTRIBUTING.md) — how to contribute
+- [docs/PUBLISHING.md](docs/PUBLISHING.md) — distribution notes
+
+## License
+
+MIT — see [LICENSE](LICENSE).

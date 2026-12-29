@@ -1,54 +1,56 @@
-# Nightfall — публикация и заработок
+# Nightfall — Publishing and Monetization Notes
 
-## 1. Площадки
+These notes describe how the mod can be distributed and monetized. Nightfall 1.0.0 is published as a GitHub release only; CurseForge and Modrinth pages have not been created.
+
+## 1. Platforms
 
 ### CurseForge
 
-- **Доля автора:** 70% дохода, 30% платформе.
-- **Reward Program:** авторы получают баллы за популярность проекта (скачивания через клиент и сайт). Стоимость балла — **$0.05**. Точного курса «скачивание → баллы» нет: алгоритм внутренний и меняется месяц к месяцу. Есть внутренний порог популярности, который нужно перешагнуть, чтобы баллы начали начисляться.
-- **Вывод:** PayPal (от $5), банковский перевод (США, Европа, Канада, Австралия), Amazon Gift Cards для части стран. Проверить доступность для Казахстана в кабинете автора.
-- **Требования:** аккаунт автора, принятие условий Reward Program, проект должен быть опубликован и активен. Автор должен заходить в аккаунт хотя бы раз в 60 дней, иначе баллы перестают начисляться.
-- **Особенность:** доход сезонный — проседает в начале года, растёт к праздникам.
+- **Author share:** 70% of revenue, 30% to the platform.
+- **Reward Program:** authors earn points based on project popularity (downloads through the client and website). Point value: **$0.05**. There is no exact download-to-points rate; the algorithm is internal and changes monthly. An internal popularity threshold must be crossed before points start accruing.
+- **Payouts:** PayPal (from $5), bank transfer (US, Europe, Canada, Australia), Amazon gift cards for some countries. Check availability for Kazakhstan in the author dashboard.
+- **Requirements:** author account, acceptance of the Reward Program terms, published and active project. The author must sign in at least once every 60 days or points stop accruing.
+- **Note:** revenue is seasonal — lower at the start of the year, higher around holidays.
 
 ### Modrinth
 
-- **Доля автора:** 75% рекламного дохода платформы, 25% — Modrinth.
-- **Начисление:** автоматически всем загруженным проектам по просмотрам страниц и скачиваниям через лаунчер. Порога нет — капает с первого скачивания.
-- **Вывод:** PayPal, Venmo, подарочные карты. Выплаты приходят с задержкой NET 60: доход за декабрь становится доступен к марту.
-- **Плюс:** меньше трафика, чем на CurseForge, но и меньше гонки. Хорошая вторая площадка.
+- **Author share:** 75% of the platform's advertising revenue, 25% to Modrinth.
+- **Accrual:** automatic for all uploaded projects based on page views and launcher downloads. No threshold; it starts with the first download.
+- **Payouts:** PayPal, Venmo, gift cards. Payments are NET 60: December revenue becomes available around March.
+- **Note:** less traffic than CurseForge, but also less competition. A good second platform.
 
-### Прямые продажи (Patreon, Ko-fi)
+### Direct sales (Patreon, Ko-fi)
 
-- Только когда есть аудитория. На старте — ноль.
-- Можно добавить позже: ранний доступ к новым версиям, голосование за механики.
+- Only worth it once there is an audience. At launch, zero.
+- Could be added later: early access to new versions, votes on mechanics.
 
-## 2. План публикации v0.1
+## 2. Publishing plan
 
-1. Выбрать лицензию (рекомендация: MIT для кода).
-2. Собрать jar: `./gradlew build`.
-3. Создать проект на CurseForge (категория Mods → Gameplay/Utility, версии 26.4, 26.4.1, загрузчик Fabric).
-4. Создать проект на Modrinth (те же версии, тег `fabric`, `utility`).
-5. Описание: 3 абзаца + список механик + скриншот + короткое GIF/видео.
-6. Указать, что мод server-side и не требует установки на клиент.
-7. Проверить, что файл проходит модерацию обеих площадок.
+1. License: MIT for the code (already in `LICENSE`).
+2. Build the jar: `./gradlew build` → `build/libs/nightfall-1.0.0.jar`.
+3. Create a CurseForge project (category Mods → Gameplay/Utility, versions 26.4.1, loader Fabric).
+4. Create a Modrinth project (same versions, tags `fabric`, `utility`).
+5. Description: 3 paragraphs + feature list + screenshot + short GIF/video.
+6. State that the mod is server-side and does not need to be installed on the client.
+7. Check that the file passes moderation on both platforms.
 
-## 3. Как набрать первые скачивания
+## 3. Getting the first downloads
 
-- **Короткое видео** (TikTok/YouTube Shorts): «Я сделал мод, где каждая ночь делает мобов сильнее» + 15 секунд геймплея. Это главный канал трафика для новых модов.
-- **Пост на Reddit** r/feedthebeast и r/MinecraftMods (без спама, по правилам сабреддитов).
-- **Discord-серверы** модпаков и Fabric-сообщества.
-- **Обновление под новые версии в течение 48 часов** после релиза Mojang — это бесплатный трафик от лаунчеров и модпаков.
+- **Short video** (TikTok/YouTube Shorts): "I made a mod where every night makes mobs stronger" + 15 seconds of gameplay. This is the main traffic channel for new mods.
+- **Reddit posts** in r/feedthebeast and r/MinecraftMods (no spam, follow subreddit rules).
+- **Discord servers** for modpacks and the Fabric community.
+- **Update for new Minecraft versions within 48 hours** after a Mojang release — free traffic from launchers and modpacks.
 
-## 4. Что не делать
+## 4. What not to do
 
-- Не покупать скачивания и не ботоводить — на Modrinth за это перманентный бан.
-- Не обещать в описании того, чего нет в моде.
-- Не выкладывать мод без исходников, если лицензия этого требует.
-- Не использовать чужие ассеты и код без лицензии.
+- Do not buy downloads or use bots — Modrinth permanently bans for this.
+- Do not promise features in the description that the mod does not have.
+- Do not distribute the mod without sources if the license requires them.
+- Do not use third-party assets or code without a license.
 
-## 5. Реалистичные ожидания
+## 5. Realistic expectations
 
-- Первые месяцы доход будет около нуля. Это нормально.
-- Основной рост даёт не один мод, а портфолио из 2–3 модов и регулярные обновления.
-- Цель $500–3000 MRR — это не про один мод, а про несколько удачных проектов и накопленную аудиторию.
-- Главный риск — забросить после первой версии. Критерий успеха MVP: 1000 скачиваний за первый месяц.
+- Revenue will be close to zero for the first months. That is normal.
+- Growth comes from a portfolio of 2–3 mods and regular updates, not from one mod.
+- A $500–3000 MRR goal is about several successful projects and an accumulated audience, not one mod.
+- The main risk is abandoning the project after the first version. MVP success criterion: 1000 downloads in the first month.
