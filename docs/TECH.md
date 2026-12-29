@@ -6,19 +6,19 @@
 |---|---|---|
 | Minecraft Java | 26.4.1 | совместимость `~26.4` |
 | Fabric Loader | 0.20.1 | |
-| Fabric API | 0.169.x+26.4.x | первый билд под 26.4.1 вышел в день релиза |
+| Fabric API | 0.170.1+26.4.1 | |
 | Java | 25 | и компиляция мода, и Gradle JVM |
-| Gradle | 9.8.0 | wrapper в репозитории |
-| Fabric Loom | 1.19 | `net.fabricmc.fabric-loom` |
+| Gradle | 9.9.4 | wrapper в репозитории |
+| Fabric Loom | 1.20-SNAPSHOT | `net.fabricmc.fabric-loom` (официальный шаблон 26.4.1) |
 | Маппинги | не нужны | с 26.1 jar не обфусцирован, Mojang-имена |
 
 `gradle.properties`:
 
 ```properties
-minecraft_version=26.4
+minecraft_version=26.4.1
 loader_version=0.20.1
-loom_version=1.19-SNAPSHOT
-fabric_api_version=0.169.3+26.4
+loom_version=1.20-SNAPSHOT
+fabric_api_version=0.170.1+26.4.1
 ```
 
 `fabric.mod.json` (зависимости):
@@ -32,7 +32,7 @@ fabric_api_version=0.169.3+26.4
 }
 ```
 
-`~26.4` — разрешает 26.4 и хотфиксы (26.4.1), но не 26.5. Это то, что нужно: мод работает на 26.4.1 без пересборки.
+В `fabric.mod.json` сейчас `~26.4.1`: разрешает 26.4.1 и её хотфиксы, но не 26.5.
 
 ## 2. Структура проекта
 

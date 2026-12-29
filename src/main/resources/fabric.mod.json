@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "id": "nightfall",
+  "version": "${version}",
+  "name": "Nightfall",
+  "description": "Every survived night makes hostile mobs a little stronger. Day stays vanilla.",
+  "authors": ["Fall1ar"],
+  "contact": {
+    "sources": "https://github.com/Fall1ar/nightfall"
+  },
+  "license": "MIT",
+  "environment": "*",
+  "entrypoints": {
+    "main": ["dev.fall1ar.nightfall.NightfallMod"]
+  },
+  "depends": {
+    "fabricloader": ">=0.20.1",
+    "minecraft": "~26.4.1",
+    "java": ">=25",
+    "fabric-api": "*"
+  }
+}
