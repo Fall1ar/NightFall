@@ -1,0 +1,5 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Nightfall documentation
+    url: https://github.com/Fall1ar/nightfall#readme
+    about: Features, commands, configuration and languages
