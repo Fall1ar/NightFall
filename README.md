@@ -148,13 +148,9 @@ Java 25 is required.
 
 ## Documentation
 
-- [docs/DESIGN.md](docs/DESIGN.md) — mechanics, formulas, state and configuration
-- [docs/TECH.md](docs/TECH.md) — architecture, classes, events, tests and build
 - [docs/API.md](docs/API.md) — public state API
-- [docs/ROADMAP.md](docs/ROADMAP.md) — release history and future plans
 - [CHANGELOG.md](CHANGELOG.md) — version history
 - [CONTRIBUTING.md](CONTRIBUTING.md) — how to contribute
-- [docs/PUBLISHING.md](docs/PUBLISHING.md) — distribution notes
 
 ## License
 

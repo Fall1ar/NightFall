@@ -17,7 +17,7 @@ import java.util.Locale;
 
 /**
  * Mod settings stored in {@code config/nightfall.json}.
- * Defaults match docs/DESIGN.md.
+ * Defaults match the configuration section of README.md.
  */
 public final class NightfallConfig {
     private static final Gson GSON = new GsonBuilder().setPrettyPrinting().create();
