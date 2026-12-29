@@ -47,6 +47,10 @@ public final class MobSpawnHandler {
             if (entity.entityTags().contains(PROCESSED_TAG)) {
                 return;
             }
+            // Bosses set up their own stats and gear.
+            if (entity.entityTags().contains(BossNightHandler.BOSS_TAG)) {
+                return;
+            }
             entity.addTag(PROCESSED_TAG);
             if (Exclusions.isExcluded(entity, cfg)) {
                 return;

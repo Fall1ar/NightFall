@@ -57,6 +57,7 @@ public final class NightEventHandler {
         if (!isNight) {
             // Dawn of a new day. day == 0 is a fresh world where no night has passed yet.
             if (day > 0 && day > state.getLastProcessedDay()) {
+                BossNightHandler.onDawn(level, cfg);
                 boolean survived = !cfg.countOnlyWhenSleeping || state.hasSleptThisNight();
                 if (survived) {
                     state.incrementNight();
@@ -75,11 +76,15 @@ public final class NightEventHandler {
             int nightNumber = state.getNight() + 1;
             boolean bloodMoon = DifficultyCurve.isBloodMoonNight(nightNumber, cfg);
             boolean elite = DifficultyCurve.isEliteNight(nightNumber, cfg);
+            boolean bossNight = DifficultyCurve.isBossNight(nightNumber, cfg);
             NightModifier modifier = NightModifier.forNightOrNull(nightNumber, cfg);
             state.setBloodMoonActive(bloodMoon);
             state.setDirty();
             if (bloodMoon) {
                 BloodMoonHandler.onStart(level, cfg);
+            }
+            if (bossNight) {
+                BossNightHandler.onNightStart(level, cfg, nightNumber);
             }
             if (cfg.announceInChat) {
                 String key;
@@ -94,6 +99,9 @@ public final class NightEventHandler {
                 if (modifier != null) {
                     broadcastModifier(level, cfg, modifier);
                 }
+                if (bossNight) {
+                    broadcastBossNight(level, cfg);
+                }
                 if (!bloodMoon && DifficultyCurve.isBloodMoonNight(nightNumber + 1, cfg)) {
                     broadcast(level, cfg, "nightfall.chat.blood_moon_tomorrow");
                 }
@@ -105,6 +113,15 @@ public final class NightEventHandler {
         for (ServerPlayer player : level.getPlayers(p -> true)) {
             String language = PlayerLanguage.of(player, cfg);
             player.sendSystemMessage(Component.literal(Messages.format(language, key, args)));
+        }
+    }
+
+    private static void broadcastBossNight(ServerLevel level, NightfallConfig cfg) {
+        for (ServerPlayer player : level.getPlayers(p -> true)) {
+            String language = PlayerLanguage.of(player, cfg);
+            String name = Messages.format(language, "nightfall.boss.name");
+            player.sendSystemMessage(Component.literal(
+                    Messages.format(language, "nightfall.chat.boss_night", name)));
         }
     }
 

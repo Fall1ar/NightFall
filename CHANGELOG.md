@@ -2,7 +2,23 @@
 
 All notable changes to Nightfall are documented here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses [Semantic Versioning](https://semver.org/).
 
-## [1.1.0] - 2026-12-30
+## [1.2.0] - 2026-12-30
+
+### Added
+
+- Boss night every 25 nights: a named mini-boss, the Herald of the Long Night, rises near every overworld player at nightfall.
+  - A zombie or skeleton (config `bossMob`) scaled to 1.6x with diamond armor, a diamond sword, fire resistance, regeneration, knockback resistance and custom health `(20 + curve bonus) * bossHealthMultiplier`.
+  - Its own red boss bar that follows its health and is only shown to players in the same dimension.
+  - Drops a named, glinted trophy (a Nightfall Trophy nether star) on death.
+  - Its killer gains a permanent +1 max health per boss kill, up to +5, and the kill is counted in the world state.
+  - If it is still alive at dawn it vanishes and the night still counts.
+- Config options `bossNightEnabled`, `bossNightEveryNights`, `bossHealthMultiplier`, `bossMob`, `bossKillBonusHealth` and `bossKillBonusHealthCap`.
+- `/nightinfo` and `/nightinfo details` show boss night status, the next boss night and the number of bosses slain.
+- `NightfallApi.Snapshot` gains `bossNight` and `bossKills`; new getters `isBossNight(int)` and `getBossKills(server)`.
+- Boss name, trophy, chat lines and command lines localized in all 43 bundled languages.
+- Unit tests for the boss schedule, boss health formula, permanent reward cap, boss mob validation and config clamping.
+
+
 
 ### Added
 

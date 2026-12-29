@@ -31,5 +31,14 @@
   "nightfall.chat.modifier": "Modifier: %s",
   "nightfall.command.info.modifier": "Modifier: %s",
   "nightfall.command.details.modifier": "Modifier: %s",
-  "nightfall.command.details.modifier_none": "Modifier: none"
+  "nightfall.command.details.modifier_none": "Modifier: none",
+  "nightfall.chat.boss_night": "Boss night · %s has risen",
+  "nightfall.chat.boss_killed": "%s has been slain",
+  "nightfall.chat.boss_escaped": "%s vanished at dawn",
+  "nightfall.chat.boss_reward": "Permanent bonus: +%.1f max health",
+  "nightfall.boss.name": "Herald of the Long Night",
+  "nightfall.boss.trophy": "Nightfall Trophy",
+  "nightfall.command.info.boss": "Boss night",
+  "nightfall.command.details.boss": "Boss night: every %d nights · next %d",
+  "nightfall.command.details.boss_kills": "Bosses slain: %d"
 }

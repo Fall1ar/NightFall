@@ -31,5 +31,14 @@
   "nightfall.chat.modifier": "Модификатор: %s",
   "nightfall.command.info.modifier": "Модификатор: %s",
   "nightfall.command.details.modifier": "Модификатор: %s",
-  "nightfall.command.details.modifier_none": "Модификатор: нет"
+  "nightfall.command.details.modifier_none": "Модификатор: нет",
+  "nightfall.chat.boss_night": "Ночь босса · %s пробудился",
+  "nightfall.chat.boss_killed": "%s повержен",
+  "nightfall.chat.boss_escaped": "%s исчез на рассвете",
+  "nightfall.chat.boss_reward": "Постоянный бонус: +%.1f к макс. здоровью",
+  "nightfall.boss.name": "Вестник долгой ночи",
+  "nightfall.boss.trophy": "Трофей Найтфолла",
+  "nightfall.command.info.boss": "Ночь босса",
+  "nightfall.command.details.boss": "Босс: каждые %d ночей · следующий %d",
+  "nightfall.command.details.boss_kills": "Убито боссов: %d"
 }

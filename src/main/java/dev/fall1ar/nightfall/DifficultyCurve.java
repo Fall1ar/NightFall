@@ -44,6 +44,14 @@ public final class DifficultyCurve {
                 && night % cfg.bloodMoonEveryNights == 0;
     }
 
+    /** Whether the given night is a boss night. */
+    public static boolean isBossNight(int night, NightfallConfig cfg) {
+        return cfg.bossNightEnabled
+                && cfg.bossNightEveryNights > 0
+                && night > 0
+                && night % cfg.bossNightEveryNights == 0;
+    }
+
     /**
      * Smallest multiple of {@code every} that is greater than or equal to {@code night}
      * (always at least one interval). Returns {@code 0} when the event is disabled.
@@ -81,5 +89,10 @@ public final class DifficultyCurve {
     /** Next blood moon at or after {@code night}, or 0 when blood moons are disabled. */
     public static int nextBloodMoonNight(int night, NightfallConfig cfg) {
         return cfg.bloodMoonEnabled ? nextEventNight(night, cfg.bloodMoonEveryNights) : 0;
+    }
+
+    /** Next boss night at or after {@code night}, or 0 when boss nights are disabled. */
+    public static int nextBossNight(int night, NightfallConfig cfg) {
+        return cfg.bossNightEnabled ? nextEventNight(night, cfg.bossNightEveryNights) : 0;
     }
 }

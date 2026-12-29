@@ -25,10 +25,12 @@ public final class NightfallApi {
             boolean bloodMoonActive,
             boolean bloodMoonNight,
             boolean eliteNight,
+            boolean bossNight,
             double hpBonus,
             double damageBonus,
             double speedBonus,
-            String modifier
+            String modifier,
+            int bossKills
     ) {
     }
 
@@ -48,10 +50,12 @@ public final class NightfallApi {
                 state.isBloodMoonActive(),
                 DifficultyCurve.isBloodMoonNight(currentNight, cfg),
                 DifficultyCurve.isEliteNight(currentNight, cfg),
+                DifficultyCurve.isBossNight(currentNight, cfg),
                 DifficultyCurve.hpBonus(currentNight, cfg),
                 DifficultyCurve.damageBonus(currentNight, cfg),
                 DifficultyCurve.speedBonus(currentNight, cfg),
-                modifier == null ? "" : modifier.id()
+                modifier == null ? "" : modifier.id(),
+                state.getBossKills()
         );
     }
 
@@ -75,6 +79,15 @@ public final class NightfallApi {
 
     public static boolean isEliteNight(int night) {
         return DifficultyCurve.isEliteNight(night, NightfallMod.config());
+    }
+
+    public static boolean isBossNight(int night) {
+        return DifficultyCurve.isBossNight(night, NightfallMod.config());
+    }
+
+    /** Number of bosses slain in this world. */
+    public static int getBossKills(MinecraftServer server) {
+        return NightfallState.get(server).getBossKills();
     }
 
     /** Night modifier id for a night ({@code ""} when none applies). */

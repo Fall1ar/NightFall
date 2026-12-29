@@ -57,6 +57,20 @@ public final class NightfallConfig {
     public boolean bloodMoonMobsDontBurn = true;
 
     /**
+     * Boss night: every {@code bossNightEveryNights} nights a named mini-boss
+     * rises near each overworld player.
+     */
+    public boolean bossNightEnabled = true;
+    public int bossNightEveryNights = 25;
+    /** Boss health is {@code (20 + curve bonus) * bossHealthMultiplier}. */
+    public double bossHealthMultiplier = 4.0;
+    /** Boss mob: {@code minecraft:zombie} or {@code minecraft:skeleton}. */
+    public String bossMob = "minecraft:zombie";
+    /** Permanent max health the killer gains per boss kill, and the total cap. */
+    public double bossKillBonusHealth = 1.0;
+    public double bossKillBonusHealthCap = 5.0;
+
+    /**
      * Night modifiers: one random theme per night, chosen deterministically from
      * the night number. Blood moon nights skip modifiers.
      */
@@ -139,6 +153,11 @@ public final class NightfallConfig {
         bloodMoonEveryNights = Math.max(0, bloodMoonEveryNights);
         bloodMoonSpawnMultiplier = clamp(bloodMoonSpawnMultiplier, 0.0, 10.0);
         bloodMoonMobCap = Math.max(0, bloodMoonMobCap);
+        bossNightEveryNights = Math.max(0, bossNightEveryNights);
+        bossHealthMultiplier = clamp(bossHealthMultiplier, 1.0, 50.0);
+        bossMob = normalizeBossMob(bossMob);
+        bossKillBonusHealth = clamp(bossKillBonusHealth, 0.0, 20.0);
+        bossKillBonusHealthCap = clamp(bossKillBonusHealthCap, 0.0, 100.0);
         swiftSpeedBonus = clamp(swiftSpeedBonus, 0.0, 2.0);
         armoredEliteMultiplier = clamp(armoredEliteMultiplier, 1.0, 10.0);
         swarmSpawnMultiplier = clamp(swarmSpawnMultiplier, 0.0, 10.0);
@@ -201,6 +220,12 @@ public final class NightfallConfig {
         this.bloodMoonSpawnMultiplier = other.bloodMoonSpawnMultiplier;
         this.bloodMoonMobCap = other.bloodMoonMobCap;
         this.bloodMoonMobsDontBurn = other.bloodMoonMobsDontBurn;
+        this.bossNightEnabled = other.bossNightEnabled;
+        this.bossNightEveryNights = other.bossNightEveryNights;
+        this.bossHealthMultiplier = other.bossHealthMultiplier;
+        this.bossMob = other.bossMob;
+        this.bossKillBonusHealth = other.bossKillBonusHealth;
+        this.bossKillBonusHealthCap = other.bossKillBonusHealthCap;
         this.modifiersEnabled = other.modifiersEnabled;
         this.allowedModifiers = new ArrayList<>(other.allowedModifiers);
         this.swiftSpeedBonus = other.swiftSpeedBonus;
@@ -213,6 +238,18 @@ public final class NightfallConfig {
         this.language = other.language;
         this.excludedEntities = new ArrayList<>(other.excludedEntities);
         this.commandPermissionLevel = other.commandPermissionLevel;
+    }
+
+    /** Accepts only the two supported boss mobs; anything else becomes a zombie. */
+    public static String normalizeBossMob(String id) {
+        if (id == null) {
+            return "minecraft:zombie";
+        }
+        String value = id.trim().toLowerCase(Locale.ROOT);
+        if (value.equals("skeleton") || value.equals("minecraft:skeleton")) {
+            return "minecraft:skeleton";
+        }
+        return "minecraft:zombie";
     }
 
     private static double clamp(double value, double min, double max) {

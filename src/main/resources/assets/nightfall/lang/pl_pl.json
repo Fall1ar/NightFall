@@ -31,5 +31,14 @@
   "nightfall.chat.modifier": "Modyfikator: %s",
   "nightfall.command.info.modifier": "Modyfikator: %s",
   "nightfall.command.details.modifier": "Modyfikator: %s",
-  "nightfall.command.details.modifier_none": "Modyfikator: brak"
+  "nightfall.command.details.modifier_none": "Modyfikator: brak",
+  "nightfall.chat.boss_night": "Noc bossa · %s się przebudził",
+  "nightfall.chat.boss_killed": "%s został pokonany",
+  "nightfall.chat.boss_escaped": "%s zniknął o świcie",
+  "nightfall.chat.boss_reward": "Stały bonus: +%.1f maks. zdrowia",
+  "nightfall.boss.name": "Herold Długiej Nocy",
+  "nightfall.boss.trophy": "Trofeum Nightfall",
+  "nightfall.command.info.boss": "Noc bossa",
+  "nightfall.command.details.boss": "Boss: co %d nocy · następny %d",
+  "nightfall.command.details.boss_kills": "Pokonani bossowie: %d"
 }

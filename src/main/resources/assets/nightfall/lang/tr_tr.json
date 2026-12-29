@@ -31,5 +31,14 @@
   "nightfall.chat.modifier": "Değiştirici: %s",
   "nightfall.command.info.modifier": "Değiştirici: %s",
   "nightfall.command.details.modifier": "Değiştirici: %s",
-  "nightfall.command.details.modifier_none": "Değiştirici: yok"
+  "nightfall.command.details.modifier_none": "Değiştirici: yok",
+  "nightfall.chat.boss_night": "Boss gecesi · %s uyandı",
+  "nightfall.chat.boss_killed": "%s yenildi",
+  "nightfall.chat.boss_escaped": "%s şafakta kayboldu",
+  "nightfall.chat.boss_reward": "Kalıcı bonus: +%.1f maks. can",
+  "nightfall.boss.name": "Uzun Gecenin Habercisi",
+  "nightfall.boss.trophy": "Nightfall Kupası",
+  "nightfall.command.info.boss": "Boss gecesi",
+  "nightfall.command.details.boss": "Boss: her %d gecede · sonraki %d",
+  "nightfall.command.details.boss_kills": "Yenilen bosslar: %d"
 }

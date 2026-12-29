@@ -21,10 +21,12 @@ NightfallApi.Snapshot snapshot = NightfallApi.snapshot(server);
 | `bloodMoonActive` | `boolean` | Whether a blood moon is running |
 | `bloodMoonNight` | `boolean` | Whether the current night is a blood moon night |
 | `eliteNight` | `boolean` | Whether the current night is an elite night |
+| `bossNight` | `boolean` | Whether the current night is a boss night |
 | `hpBonus` | `double` | Current max health bonus |
 | `damageBonus` | `double` | Current attack damage bonus |
 | `speedBonus` | `double` | Current movement speed bonus fraction |
 | `modifier` | `String` | Id of tonight's modifier (`fog`, `darkness`, `swift`, `swarm`, `armored`), or `""` when none applies |
+| `bossKills` | `int` | Number of bosses slain in this world |
 
 ## Getters
 
@@ -35,6 +37,8 @@ boolean isNight = NightfallApi.isNight(server);
 boolean bloodMoon = NightfallApi.isBloodMoonActive(server);
 
 boolean eliteNight = NightfallApi.isEliteNight(10);
+boolean bossNight = NightfallApi.isBossNight(25);
+int bossKills = NightfallApi.getBossKills(server);
 boolean bloodMoonNight = NightfallApi.isBloodMoonNight(10);
 double hp = NightfallApi.hpBonus(10);
 double damage = NightfallApi.damageBonus(10);
@@ -46,7 +50,8 @@ String modifier = NightfallApi.modifierId(10);
 - `getCurrentNight(server)` — night number used for bonuses (the next night during the day).
 - `isNight(server)` — whether it is night in the overworld.
 - `isBloodMoonActive(server)` — whether a blood moon is currently running.
-- `isEliteNight(int night)` / `isBloodMoonNight(int night)` — event schedule checks using the current config.
+- `isEliteNight(int night)` / `isBloodMoonNight(int night)` / `isBossNight(int night)` — event schedule checks using the current config.
+- `getBossKills(server)` — number of bosses slain in this world.
 - `hpBonus(int night)` / `damageBonus(int night)` / `speedBonus(int night)` — bonus values for a night using the current config.
 - `modifierId(int night)` — id of the night modifier for that night, or `""` when modifiers are disabled or the night is a blood moon.
 

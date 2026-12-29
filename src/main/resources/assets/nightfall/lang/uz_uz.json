@@ -31,5 +31,14 @@
   "nightfall.chat.modifier": "Modifikator: %s",
   "nightfall.command.info.modifier": "Modifikator: %s",
   "nightfall.command.details.modifier": "Modifikator: %s",
-  "nightfall.command.details.modifier_none": "Modifikator: yo'q"
+  "nightfall.command.details.modifier_none": "Modifikator: yo'q",
+  "nightfall.chat.boss_night": "Boss kechasi · %s uyg'ondi",
+  "nightfall.chat.boss_killed": "%s yengildi",
+  "nightfall.chat.boss_escaped": "%s tong otganda g'oyib bo'ldi",
+  "nightfall.chat.boss_reward": "Doimiy bonus: +%.1f maks. jon",
+  "nightfall.boss.name": "Uzoq tunning jarchisi",
+  "nightfall.boss.trophy": "Nightfall kubogi",
+  "nightfall.command.info.boss": "Boss kechasi",
+  "nightfall.command.details.boss": "Boss: har %d kechada · keyingi %d",
+  "nightfall.command.details.boss_kills": "O'ldirilgan bosslar: %d"
 }

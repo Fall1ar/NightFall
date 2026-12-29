@@ -31,5 +31,14 @@
   "nightfall.chat.modifier": "Modificatore: %s",
   "nightfall.command.info.modifier": "Modificatore: %s",
   "nightfall.command.details.modifier": "Modificatore: %s",
-  "nightfall.command.details.modifier_none": "Modificatore: nessuno"
+  "nightfall.command.details.modifier_none": "Modificatore: nessuno",
+  "nightfall.chat.boss_night": "Notte del boss · %s si è risvegliato",
+  "nightfall.chat.boss_killed": "%s è stato sconfitto",
+  "nightfall.chat.boss_escaped": "%s è svanito all'alba",
+  "nightfall.chat.boss_reward": "Bonus permanente: +%.1f salute max",
+  "nightfall.boss.name": "Araldo della Lunga Notte",
+  "nightfall.boss.trophy": "Trofeo di Nightfall",
+  "nightfall.command.info.boss": "Notte del boss",
+  "nightfall.command.details.boss": "Boss: ogni %d notti · prossima %d",
+  "nightfall.command.details.boss_kills": "Boss sconfitti: %d"
 }

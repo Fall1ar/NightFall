@@ -31,5 +31,14 @@
   "nightfall.chat.modifier": "변형: %s",
   "nightfall.command.info.modifier": "변형: %s",
   "nightfall.command.details.modifier": "변형: %s",
-  "nightfall.command.details.modifier_none": "변형: 없음"
+  "nightfall.command.details.modifier_none": "변형: 없음",
+  "nightfall.chat.boss_night": "보스의 밤 · %s이(가) 깨어났다",
+  "nightfall.chat.boss_killed": "%s이(가) 쓰러졌다",
+  "nightfall.chat.boss_escaped": "%s이(가) 새벽에 사라졌다",
+  "nightfall.chat.boss_reward": "영구 보너스: 최대 체력 +%.1f",
+  "nightfall.boss.name": "긴 밤의 전령",
+  "nightfall.boss.trophy": "나이트폴 트로피",
+  "nightfall.command.info.boss": "보스의 밤",
+  "nightfall.command.details.boss": "보스: %d일 밤마다 · 다음 %d",
+  "nightfall.command.details.boss_kills": "처치한 보스: %d"
 }

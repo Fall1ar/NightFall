@@ -31,5 +31,14 @@
   "nightfall.chat.modifier": "Modificador: %s",
   "nightfall.command.info.modifier": "Modificador: %s",
   "nightfall.command.details.modifier": "Modificador: %s",
-  "nightfall.command.details.modifier_none": "Modificador: nenhum"
+  "nightfall.command.details.modifier_none": "Modificador: nenhum",
+  "nightfall.chat.boss_night": "Noite do chefe · %s despertou",
+  "nightfall.chat.boss_killed": "%s foi derrotado",
+  "nightfall.chat.boss_escaped": "%s desapareceu ao amanhecer",
+  "nightfall.chat.boss_reward": "Bônus permanente: +%.1f vida máxima",
+  "nightfall.boss.name": "Arauto da Longa Noite",
+  "nightfall.boss.trophy": "Troféu do Nightfall",
+  "nightfall.command.info.boss": "Noite do chefe",
+  "nightfall.command.details.boss": "Chefe: a cada %d noites · próximo %d",
+  "nightfall.command.details.boss_kills": "Chefes derrotados: %d"
 }

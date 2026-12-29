@@ -31,5 +31,14 @@
   "nightfall.chat.modifier": "修正：%s",
   "nightfall.command.info.modifier": "修正：%s",
   "nightfall.command.details.modifier": "修正：%s",
-  "nightfall.command.details.modifier_none": "修正：無"
+  "nightfall.command.details.modifier_none": "修正：無",
+  "nightfall.chat.boss_night": "首領之夜 · %s 已甦醒",
+  "nightfall.chat.boss_killed": "%s 已被擊敗",
+  "nightfall.chat.boss_escaped": "%s 在黎明時消失了",
+  "nightfall.chat.boss_reward": "永久加成：+%.1f 最大生命值",
+  "nightfall.boss.name": "長夜先驅",
+  "nightfall.boss.trophy": "夜臨戰利品",
+  "nightfall.command.info.boss": "首領之夜",
+  "nightfall.command.details.boss": "首領：每 %d 夜 · 下一次 %d",
+  "nightfall.command.details.boss_kills": "已擊敗首領：%d"
 }

@@ -31,5 +31,14 @@
   "nightfall.chat.modifier": "Модификатор: %s",
   "nightfall.command.info.modifier": "Модификатор: %s",
   "nightfall.command.details.modifier": "Модификатор: %s",
-  "nightfall.command.details.modifier_none": "Модификатор: жоқ"
+  "nightfall.command.details.modifier_none": "Модификатор: жоқ",
+  "nightfall.chat.boss_night": "Босс түні · %s оянды",
+  "nightfall.chat.boss_killed": "%s жойылды",
+  "nightfall.chat.boss_escaped": "%s таң атысымен жоғалды",
+  "nightfall.chat.boss_reward": "Тұрақты бонус: +%.1f макс. өмір",
+  "nightfall.boss.name": "Ұзақ түннің жаршысы",
+  "nightfall.boss.trophy": "Nightfall кубогі",
+  "nightfall.command.info.boss": "Босс түні",
+  "nightfall.command.details.boss": "Босс: әр %d түн сайын · келесі %d",
+  "nightfall.command.details.boss_kills": "Өлтірілген босстар: %d"
 }

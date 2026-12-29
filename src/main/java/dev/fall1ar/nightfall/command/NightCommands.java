@@ -118,6 +118,9 @@ public final class NightCommands {
                         && DifficultyCurve.isBloodMoonNight(nightNumber, cfg)) {
                     text = text + " · " + Messages.format(language, "nightfall.command.info.blood_moon");
                 }
+                if (DifficultyCurve.isBossNight(nightNumber, cfg)) {
+                    text = text + " · " + Messages.format(language, "nightfall.command.info.boss");
+                }
             } else {
                 text = Messages.format(language, "nightfall.command.info.day",
                         state.getNight(), nightNumber, hp, damage, speed);
@@ -147,6 +150,7 @@ public final class NightCommands {
         }
         boolean eliteOn = cfg.eliteMobsEnabled && cfg.eliteEveryNights > 0;
         boolean bloodMoonOn = cfg.bloodMoonEnabled && cfg.bloodMoonEveryNights > 0;
+        boolean bossOn = cfg.bossNightEnabled && cfg.bossNightEveryNights > 0;
         if (eliteOn) {
             lines.add(Messages.format(language, "nightfall.command.details.elite",
                     cfg.eliteEveryNights, DifficultyCurve.nextEliteNight(nightNumber, cfg)));
@@ -155,7 +159,12 @@ public final class NightCommands {
             lines.add(Messages.format(language, "nightfall.command.details.blood_moon",
                     cfg.bloodMoonEveryNights, DifficultyCurve.nextBloodMoonNight(nightNumber, cfg)));
         }
-        if (!eliteOn && !bloodMoonOn) {
+        if (bossOn) {
+            lines.add(Messages.format(language, "nightfall.command.details.boss",
+                    cfg.bossNightEveryNights, DifficultyCurve.nextBossNight(nightNumber, cfg)));
+            lines.add(Messages.format(language, "nightfall.command.details.boss_kills", state.getBossKills()));
+        }
+        if (!eliteOn && !bloodMoonOn && !bossOn) {
             lines.add(Messages.format(language, "nightfall.command.details.events_off"));
         }
         lines.add(Messages.format(language, "nightfall.command.details.excluded",

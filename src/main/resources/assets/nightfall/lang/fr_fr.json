@@ -31,5 +31,14 @@
   "nightfall.chat.modifier": "Modificateur : %s",
   "nightfall.command.info.modifier": "Modificateur : %s",
   "nightfall.command.details.modifier": "Modificateur : %s",
-  "nightfall.command.details.modifier_none": "Modificateur : aucun"
+  "nightfall.command.details.modifier_none": "Modificateur : aucun",
+  "nightfall.chat.boss_night": "Nuit du boss · %s s'est réveillé",
+  "nightfall.chat.boss_killed": "%s a été vaincu",
+  "nightfall.chat.boss_escaped": "%s s'est évanoui à l'aube",
+  "nightfall.chat.boss_reward": "Bonus permanent : +%.1f santé max",
+  "nightfall.boss.name": "Héraut de la Longue Nuit",
+  "nightfall.boss.trophy": "Trophée de Nightfall",
+  "nightfall.command.info.boss": "Nuit du boss",
+  "nightfall.command.details.boss": "Boss : toutes les %d nuits · prochaine %d",
+  "nightfall.command.details.boss_kills": "Boss vaincus : %d"
 }

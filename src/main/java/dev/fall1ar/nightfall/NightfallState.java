@@ -31,6 +31,7 @@ public class NightfallState extends SavedData {
             Codec.LONG.optionalFieldOf("lastProcessedDay", -1L).forGetter(NightfallState::getLastProcessedDay),
             Codec.LONG.optionalFieldOf("lastAnnouncedDay", -1L).forGetter(NightfallState::getLastAnnouncedDay),
             Codec.BOOL.optionalFieldOf("sleptThisNight", false).forGetter(NightfallState::hasSleptThisNight),
+            Codec.INT.optionalFieldOf("bossKills", 0).forGetter(NightfallState::getBossKills),
             Codec.INT.optionalFieldOf("configVersion", FORMAT_VERSION).forGetter(NightfallState::getConfigVersion)
     ).apply(instance, NightfallState::new));
 
@@ -48,18 +49,20 @@ public class NightfallState extends SavedData {
     private long lastProcessedDay = -1L;
     private long lastAnnouncedDay = -1L;
     private boolean sleptThisNight;
+    private int bossKills;
     private int configVersion = FORMAT_VERSION;
 
     public NightfallState() {
     }
 
     private NightfallState(int night, boolean bloodMoonActive, long lastProcessedDay, long lastAnnouncedDay,
-                           boolean sleptThisNight, int configVersion) {
+                           boolean sleptThisNight, int bossKills, int configVersion) {
         this.night = Math.max(0, night);
         this.bloodMoonActive = bloodMoonActive;
         this.lastProcessedDay = lastProcessedDay;
         this.lastAnnouncedDay = lastAnnouncedDay;
         this.sleptThisNight = sleptThisNight;
+        this.bossKills = Math.max(0, bossKills);
         this.configVersion = configVersion;
     }
 
@@ -155,6 +158,16 @@ public class NightfallState extends SavedData {
 
     public void setSleptThisNight(boolean sleptThisNight) {
         this.sleptThisNight = sleptThisNight;
+        setDirty();
+    }
+
+    /** Number of bosses slain in this world. */
+    public int getBossKills() {
+        return bossKills;
+    }
+
+    public void incrementBossKills() {
+        bossKills++;
         setDirty();
     }
 

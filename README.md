@@ -17,6 +17,7 @@ Nightfall is a lightweight, server-side Fabric mod for Minecraft Java Edition 26
 - **Elite nights** every 5 nights: some mobs spawn with armor, a sword, a potion effect and a nameplate.
 - **Blood moons** every 10 nights: extra hostile spawns around every player and mobs that do not burn in sunlight.
 - **Night modifiers**: one random theme per night (Fog, Darkness, Swift, Swarm, Armored) picked deterministically from the night number, announced at sunset.
+- **Boss night** every 25 nights: a named mini-boss with its own boss bar rises near every player, drops a trophy and grants its killer a small permanent max health bonus.
 - **Per-player boss bar** showing the current night and how much of it is left.
 - **Minimal chat messages** at sunset, with a warning the night before a blood moon.
 - **Localized in 43 languages**: chat, boss bar and command feedback follow each player's Minecraft language setting, with English fallback. The client does not need the mod installed.
@@ -50,6 +51,8 @@ Examples: night 1 gives +0.5 HP, +0.25 damage and +0.5% speed; night 10 gives +5
 
 **Blood moons** (every 10 nights by default): the night starts with a horn and particles, extra hostile mobs spawn around players every 5 seconds up to a configurable nearby cap, and mobs spawned during the blood moon are immune to sunlight. Players are warned the night before.
 
+**Boss night** (every 25 nights by default): a named mini-boss, the Herald of the Long Night, rises near every overworld player at nightfall. It is an enlarged (1.6x) zombie or skeleton with diamond armor and sword, fire resistance, regeneration, knockback resistance and custom health `(20 + curve bonus) * bossHealthMultiplier` (130 HP on night 25 with defaults). It has its own red boss bar, visible only to players in its dimension. Killing it drops a Nightfall Trophy (a named, glinted nether star), counts the kill in the world state and gives the killer a permanent +1 max health per kill up to +5. If it is still alive at dawn it vanishes and the night still counts. Set `bossMob` to `minecraft:skeleton` for a skeleton boss instead of the default zombie.
+
 **Night modifiers**: every night except a blood moon gets one modifier, chosen by a stable hash of the night number, so it is the same after a restart and after `/nightreload`. It is announced in chat at sunset and listed by `/nightinfo`.
 
 | Modifier | Effect | Config |
@@ -68,8 +71,8 @@ Blood moon nights never get a modifier, so the two events cannot stack. `allowed
 
 | Command | Description | Permission |
 |---|---|---|
-| `/nightinfo` | Current night, active bonuses and tonight's modifier | Everyone |
-| `/nightinfo details` | Bonuses, modifier, next elite night, next blood moon, excluded entity count, language | Everyone |
+| `/nightinfo` | Current night, active bonuses, tonight's modifier and boss night marker | Everyone |
+| `/nightinfo details` | Bonuses, modifier, next elite, blood moon and boss nights, bosses slain, excluded entity count, language | Everyone |
 | `/nightreset` | Reset the night counter to 0 | Configurable, default level 2 (gamemasters/ops) |
 | `/nightset <n>` | Set the night number | Configurable, default level 2 |
 | `/nightadd <n>` | Add nights to the counter | Configurable, default level 2 |
@@ -100,6 +103,12 @@ The required permission level for administrative commands is set by `commandPerm
   "bloodMoonSpawnMultiplier": 2.0,
   "bloodMoonMobCap": 40,
   "bloodMoonMobsDontBurn": true,
+  "bossNightEnabled": true,
+  "bossNightEveryNights": 25,
+  "bossHealthMultiplier": 4.0,
+  "bossMob": "minecraft:zombie",
+  "bossKillBonusHealth": 1.0,
+  "bossKillBonusHealthCap": 5.0,
   "modifiersEnabled": true,
   "allowedModifiers": [],
   "swiftSpeedBonus": 0.25,
@@ -121,6 +130,8 @@ The required permission level for administrative commands is set by `commandPerm
 - `countOnlyWhenSleeping`: when `true`, a night only counts if at least one player slept through it.
 - `bloodMoonSpawnMultiplier`: extra spawn attempts per player every 5 seconds (2.0 = two attempts).
 - `bloodMoonMobCap`: maximum nearby monsters around a player during a blood moon (0 disables the cap).
+- `bossMob`: `minecraft:zombie` or `minecraft:skeleton`; any other value falls back to a zombie.
+- `bossKillBonusHealth` / `bossKillBonusHealthCap`: permanent max health the boss killer gains per kill and the total cap (0 disables the reward).
 - `allowedModifiers`: modifier ids that may be picked (`fog`, `darkness`, `swift`, `swarm`, `armored`); an empty list allows all of them.
 - `language`: `"auto"` follows each player's Minecraft language. Set a language code such as `"en_us"` to force one language for all server-side messages and entity nameplates.
 - `excludedEntities`: entity ids that never receive bonuses or elite status. The Ender Dragon and Wither are always excluded in code as well.
@@ -151,6 +162,8 @@ int night = snapshot.currentNight();
 boolean bloodMoon = snapshot.bloodMoonActive();
 double hpBonus = snapshot.hpBonus();
 String modifier = snapshot.modifier();
+boolean bossNight = snapshot.bossNight();
+int bossKills = snapshot.bossKills();
 ```
 
 See [docs/API.md](docs/API.md) for the full list of methods.

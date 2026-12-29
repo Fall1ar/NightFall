@@ -56,6 +56,20 @@ public final class HostileSpawner {
         if (isAtMobCap(level, player, cfg)) {
             return false;
         }
+        BlockPos pos = findSpawnPos(level, player);
+        if (pos == null) {
+            return false;
+        }
+        EntityType<? extends Mob> type = types.get(level.getRandom().nextInt(types.size()));
+        return type.spawn(level, pos, EntitySpawnReason.EVENT) != null;
+    }
+
+    /**
+     * Finds a dark, solid spot near {@code player} suitable for a hostile mob.
+     *
+     * @return the position, or {@code null} when no spot was found
+     */
+    public static BlockPos findSpawnPos(ServerLevel level, ServerPlayer player) {
         RandomSource random = level.getRandom();
         for (int attempt = 0; attempt < 4; attempt++) {
             double angle = random.nextDouble() * Math.PI * 2.0;
@@ -65,16 +79,12 @@ public final class HostileSpawner {
             int startY = (int) Math.floor(player.getY()) + random.nextInt(7) - 3;
             for (int offset = 0; offset <= 8; offset++) {
                 BlockPos pos = new BlockPos(x, startY + offset, z);
-                if (!isSpawnable(level, pos)) {
-                    continue;
-                }
-                EntityType<? extends Mob> type = types.get(random.nextInt(types.size()));
-                if (type.spawn(level, pos, EntitySpawnReason.EVENT) != null) {
-                    return true;
+                if (isSpawnable(level, pos)) {
+                    return pos;
                 }
             }
         }
-        return false;
+        return null;
     }
 
     public static boolean isSpawnable(ServerLevel level, BlockPos pos) {
