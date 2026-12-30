@@ -2,8 +2,6 @@ package dev.fall1ar.nightfall;
 
 import dev.fall1ar.nightfall.i18n.Messages;
 import dev.fall1ar.nightfall.i18n.PlayerLanguage;
-import net.fabricmc.fabric.api.entity.event.v1.ServerLivingEntityEvents;
-import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.particles.ParticleTypes;
@@ -62,13 +60,11 @@ public final class BossNightHandler {
     private BossNightHandler() {
     }
 
-    public static void register() {
-        ServerLivingEntityEvents.AFTER_DEATH.register(BossNightHandler::onDeath);
-        ServerTickEvents.END_SERVER_TICK.register(server -> {
-            if (server.getTickCount() % UPDATE_INTERVAL_TICKS == 0) {
-                tick(server);
-            }
-        });
+    /** Called every server tick; updates active boss bars. */
+    public static void onServerTick(MinecraftServer server) {
+        if (server.getTickCount() % UPDATE_INTERVAL_TICKS == 0) {
+            tick(server);
+        }
     }
 
     /** Boss health for a night: {@code (20 + curve bonus) * bossHealthMultiplier}. */
@@ -229,7 +225,8 @@ public final class BossNightHandler {
         broadcastBoss(level, cfg, "nightfall.chat.boss_escaped");
     }
 
-    private static void onDeath(LivingEntity entity, DamageSource source) {
+    /** Called when a living entity dies; handles the Herald's loot, reward and advancement. */
+    public static void onDeath(LivingEntity entity, DamageSource source) {
         if (!entity.entityTags().contains(BOSS_TAG)) {
             return;
         }

@@ -2,13 +2,14 @@
 
 [![Build](https://github.com/Fall1ar/nightfall/actions/workflows/build.yml/badge.svg)](https://github.com/Fall1ar/nightfall/actions/workflows/build.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
-![Minecraft](https://img.shields.io/badge/Minecraft-26.4.1-62b47a)
+![Minecraft](https://img.shields.io/badge/Minecraft-26.4.1%20%7C%201.21.1-62b47a)
 ![Fabric](https://img.shields.io/badge/loader-Fabric-dbb86b)
-![Java](https://img.shields.io/badge/Java-25-orange)
+![NeoForge](https://img.shields.io/badge/loader-NeoForge-e07b3c)
+![Java](https://img.shields.io/badge/Java-25%20%7C%2021-orange)
 
 **Every survived night makes hostile mobs a little stronger. Day stays vanilla.**
 
-Nightfall is a lightweight Fabric mod for Minecraft Java Edition 26.4.1 with server-side gameplay and a small optional client side for visuals. Each night you survive raises the health, damage and speed of newly spawned hostile mobs along a clear, capped curve. Every night brings its own modifier, every fifth night is an elite night, every tenth night is a blood moon, and the game tells you exactly what is coming.
+Nightfall is a lightweight mod for Minecraft Java Edition with server-side gameplay and a small optional client side for visuals. It ships for Fabric and NeoForge on 26.4.1 (Java 25) and 1.21.1 (Java 21). Each night you survive raises the health, damage and speed of newly spawned hostile mobs along a clear, capped curve. Every night brings its own modifier, every fifth night is an elite night, every tenth night is a blood moon, and the game tells you exactly what is coming.
 
 ## Features
 
@@ -32,10 +33,17 @@ Nightfall is a lightweight Fabric mod for Minecraft Java Edition 26.4.1 with ser
 
 ## Installation
 
-Requirements: Minecraft Java 26.4.1, Fabric Loader 0.20.1 or newer, Fabric API, Java 25.
+Pick the jar that matches your Minecraft version and loader. Every jar follows the name `nightfall-<version>-<loader>-<minecraft_version>.jar`.
 
-1. Install Fabric Loader for Minecraft 26.4.1 on your server (and client, if you play singleplayer).
-2. Put [Fabric API](https://modrinth.com/mod/fabric-api) and `nightfall-<version>-fabric-<minecraft_version>.jar` into the `mods/` folder.
+| Minecraft | Loader | Jar | Requirements |
+|---|---|---|---|
+| 26.4.1 | Fabric | `nightfall-<version>-fabric-26.4.1.jar` | Fabric Loader 0.20.1+, [Fabric API](https://modrinth.com/mod/fabric-api), Java 25 |
+| 26.4.1 | NeoForge | `nightfall-<version>-neoforge-26.4.1.jar` | NeoForge 26.4.1.7-beta or newer, Java 25 |
+| 1.21.1 | Fabric | `nightfall-<version>-fabric-1.21.1.jar` | Fabric Loader 0.16.14+, Fabric API 0.116.19+1.21.1, Java 21 |
+| 1.21.1 | NeoForge | `nightfall-<version>-neoforge-1.21.1.jar` | NeoForge 21.1.269 or newer, Java 21 |
+
+1. Install Fabric Loader or NeoForge for your Minecraft version on your server (and client, if you play singleplayer).
+2. Put the matching Nightfall jar into the `mods/` folder; on Fabric, add [Fabric API](https://modrinth.com/mod/fabric-api) as well.
 3. Start the game or server. The config file is created at `config/nightfall.json`.
 
 Nightfall's gameplay runs on the server: players joining a server do not need the mod to play. Installing it on a client enables the fog and darkness visual overlays and localized advancement names; in singleplayer the client also hosts the integrated server, so the mod is required there.
@@ -218,15 +226,16 @@ Regional variants map to the closest bundled language (for example `en_gb` → `
 
 ## Compatibility
 
-| Minecraft | Loader | Status |
-|---|---|---|
-| 26.4.1 | Fabric | Supported (Nightfall 1.0.0 – 1.8.0, Java 25) |
-| 26.4.1 | NeoForge | Not built — NeoForge 26.4.1 is beta-only and no NeoForge project exists yet; tracked in issue #14 |
-| 1.21.1 | Fabric | Not built — needs a separate source fork against the 1.21.1 API; tracked in issue #14 |
-| 1.21.1 | NeoForge | Not built — depends on both rows above |
-| 1.20.1 | Fabric / Forge | Not planned yet — only after the 1.21.1 backport |
+| Minecraft | Loader | Status | Jar |
+|---|---|---|---|
+| 26.4.1 | Fabric | Supported (Nightfall 1.0.0 – 1.8.1, Java 25) | `nightfall-<version>-fabric-26.4.1.jar` |
+| 26.4.1 | NeoForge | Supported since 1.8.1 (NeoForge 26.4.1.7-beta, Java 25) | `nightfall-<version>-neoforge-26.4.1.jar` |
+| 1.21.1 | Fabric | Supported since 1.8.1 (Java 21) | `nightfall-<version>-fabric-1.21.1.jar` |
+| 1.21.1 | NeoForge | Supported since 1.8.1 (NeoForge 21.1.269, Java 21) | `nightfall-<version>-neoforge-1.21.1.jar` |
+| 1.21.1 | Forge | Not planned | — |
+| 1.20.1 | Legacy Fabric / Forge | Not built yet — needs a separate 1.20.1 source fork; tracked in issue #14 | — |
 
-See [docs/PORTING.md](docs/PORTING.md) for what each port needs and what blocks it.
+Each loader/version pair ships its own jar and needs its own game-version tags on Modrinth and CurseForge. See [docs/PORTING.md](docs/PORTING.md) for how the ports are organised and what is still open.
 
 - Affects any hostile mob that uses standard attack damage and movement speed attributes, including modded mobs.
 - Never affects passive mobs or bosses; add modded bosses to `excludedEntities`.
@@ -252,14 +261,26 @@ See [docs/API.md](docs/API.md) for the full list of methods.
 
 ## Building
 
-Java 25 is required.
+Each loader/version pair is its own Gradle project. The 26.4.1 targets use Java 25; the 1.21.1 targets use Java 21.
 
 ```bash
-./gradlew build     # jar and sources jar in build/libs/
-./gradlew test      # unit tests
-./gradlew runServer # development server
-./gradlew runClient # development client
+# Fabric 26.4.1 (root project, Java 25)
+./gradlew build                     # jar and sources jar in build/libs/
+./gradlew test                      # unit tests
+./gradlew runServer                 # development server
+./gradlew runClient                 # development client
+
+# NeoForge 26.4.1 (Java 25)
+./gradlew -p neoforge-26.4.1 build
+
+# Fabric 1.21.1 (Java 21)
+./gradlew -p fabric-1.21.1 build
+
+# NeoForge 1.21.1 (Java 21, shares the 1.21.1 source fork)
+./gradlew -p neoforge-1.21.1 build
 ```
+
+The root project holds the loader-agnostic 26.4.1 code plus the Fabric entry point (`dev.fall1ar.nightfall.fabric`); `neoforge-26.4.1/` compiles the same sources with a NeoForge entry point. `fabric-1.21.1/` is the 1.21.1 source fork, and `neoforge-1.21.1/` compiles that fork with a NeoForge entry point. Each project runs the same JUnit suite.
 
 ## Documentation
 

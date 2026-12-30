@@ -1,0 +1,73 @@
+plugins {
+    id 'net.neoforged.moddev' version "${moddev_version}"
+}
+version = project.version
+group = project.group
+base {
+    archivesName = project.archives_base_name
+}
+tasks.withType(AbstractArchiveTask).configureEach {
+    archiveVersion = "${project.version}-neoforge-${project.minecraft_version}"
+}
+repositories {
+    mavenCentral()
+}
+neoForge {
+    version = project.neoforge_version
+    mods {
+        nightfall {
+            sourceSet sourceSets.main
+        }
+    }
+    unitTest {
+        enable()
+        testedMod = mods.nightfall
+    }
+}
+sourceSets {
+    main {
+        java {
+            srcDirs = ['src/main/java', '../fabric-1.21.1/src/main/java']
+            exclude 'dev/fall1ar/nightfall/fabric/**'
+        }
+        resources {
+            srcDirs = ['src/main/resources', '../fabric-1.21.1/src/main/resources']
+            exclude 'fabric.mod.json'
+        }
+    }
+    test {
+        java {
+            srcDirs = ['../fabric-1.21.1/src/test/java']
+        }
+    }
+}
+dependencies {
+    testImplementation platform('org.junit:junit-bom:5.11.4')
+    testImplementation 'org.junit.jupiter:junit-jupiter'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+}
+processResources {
+    def version = project.version
+    inputs.property "version", version
+    filesMatching("META-INF/neoforge.mods.toml") {
+        expand "version": version
+    }
+}
+tasks.withType(JavaCompile).configureEach {
+    it.options.release = 21
+}
+test {
+    useJUnitPlatform()
+}
+java {
+    withSourcesJar()
+    sourceCompatibility = JavaVersion.VERSION_21
+    targetCompatibility = JavaVersion.VERSION_21
+}
+jar {
+    def projectName = project.name
+    inputs.property "projectName", projectName
+    from("../LICENSE") {
+        rename { "${it}_$projectName" }
+    }
+}

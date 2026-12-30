@@ -3,7 +3,6 @@ package dev.fall1ar.nightfall;
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
 import com.google.gson.JsonParseException;
-import net.fabricmc.loader.api.FabricLoader;
 
 import java.io.IOException;
 import java.io.Reader;
@@ -24,6 +23,16 @@ import java.util.Map;
 public final class NightfallConfig {
     private static final Gson GSON = new GsonBuilder().setPrettyPrinting().create();
     private static final String FILE_NAME = "nightfall.json";
+    private static Path configDirectory = Path.of("config");
+
+    /** Sets the directory that holds {@code nightfall.json}; called by the loader entry point. */
+    public static void setConfigDirectory(Path directory) {
+        configDirectory = directory;
+    }
+
+    private static Path configPath() {
+        return configDirectory.resolve(FILE_NAME);
+    }
 
     /** Master switch. When false, no bonuses, events, announcements or boss bar are applied. */
     public boolean enabled = true;
@@ -138,7 +147,7 @@ public final class NightfallConfig {
     public int commandPermissionLevel = 2;
 
     public static NightfallConfig load() {
-        Path path = FabricLoader.getInstance().getConfigDir().resolve(FILE_NAME);
+        Path path = configPath();
         if (!Files.exists(path)) {
             NightfallConfig config = new NightfallConfig();
             config.validate();
@@ -277,7 +286,7 @@ public final class NightfallConfig {
 
     /** Writes the current values back to {@code config/nightfall.json}. */
     public void save() {
-        save(FabricLoader.getInstance().getConfigDir().resolve(FILE_NAME));
+        save(configPath());
     }
 
     /** Copies all values from {@code other} into this instance (used by /nightreload). */

@@ -1,0 +1,14 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "dev.fall1ar.nightfall.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": [
+    "MobSunBurnMixin",
+    "MonsterSpawnMixin",
+    "ServerPlayerSleepMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

@@ -2,8 +2,6 @@ package dev.fall1ar.nightfall;
 
 import dev.fall1ar.nightfall.i18n.Messages;
 import dev.fall1ar.nightfall.i18n.PlayerLanguage;
-import net.fabricmc.fabric.api.entity.event.v1.EntitySleepEvents;
-import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
@@ -18,33 +16,33 @@ public final class NightEventHandler {
     private NightEventHandler() {
     }
 
-    public static void register() {
-        ServerTickEvents.END_LEVEL_TICK.register(level -> {
-            if (!NightfallMod.config().enabled) {
-                return;
-            }
-            if (level.dimension() != Level.OVERWORLD) {
-                return;
-            }
-            tickOverworld(level);
-        });
-        // Remember whether at least one player slept this night — needed for countOnlyWhenSleeping.
-        EntitySleepEvents.START_SLEEPING.register((entity, sleepingPos) -> {
-            NightfallConfig cfg = NightfallMod.config();
-            if (!cfg.enabled || !(entity instanceof ServerPlayer)) {
-                return;
-            }
-            if (!(entity.level() instanceof ServerLevel level) || level.dimension() != Level.OVERWORLD) {
-                return;
-            }
-            if (!NightfallState.isNightTime(level.getOverworldClockTime())) {
-                return;
-            }
-            NightfallState state = NightfallState.get(level.getServer());
-            if (!state.hasSleptThisNight()) {
-                state.setSleptThisNight(true);
-            }
-        });
+    /** Called every server tick for each level; only the overworld is processed. */
+    public static void onLevelTick(ServerLevel level) {
+        if (!NightfallMod.config().enabled) {
+            return;
+        }
+        if (level.dimension() != Level.OVERWORLD) {
+            return;
+        }
+        tickOverworld(level);
+    }
+
+    /** Remembers that a player started sleeping this night — needed for countOnlyWhenSleeping. */
+    public static void onPlayerStartSleeping(ServerPlayer player) {
+        NightfallConfig cfg = NightfallMod.config();
+        if (!cfg.enabled) {
+            return;
+        }
+        if (!(player.level() instanceof ServerLevel level) || level.dimension() != Level.OVERWORLD) {
+            return;
+        }
+        if (!NightfallState.isNightTime(level.getOverworldClockTime())) {
+            return;
+        }
+        NightfallState state = NightfallState.get(level.getServer());
+        if (!state.hasSleptThisNight()) {
+            state.setSleptThisNight(true);
+        }
     }
 
     private static void tickOverworld(ServerLevel level) {

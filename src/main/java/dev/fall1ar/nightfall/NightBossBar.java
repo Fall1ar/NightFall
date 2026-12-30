@@ -2,7 +2,6 @@ package dev.fall1ar.nightfall;
 
 import dev.fall1ar.nightfall.i18n.Messages;
 import dev.fall1ar.nightfall.i18n.PlayerLanguage;
-import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerBossEvent;
@@ -28,12 +27,11 @@ public final class NightBossBar {
     private NightBossBar() {
     }
 
-    public static void register() {
-        ServerTickEvents.END_SERVER_TICK.register(server -> {
-            if (server.getTickCount() % UPDATE_INTERVAL_TICKS == 0) {
-                tick(server);
-            }
-        });
+    /** Called every server tick; updates the per-player boss bar every second. */
+    public static void onServerTick(MinecraftServer server) {
+        if (server.getTickCount() % UPDATE_INTERVAL_TICKS == 0) {
+            tick(server);
+        }
     }
 
     /** Progress through the night: 0 at sunset, 1 at dawn; 1 during the day. */

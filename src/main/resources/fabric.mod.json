@@ -14,8 +14,8 @@
   "icon": "assets/nightfall/icon.png",
   "environment": "*",
   "entrypoints": {
-    "main": ["dev.fall1ar.nightfall.NightfallMod"],
-    "client": ["dev.fall1ar.nightfall.client.NightfallClient"]
+    "main": ["dev.fall1ar.nightfall.fabric.FabricEntrypoint"],
+    "client": ["dev.fall1ar.nightfall.fabric.FabricClientEntrypoint"]
   },
   "mixins": [
     "nightfall.mixins.json",

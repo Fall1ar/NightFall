@@ -1,6 +1,21 @@
 # Changelog
-
 All notable changes to Nightfall are documented here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses [Semantic Versioning](https://semver.org/).
+
+## [1.8.1] - 2026-12-30
+### Added
+- NeoForge 26.4.1 support: `nightfall-1.8.1-neoforge-26.4.1.jar`, built with ModDevGradle against NeoForge 26.4.1.7-beta and Java 25.
+- Fabric 1.21.1 support: `nightfall-1.8.1-fabric-1.21.1.jar`, a separate source fork for Minecraft 1.21.1 and Java 21.
+- NeoForge 1.21.1 support: `nightfall-1.8.1-neoforge-1.21.1.jar`, sharing the 1.21.1 source fork and built against NeoForge 21.1.269 and Java 21.
+- Each loader/version pair is its own Gradle project (`neoforge-26.4.1/`, `fabric-1.21.1/`, `neoforge-1.21.1/`), with its own jar, its own CI job and its own row in the README support table.
+- NeoForge jars ship `META-INF/neoforge.mods.toml`; Fabric jars keep `fabric.mod.json`.
+### Changed
+- The shared 26.4.1 code is now loader-agnostic: `NightfallMod` no longer implements a Fabric entry point, the Fabric API wiring lives in `dev.fall1ar.nightfall.fabric.FabricEntrypoint` and the client packet receiver in `FabricClientEntrypoint`; NeoForge uses `NeoForgeEntrypoint` and `NeoForgeClientEntrypoint`.
+- 1.21.1 API differences handled in the fork: `ResourceLocation` instead of `Identifier`, `MobSpawnType`/`EntityType`, `StringArgumentType` commands, `SavedData.Factory`, `getDayTime()`, `ServerBossEvent(Component, ...)`, the 1.21.1 fog renderer and the 1.21.1 sleep hook.
+- README support table, installation and building sections now cover Fabric and NeoForge on 26.4.1 and 1.21.1; `docs/PORTING.md` rewritten with what actually shipped and what is still open.
+- GitHub Actions builds and releases each loader/version target in its own job and attaches all four jars.
+### Notes
+- The 1.20.1 backport (Legacy Fabric and Forge) is not part of 1.8.1. It needs a third source fork against the 1.20.1 API (no `CustomPacketPayload` networking, no `DataComponents`, public `ResourceLocation` constructors, plural `advancements` data folder) plus a Legacy Fabric API and a ForgeGradle build; issue #14 stays open for it.
+- On Fabric 1.21.1, Fabric API has no "loaded from disk" flag, so Nightfall approximates it from the entity's age (entities loaded from a saved chunk already have a non-zero age); the gameplay effect is unchanged except for the first tick after a chunk loads.
 
 ## [1.8.0] - 2026-12-30
 

@@ -1,8 +1,6 @@
 package dev.fall1ar.nightfall;
 
 import dev.fall1ar.nightfall.network.ModifierVisualPayload;
-import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
-import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
@@ -14,6 +12,7 @@ import java.util.HashSet;
 import java.util.Map;
 import java.util.Set;
 import java.util.UUID;
+import java.util.function.BiConsumer;
 
 /**
  * Runtime effects of night modifiers that are not tied to a single mob spawn:
@@ -24,19 +23,25 @@ public final class ModifierEffects {
     private static final int SWARM_INTERVAL_TICKS = 100;
     private static final int SYNC_INTERVAL_TICKS = 20;
     private static final Map<UUID, String> SENT = new HashMap<>();
+    private static BiConsumer<ServerPlayer, ModifierVisualPayload> visualSender = (player, payload) -> {
+    };
 
     private ModifierEffects() {
     }
 
-    public static void register() {
-        ServerTickEvents.END_SERVER_TICK.register(server -> {
-            if (server.getTickCount() % SWARM_INTERVAL_TICKS == 0) {
-                swarmTick(server);
-            }
-            if (server.getTickCount() % SYNC_INTERVAL_TICKS == 0) {
-                syncVisuals(server);
-            }
-        });
+    /** Registers the loader-specific way of sending a payload to one player. */
+    public static void setVisualSender(BiConsumer<ServerPlayer, ModifierVisualPayload> sender) {
+        visualSender = sender;
+    }
+
+    /** Called every server tick; runs swarm spawns and sends visual updates. */
+    public static void onServerTick(MinecraftServer server) {
+        if (server.getTickCount() % SWARM_INTERVAL_TICKS == 0) {
+            swarmTick(server);
+        }
+        if (server.getTickCount() % SYNC_INTERVAL_TICKS == 0) {
+            syncVisuals(server);
+        }
     }
 
     /** Extra hostile spawn attempts during a {@code swarm} night, every 5 seconds. */
@@ -108,7 +113,7 @@ public final class ModifierEffects {
                 continue;
             }
             SENT.put(uuid, active);
-            ServerPlayNetworking.send(player, new ModifierVisualPayload(active));
+            visualSender.accept(player, new ModifierVisualPayload(active));
         }
         SENT.keySet().removeIf(uuid -> !online.contains(uuid));
     }

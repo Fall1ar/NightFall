@@ -10,7 +10,7 @@ import dev.fall1ar.nightfall.Profiles;
 import dev.fall1ar.nightfall.i18n.Messages;
 import dev.fall1ar.nightfall.i18n.PlayerLanguage;
 import com.mojang.serialization.MapCodec;
-import net.fabricmc.fabric.api.command.v2.CommandRegistrationCallback;
+import com.mojang.brigadier.CommandDispatcher;
 import net.minecraft.commands.CommandPermissionLevels;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
@@ -40,38 +40,37 @@ public final class NightCommands {
     private NightCommands() {
     }
 
-    public static void register() {
-        CommandRegistrationCallback.EVENT.register((dispatcher, registryAccess, environment) -> {
-            dispatcher.register(Commands.literal("nightinfo")
-                    .executes(context -> info(context.getSource(), false))
-                    .then(Commands.literal("details")
-                            .executes(context -> info(context.getSource(), true))));
-            PermissionProviderCheck<CommandSourceStack> admin = adminRequirement();
-            dispatcher.register(Commands.literal("nightreset")
-                    .requires(admin)
-                    .executes(context -> reset(context.getSource()))
-                    .then(Commands.literal("record")
-                            .executes(context -> resetRecord(context.getSource()))));
-            dispatcher.register(Commands.literal("nightset")
-                    .requires(admin)
-                    .then(Commands.argument("n", IntegerArgument.integer(1, 1_000_000))
-                            .executes(context -> set(context.getSource(),
-                                    IntegerArgument.getInteger(context, "n")))));
-            dispatcher.register(Commands.literal("nightadd")
-                    .requires(admin)
-                    .then(Commands.argument("n", IntegerArgument.integer(1, 1_000_000))
-                            .executes(context -> add(context.getSource(),
-                                    IntegerArgument.getInteger(context, "n")))));
-            dispatcher.register(Commands.literal("nightreload")
-                    .requires(admin)
-                    .executes(context -> reload(context.getSource())));
-            dispatcher.register(Commands.literal("nightprofile")
-                    .requires(admin)
-                    .executes(context -> profileList(context.getSource()))
-                    .then(Commands.argument("profile", StringArgument.word())
-                            .executes(context -> profileApply(context.getSource(),
-                                    StringArgument.getString(context, "profile")))));
-        });
+    /** Registers Nightfall's commands on the given dispatcher. */
+    public static void register(CommandDispatcher<CommandSourceStack> dispatcher) {
+        dispatcher.register(Commands.literal("nightinfo")
+                .executes(context -> info(context.getSource(), false))
+                .then(Commands.literal("details")
+                        .executes(context -> info(context.getSource(), true))));
+        PermissionProviderCheck<CommandSourceStack> admin = adminRequirement();
+        dispatcher.register(Commands.literal("nightreset")
+                .requires(admin)
+                .executes(context -> reset(context.getSource()))
+                .then(Commands.literal("record")
+                        .executes(context -> resetRecord(context.getSource()))));
+        dispatcher.register(Commands.literal("nightset")
+                .requires(admin)
+                .then(Commands.argument("n", IntegerArgument.integer(1, 1_000_000))
+                        .executes(context -> set(context.getSource(),
+                                IntegerArgument.getInteger(context, "n")))));
+        dispatcher.register(Commands.literal("nightadd")
+                .requires(admin)
+                .then(Commands.argument("n", IntegerArgument.integer(1, 1_000_000))
+                        .executes(context -> add(context.getSource(),
+                                IntegerArgument.getInteger(context, "n")))));
+        dispatcher.register(Commands.literal("nightreload")
+                .requires(admin)
+                .executes(context -> reload(context.getSource())));
+        dispatcher.register(Commands.literal("nightprofile")
+                .requires(admin)
+                .executes(context -> profileList(context.getSource()))
+                .then(Commands.argument("profile", StringArgument.word())
+                        .executes(context -> profileApply(context.getSource(),
+                                StringArgument.getString(context, "profile")))));
     }
 
     /**

@@ -1,53 +1,83 @@
 # Loader and version support
 
-Nightfall ships for Fabric on Minecraft 26.4.1. This page records what is supported today, what a NeoForge port and a 1.21.1 backport would each need, and what currently blocks them.
+Nightfall 1.8.1 ships four loader/version targets: Fabric and NeoForge on Minecraft 26.4.1, and Fabric and NeoForge on Minecraft 1.21.1. This page records what is supported today, how the repository is laid out, and what is still open.
 
 ## Support matrix
 
-| Minecraft | Loader | Status | Notes |
-|---|---|---|---|
-| 26.4.1 | Fabric | Supported | Nightfall 1.0.0 – 1.8.0, Java 25 |
-| 26.4.1 | NeoForge | Not built | NeoForge 26.4.1 exists only as beta builds (26.4.1.0-beta – 26.4.1.7-beta on `maven.neoforged.net`); no NeoForge project or toolchain exists in this repository yet |
-| 1.21.1 | Fabric | Not built | Fabric Loader 0.20.1, Intermediary and Yarn 1.21.1+build.3 exist; needs a separate source set against the 1.21.1 API |
-| 1.21.1 | NeoForge | Not built | Depends on both the NeoForge port and the 1.21.1 backport |
-| 1.21.1 | Forge | Not planned | Forge is not targeted |
-| 1.20.1 | Fabric / Forge | Not planned yet | Largest modpack version, but the API gap is larger; only after the 1.21.1 backport |
+| Minecraft | Loader | Status | Project | Java |
+|---|---|---|---|---|
+| 26.4.1 | Fabric | Supported (Nightfall 1.0.0 – 1.8.1) | root | 25 |
+| 26.4.1 | NeoForge | Supported since 1.8.1 (NeoForge 26.4.1.7-beta) | `neoforge-26.4.1/` | 25 |
+| 1.21.1 | Fabric | Supported since 1.8.1 | `fabric-1.21.1/` | 21 |
+| 1.21.1 | NeoForge | Supported since 1.8.1 (NeoForge 21.1.269) | `neoforge-1.21.1/` | 21 |
+| 1.21.1 | Forge | Not planned | — | — |
+| 1.20.1 | Legacy Fabric / Forge | Not built yet | — | 17 |
 
-Modrinth and CurseForge versions follow the same table: each loader/version pair needs its own jar and its own game-version tags. Today only the Fabric 26.4.1 jar is published.
+Every jar follows the name `nightfall-<version>-<loader>-<minecraft_version>.jar` and is built by its own CI job:
 
-## What is loader-agnostic already
+- `build/libs/nightfall-<version>-fabric-26.4.1.jar`
+- `neoforge-26.4.1/build/libs/nightfall-<version>-neoforge-26.4.1.jar`
+- `fabric-1.21.1/build/libs/nightfall-<version>-fabric-1.21.1.jar`
+- `neoforge-1.21.1/build/libs/nightfall-<version>-neoforge-1.21.1.jar`
 
-Most of the mod is plain Java with no loader types in the hot path, so it carries over unchanged:
+Modrinth and CurseForge need one file per loader/version pair with its own game-version tag; do not tag a jar with a Minecraft version or loader it was not built for.
 
-- `DifficultyCurve`, `NightModifier`, `Profiles`, `LootHandler` math, `EliteMobHandler` chance and tier logic, `NightfallState` data model and codec shape, `Messages` and the 43 language files, `Exclusions` id checks, `BloodMoonHandler` spawn-list parsing and dimension checks, the `Advancements` helper and the `data/nightfall/advancement/*.json` files (vanilla advancement data, no loader code).
-- `NightfallConfig` is a plain POJO; only `load()`/`save()` touch Fabric's config directory.
+## How the repository is laid out
 
-## What a NeoForge 26.4.1 port needs
+- **Root project** — loader-agnostic 26.4.1 code in `src/main/java/dev/fall1ar/nightfall/` plus the Fabric entry point in `fabric/` (`FabricEntrypoint`, `FabricClientEntrypoint`) and `src/main/resources/fabric.mod.json`. Built with Fabric Loom.
+- **`neoforge-26.4.1/`** — ModDevGradle project against NeoForge 26.4.1.7-beta. It compiles the root `src/main/java` and `src/main/resources` (excluding `fabric/**` and `fabric.mod.json`) and adds `neoforge/NeoForgeEntrypoint`, `neoforge/NeoForgeClientEntrypoint` and `META-INF/neoforge.mods.toml`.
+- **`fabric-1.21.1/`** — a self-contained source fork for Minecraft 1.21.1 (Java 21, Mojang mappings, Fabric Loader 0.16.14, Fabric API 0.116.19+1.21.1). It has its own copy of the Java sources, resources and tests.
+- **`neoforge-1.21.1/`** — ModDevGradle project against NeoForge 21.1.269. It compiles the `fabric-1.21.1` sources (excluding `fabric/**` and `fabric.mod.json`) and adds its own `neoforge/` entry point and `META-INF/neoforge.mods.toml`.
 
-1. **Build**: a second Gradle project using ModDevGradle or NeoGradle against `net.neoforged:neoforge:26.4.1.7-beta` (NeoForge 26.4.1 is beta-only, so the port would ship against a beta loader). The current `build.gradle` is Fabric Loom only.
-2. **Entry points**: `NightfallMod` implements Fabric's `ModInitializer`; NeoForge uses `@Mod` with a constructor and the mod event bus. Commands move from `CommandRegistrationCallback` to `RegisterCommandsEvent`, and the permission predicate from `PermissionProviderCheck` to NeoForge's `PermissionAPI`.
-3. **Events**: every Fabric API event used by the mod has to be replaced: `ServerTickEvents`, `ServerLivingEntityEvents.AFTER_DEATH`, `ServerPlayConnectionEvents`, `PlayerEvents`, `UseEntityCallback` (if any), `EntitySleepEvents` (the "slept this night" check), plus the payload registration in `PayloadTypeRegistry`/`ServerPlayNetworking` for the fog/darkness visuals.
-4. **Mixins**: `MobSunBurnMixin`, `MonsterSpawnMixin`, `ServerPlayerSleepMixin` and `FogRendererMixin` use official Mojang mappings (Mojmap), which NeoForge also uses, but the target descriptors and the mixin config plugin differ (NeoForge ships its own mixin bootstrap and `neoforge.mods.toml`). The sleep hook could alternatively become a NeoForge sleep event instead of a mixin.
-5. **Networking**: the `ModifierVisualPayload` S2C packet needs a NeoForge `CustomPacketPayload` with its own codec and `RegisterPayloadHandlersEvent` registration; vanilla clients still need to work without the packet.
-6. **Metadata**: `fabric.mod.json` becomes `META-INF/neoforge.mods.toml` with loader version ranges and mod dependencies.
-7. **Tests**: the JUnit tests are loader-independent and can be reused as-is once the shared sources are split out.
+All four projects run the same 81 JUnit tests.
 
-## What a 1.21.1 backport needs
+## Loader-agnostic core
 
-1. **Toolchain**: Java 21 instead of Java 25, and a source set compiled against 1.21.1 with Yarn or Mojang mappings. The 26.4.1 code uses API that does not exist in 1.21.1, so it is a real fork of the sources, not a version flag.
-2. **Renames and API differences** already known from the 26.4.1 code:
-   - `Identifier` is `ResourceLocation` in 1.21.1.
-   - Commands: `StringArgument.word()` / `StringArgument.getString(...)` do not exist; the 1.21.1 equivalent is `StringArgumentType.word()` with `StringArgumentType.getString(...)`, and the dynamic permission check uses the older `PermissionCheck` / `PermissionProvider` API.
-   - Effects and enchantments: `MobEffects` and `Enchantments` are fields, not holders; `new MobEffectInstance(MobEffects.REGENERATION, ...)` and `Enchantment` lookups through `level.registryAccess()` differ.
-   - `DataComponents` exists in 1.21.1 but several component names and `ItemStack.set(...)` helpers differ; `EntitySpawnReason` is `EntitySpawnReason` / `MobSpawnType` depending on the exact 1.21.1 API.
-   - `ServerLevel.getOverworldClockTime()` does not exist; the overworld `dayTime` from `ServerLevel.getDayTime()` is used instead.
-   - `SavedDataType` does not exist; `SavedData.Factory` with a `CompoundTag` codec is used instead.
-   - `HostileSpawner.findSpawnPos` and `EntityType.spawn(ServerLevel, BlockPos, EntitySpawnReason)` signatures differ.
-   - The sleep-blocking mixin targets `ServerPlayer.startSleepInBed(AbstractBedBlock, BlockState, BedRule, BlockPos)` in 26.4.1; 1.21.1 has a different `startSleepInBed(BlockPos)` signature (or use the Fabric `ALLOW_SLEEPING` / NeoForge sleep event instead). Advancements use `ServerAdvancementManager.get(Identifier)` and `PlayerAdvancements.award(AdvancementHolder, String)`, which map to `getAdvancement(ResourceLocation)` and the same `award` call in 1.21.1.
-3. **Client visuals**: the fog mixin targets a different renderer class in 1.21.1.
+`NightfallMod`, `NightfallConfig`, `NightEventHandler`, `MobSpawnHandler`, `BloodMoonHandler`, `BossNightHandler`, `NightBossBar`, `ModifierEffects`, `LootHandler`, `NightfallState`, `NightCommands`, the advancement helper, the 43 language files and the `data/nightfall/advancement/*.json` files contain no Fabric types. Each loader entry point only translates its own events:
 
-## Why 1.8.0 does not include the ports
+| Behaviour | Fabric | NeoForge |
+|---|---|---|
+| Config directory and init | `FabricLoader.getConfigDir()` | `FMLPaths.CONFIGDIR.get()` |
+| Server tick | `ServerTickEvents.END_SERVER_TICK` / `END_WORLD_TICK` (26.4.1: `END_LEVEL_TICK`) | `ServerTickEvent.Post` |
+| Entity joins level | `ServerEntityEvents.ENTITY_LOAD` | `EntityJoinLevelEvent` |
+| Living entity dies | `ServerLivingEntityEvents.AFTER_DEATH` | `LivingDeathEvent` |
+| Commands | `CommandRegistrationCallback` | `RegisterCommandsEvent` |
+| Sleep start | `EntitySleepEvents.START_SLEEPING` | `CanPlayerSleepEvent` |
+| Modifier packet (S2C) | `PayloadTypeRegistry` + `ServerPlayNetworking` + `ClientPlayNetworking` | `RegisterPayloadHandlersEvent` + `PacketDistributor.sendToPlayer` |
+| Sleep block, sunlight immunity, darkness spawning, fog | shared mixins (Mojmap) | same shared mixins |
 
-- NeoForge 26.4.1 has only beta builds. A ModDevGradle 2.0.152 scratch project against `net.neoforged:neoforge:26.4.1.7-beta` resolves the plugin and NeoForge artifacts, but building the Minecraft artifacts downloads NeoForge's external tools (`io.codechicken:DiffPatch:2.0.0.36` and `net.neoforged.jst:jst-cli-bundle:2.0.11`) from `maven.neoforged.net`; those downloads failed with truncated responses in the build environment. Beyond the toolchain, a port still needs a second Gradle project, a new entry point, rewrites of every Fabric API hook and the networking layer, and a separate release pipeline.
-- A 1.21.1 backport is a source fork against a different Java version and a different API surface (see the list above), not a build flag. A 1.20.1 backport is only planned after 1.21.1.
-- The ports stay tracked in issue #14 and remain open until one compiles and passes the test suite for that loader and version.
+On NeoForge the sleep block itself is done by the shared `ServerPlayerSleepMixin`; the `CanPlayerSleepEvent` listener only reports that the player started sleeping when the vanilla check passed.
+
+## Minecraft 1.21.1 differences
+
+The 1.21.1 fork changes the following compared with 26.4.1:
+
+- `Identifier` is `ResourceLocation`, `EntitySpawnReason` is `MobSpawnType`, `EntityTypes` is `EntityType`, `entityTags()` is `getTags()`, `getOverworldClockTime()` is `getDayTime()`.
+- Commands use `StringArgumentType` and `IntegerArgumentType` with `CommandSourceStack.hasPermission(int)`.
+- `SavedData` uses `SavedData.Factory` and `save(CompoundTag, HolderLookup.Provider)` instead of `SavedDataType`.
+- `MobEffects` fields are `Holder<MobEffect>` (`MOVEMENT_SPEED` instead of `SPEED`), `ServerBossEvent` takes `(Component, BossBarColor, BossBarOverlay)` without a UUID, and `Entity.spawnAtLocation` takes only the `ItemStack`.
+- `EntityType.create(Level)` replaces `create(ServerLevel, MobSpawnType)`.
+- The sleep mixin targets `ServerPlayer.startSleepInBed(BlockPos)`. Because 1.21.1's `BedSleepingProblem` is an enum without a custom-message constructor, the mixin sends the localized block message itself and then returns `OTHER_PROBLEM`.
+- The fog mixin targets `net.minecraft.client.renderer.FogRenderer.setupFog(Camera, FogMode, float, boolean, float)` and adjusts `RenderSystem` shader fog start/end.
+- Mixin configs use `JAVA_21` compatibility.
+
+One behavioural note on Fabric 1.21.1: Fabric API 1.21.1 has no `EntityLoadData` flag, so `FabricEntrypoint` approximates "loaded from disk" with `entity.tickCount > 0` (entities restored from a saved chunk already have a non-zero age, freshly spawned mobs start at 0). NeoForge 1.21.1 uses `EntityJoinLevelEvent.loadedFromDisk()` and does not need the approximation.
+
+## What is still open: 1.20.1
+
+The 1.20.1 backport (Legacy Fabric and Forge) is not part of 1.8.1 and stays tracked in issue #14. It is a third source fork, not a build flag, because the API gap is larger than between 26.4.1 and 1.21.1:
+
+- Networking: 1.20.1 Fabric API has no `CustomPacketPayload`/`PayloadTypeRegistry`; packets use `FabricPacket`/`PacketByteBuf`, and Forge uses `SimpleChannel`.
+- Items: no `DataComponents`; item names, glint and enchantments use NBT tags and `EnchantmentHelper`.
+- `ResourceLocation` has public constructors and no `fromNamespaceAndPath`/`parse` helpers.
+- `MobEffects` fields are `MobEffect` values rather than holders, and `SavedData` uses `save(CompoundTag)` with a different `DimensionDataStorage` API.
+- Advancement data lives in `data/<namespace>/advancements/` (plural) with the 1.20.1 JSON schema.
+- Two more toolchains: Legacy Fabric (Loom with the Legacy Fabric API) and ForgeGradle for Forge 47.x, both on Java 17.
+
+## Adding or updating a target
+
+1. Keep the shared code free of loader types; put loader-specific wiring in the loader's entry point package.
+2. Give the project its own `build.gradle`, its own `mods.toml` or `fabric.mod.json`, and set `archiveVersion` to `${version}-<loader>-${minecraft_version}`.
+3. Add a row to the README support table and this file.
+4. Add a job to `.github/workflows/build.yml` and a build job plus artifact to `.github/workflows/release.yml`.
+5. Run that project's `build` (which runs the JUnit suite) before claiming the target is supported.

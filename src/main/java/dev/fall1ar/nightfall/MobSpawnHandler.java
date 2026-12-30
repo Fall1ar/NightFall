@@ -1,10 +1,9 @@
 package dev.fall1ar.nightfall;
 
-import net.fabricmc.fabric.api.event.lifecycle.v1.EntityLoadData;
-import net.fabricmc.fabric.api.event.lifecycle.v1.ServerEntityEvents;
 import net.minecraft.core.Holder;
 import net.minecraft.resources.Identifier;
 import net.minecraft.server.MinecraftServer;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.ai.attributes.Attribute;
@@ -31,19 +30,19 @@ public final class MobSpawnHandler {
     private MobSpawnHandler() {
     }
 
-    public static void register() {
-        ServerEntityEvents.ENTITY_LOAD.register((entity, level) -> {
-            NightfallConfig cfg = NightfallMod.config();
-            if (!cfg.enabled) {
-                return;
-            }
-            if (!(entity instanceof Enemy) || !(entity instanceof LivingEntity living)) {
-                return;
-            }
-            // A mob from a saved chunk already existed — leave it alone.
-            if (entity instanceof EntityLoadData loadData && loadData.isLoadedFromDisk()) {
-                return;
-            }
+    /** Called when an entity joins a level. Mobs loaded from disk are left untouched. */
+    public static void onEntityJoin(Entity entity, ServerLevel level, boolean loadedFromDisk) {
+        NightfallConfig cfg = NightfallMod.config();
+        if (!cfg.enabled) {
+            return;
+        }
+        if (!(entity instanceof Enemy) || !(entity instanceof LivingEntity living)) {
+            return;
+        }
+        // A mob from a saved chunk already existed — leave it alone.
+        if (loadedFromDisk) {
+            return;
+        }
             if (entity.entityTags().contains(PROCESSED_TAG)) {
                 return;
             }
@@ -89,10 +88,9 @@ public final class MobSpawnHandler {
             if (EliteMobHandler.shouldMakeElite(night, cfg, level.getRandom().nextDouble(), modifier)) {
                 EliteMobHandler.makeElite(living, night, cfg, level);
             }
-            if (hpBonus > 0.0) {
-                living.setHealth(living.getMaxHealth());
-            }
-        });
+        if (hpBonus > 0.0) {
+            living.setHealth(living.getMaxHealth());
+        }
     }
 
     private static void applyModifier(LivingEntity entity, Holder<Attribute> attribute, Identifier id,

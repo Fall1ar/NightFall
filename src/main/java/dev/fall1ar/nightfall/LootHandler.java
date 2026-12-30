@@ -2,7 +2,6 @@ package dev.fall1ar.nightfall;
 
 import dev.fall1ar.nightfall.i18n.Messages;
 import dev.fall1ar.nightfall.i18n.PlayerLanguage;
-import net.fabricmc.fabric.api.entity.event.v1.ServerLivingEntityEvents;
 import net.minecraft.core.Holder;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
@@ -43,10 +42,6 @@ public final class LootHandler {
     private LootHandler() {
     }
 
-    public static void register() {
-        ServerLivingEntityEvents.AFTER_DEATH.register(LootHandler::onDeath);
-    }
-
     /** Extra XP fraction for a night (0.05 = +5%), capped. Zero when disabled. */
     public static double xpBonusMultiplier(int night, NightfallConfig cfg) {
         if (!cfg.xpBonusEnabled) {
@@ -79,7 +74,8 @@ public final class LootHandler {
         return EliteDrop.EXPERIENCE;
     }
 
-    private static void onDeath(LivingEntity entity, DamageSource source) {
+    /** Called when a living entity dies; grants extra XP and elite bonus loot. */
+    public static void onDeath(LivingEntity entity, DamageSource source) {
         NightfallConfig cfg = NightfallMod.config();
         if (!cfg.enabled || !(entity instanceof Enemy)) {
             return;
