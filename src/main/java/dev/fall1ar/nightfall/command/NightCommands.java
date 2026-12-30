@@ -24,7 +24,6 @@ import net.minecraft.server.permissions.PermissionSet;
 
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Locale;
 
 /**
  * Mod commands:
@@ -70,15 +69,6 @@ public final class NightCommands {
                     .requires(admin)
                     .executes(context -> profileList(context.getSource()))
                     .then(Commands.argument("profile", StringArgument.word())
-                            .suggests((context, builder) -> {
-                                String remaining = builder.getRemaining().toLowerCase(Locale.ROOT);
-                                for (String name : NightfallMod.config().profiles.keySet()) {
-                                    if (name.startsWith(remaining)) {
-                                        builder.suggest(name);
-                                    }
-                                }
-                                return builder.buildFuture();
-                            })
                             .executes(context -> profileApply(context.getSource(),
                                     StringArgument.getString(context, "profile")))));
         });

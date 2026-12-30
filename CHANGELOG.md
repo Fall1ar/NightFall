@@ -2,6 +2,16 @@
 
 All notable changes to Nightfall are documented here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses [Semantic Versioning](https://semver.org/).
 
+## [1.7.1] - 2026-12-30
+
+### Fixed
+
+- Creating a world no longer crashes on Fabric 26.4.1 (`Invalid suggestion type` in `CustomSuggestion.castOrThrow`): removed the `/nightprofile` tab-completion lambda, which registered a `SuggestionProvider` that the new command suggestion API rejects during command registration. `/nightprofile` and `/nightprofile <name>` still work as before; only name suggestions are gone.
+
+### Changed
+
+- Build artifacts now include the version, loader and Minecraft version in the filename: `nightfall-<version>-fabric-<minecraft_version>.jar` (for this release `nightfall-1.7.1-fabric-26.4.1.jar`), with the sources jar following the same pattern.
+
 ## [1.7.0] - 2026-12-30
 
 ### Added

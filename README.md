@@ -33,7 +33,7 @@ Nightfall is a lightweight, server-side Fabric mod for Minecraft Java Edition 26
 Requirements: Minecraft Java 26.4.1, Fabric Loader 0.20.1 or newer, Fabric API, Java 25.
 
 1. Install Fabric Loader for Minecraft 26.4.1 on your server (and client, if you play singleplayer).
-2. Put [Fabric API](https://modrinth.com/mod/fabric-api) and `nightfall-<version>.jar` into the `mods/` folder.
+2. Put [Fabric API](https://modrinth.com/mod/fabric-api) and `nightfall-<version>-fabric-<minecraft_version>.jar` into the `mods/` folder.
 3. Start the game or server. The config file is created at `config/nightfall.json`.
 
 Nightfall is server-side: players joining a server do not need the mod. Installing it on a client is only useful for singleplayer or LAN worlds.
