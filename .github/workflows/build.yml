@@ -121,28 +121,12 @@ jobs:
         uses: gradle/actions/setup-gradle@v6
       - name: Prefetch Forge maven artifacts
         run: |
-          # ForgeGradle's mavenizer aborts any download that takes over 5 seconds,
-          # and maven.minecraftforge.net is routinely slower than that on runners.
-          # Fetch the Forge-hosted artifacts with curl first so the mavenizer finds
-          # them in its cache instead of timing out.
-          CACHE="${GRADLE_USER_HOME:-$HOME/.gradle}/caches/minecraftforge/forgegradle/mavenizer/caches/maven"
-          fetch() {
-            repo="$1"; path="$2"
-            dest="$CACHE/$repo/$path"
-            mkdir -p "$(dirname "$dest")"
-            curl -fsSL --retry 8 --retry-all-errors --retry-delay 3 \
-              --connect-timeout 30 --max-time 600 \
-              -o "$dest.part" "https://maven.minecraftforge.net/$path"
-            mv "$dest.part" "$dest"
-            echo "fetched $repo/$path"
-          }
-          export -f fetch
-          export CACHE
-          xargs -P 6 -n 2 bash -c 'fetch "$1" "$2"' _ < .github/forge-1.20.1-maven.txt
+          echo "LOCAL_REPO=$RUNNER_TEMP/forge-maven-repo" >> "$GITHUB_ENV"
+          LOCAL_REPO="$RUNNER_TEMP/forge-maven-repo" .github/prefetch-forge-maven.sh
       - name: Build and test
         run: |
           for attempt in 1 2 3; do
-            if ./gradlew -p forge-1.20.1 build --no-daemon; then
+            if ./gradlew -p forge-1.20.1 build --no-daemon -PforgeLocalRepo="$LOCAL_REPO"; then
               exit 0
             fi
             sleep 20

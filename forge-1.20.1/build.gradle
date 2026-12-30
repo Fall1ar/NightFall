@@ -38,7 +38,11 @@ sourceSets {
 }
 repositories {
     minecraft.mavenizer(it)
-    maven fg.forgeMaven
+    if (project.hasProperty('forgeLocalRepo')) {
+        maven { url = uri(project.property('forgeLocalRepo')) }
+    } else {
+        maven fg.forgeMaven
+    }
     maven fg.minecraftLibsMaven
     mavenCentral()
 }
