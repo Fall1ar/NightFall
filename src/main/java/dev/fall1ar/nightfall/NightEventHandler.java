@@ -62,9 +62,18 @@ public final class NightEventHandler {
                 if (survived && state.isBloodMoonActive()
                         && DifficultyCurve.isBloodMoonNight(state.getNight() + 1, cfg)) {
                     LootHandler.onBloodMoonSurvived(level, cfg);
+                    Advancements.awardAll(level, Advancements.SURVIVE_BLOOD_MOON);
                 }
-                if (survived && state.incrementNight() && state.getBestNight() > 1) {
-                    if (cfg.announceInChat) {
+                if (survived) {
+                    boolean newRecord = state.incrementNight();
+                    int survivedNights = state.getNight();
+                    if (survivedNights >= 10) {
+                        Advancements.awardAll(level, Advancements.SURVIVE_10_NIGHTS);
+                    }
+                    if (survivedNights >= 50) {
+                        Advancements.awardAll(level, Advancements.REACH_NIGHT_50);
+                    }
+                    if (newRecord && state.getBestNight() > 1 && cfg.announceInChat) {
                         broadcast(level, cfg, "nightfall.chat.new_record", state.getBestNight());
                     }
                 }
@@ -110,6 +119,9 @@ public final class NightEventHandler {
                 }
                 if (!bloodMoon && DifficultyCurve.isBloodMoonNight(nightNumber + 1, cfg)) {
                     broadcast(level, cfg, "nightfall.chat.blood_moon_tomorrow");
+                }
+                if (!bossNight && DifficultyCurve.isBossNight(nightNumber + 1, cfg)) {
+                    broadcast(level, cfg, "nightfall.chat.boss_night_tomorrow");
                 }
             }
         }

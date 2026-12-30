@@ -56,6 +56,7 @@ public final class NightBossBar {
         boolean bloodMoon = cfg.bloodMoonEnabled && state.isBloodMoonActive()
                 && DifficultyCurve.isBloodMoonNight(nightNumber, cfg);
         boolean elite = !bloodMoon && DifficultyCurve.isEliteNight(nightNumber, cfg);
+        NightModifier modifier = NightModifier.forNightOrNull(nightNumber, cfg);
 
         Set<UUID> online = new HashSet<>();
         for (ServerPlayer player : server.getPlayerList().getPlayers()) {
@@ -82,7 +83,12 @@ public final class NightBossBar {
             String key = bloodMoon ? "nightfall.bossbar.blood_moon"
                     : elite ? "nightfall.bossbar.elite"
                     : "nightfall.bossbar.night";
-            bar.setName(Component.literal(Messages.format(language, key, nightNumber)));
+            String title = Messages.format(language, key, nightNumber);
+            if (modifier != null) {
+                title = Messages.format(language, "nightfall.bossbar.with_modifier", title,
+                        Messages.format(language, modifier.translationKey()));
+            }
+            bar.setName(Component.literal(title));
             bar.setColor(bloodMoon ? BossEvent.BossBarColor.RED
                     : elite ? BossEvent.BossBarColor.YELLOW
                     : BossEvent.BossBarColor.PURPLE);

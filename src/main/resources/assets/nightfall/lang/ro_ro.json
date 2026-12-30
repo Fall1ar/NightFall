@@ -54,5 +54,17 @@
   "nightfall.chat.new_record": "New record: %d nights survived!",
   "nightfall.command.details.record": "Record: %d nights",
   "nightfall.command.info.record": "Record: %d",
-  "nightfall.command.reset_record": "Night record wiped"
+  "nightfall.command.reset_record": "Night record wiped",
+  "nightfall.chat.boss_night_tomorrow": "Mâine noaptea șefului",
+  "nightfall.sleep.blocked.blood_moon": "Luna de sânge nu te lasă să dormi",
+  "nightfall.sleep.blocked.boss": "Herald of the Long Night este aproape — diseară nu poți dormi",
+  "nightfall.bossbar.with_modifier": "%s · %s",
+  "nightfall.advancements.survive_10_nights.title": "Zece nopți",
+  "nightfall.advancements.survive_10_nights.description": "Supraviețuiește 10 nopți.",
+  "nightfall.advancements.survive_blood_moon.title": "Supraviețuitorul lunii de sânge",
+  "nightfall.advancements.survive_blood_moon.description": "Supraviețuiește unei luni de sânge.",
+  "nightfall.advancements.kill_herald.title": "Heraldul învins",
+  "nightfall.advancements.kill_herald.description": "Învinge Herald of the Long Night.",
+  "nightfall.advancements.reach_night_50.title": "Cincizeci de nopți",
+  "nightfall.advancements.reach_night_50.description": "Atinge noaptea 50."
 }

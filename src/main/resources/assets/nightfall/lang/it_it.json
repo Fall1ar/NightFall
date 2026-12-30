@@ -54,5 +54,17 @@
   "nightfall.chat.new_record": "Nuovo record: %d notti sopravvissute!",
   "nightfall.command.details.record": "Record: %d notti",
   "nightfall.command.info.record": "Record: %d",
-  "nightfall.command.reset_record": "Record delle notti azzerato"
+  "nightfall.command.reset_record": "Record delle notti azzerato",
+  "nightfall.chat.boss_night_tomorrow": "Domani notte del boss",
+  "nightfall.sleep.blocked.blood_moon": "La luna di sangue ti tiene sveglio",
+  "nightfall.sleep.blocked.boss": "Araldo della Lunga Notte è vicino — stanotte non puoi dormire",
+  "nightfall.bossbar.with_modifier": "%s · %s",
+  "nightfall.advancements.survive_10_nights.title": "Dieci notti",
+  "nightfall.advancements.survive_10_nights.description": "Sopravvivi a 10 notti.",
+  "nightfall.advancements.survive_blood_moon.title": "Sopravvissuto alla luna di sangue",
+  "nightfall.advancements.survive_blood_moon.description": "Sopravvivi a una luna di sangue.",
+  "nightfall.advancements.kill_herald.title": "Araldo sconfitto",
+  "nightfall.advancements.kill_herald.description": "Sconfiggi Araldo della Lunga Notte.",
+  "nightfall.advancements.reach_night_50.title": "Cinquanta notti",
+  "nightfall.advancements.reach_night_50.description": "Raggiungi la notte 50."
 }

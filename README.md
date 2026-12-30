@@ -8,7 +8,7 @@
 
 **Every survived night makes hostile mobs a little stronger. Day stays vanilla.**
 
-Nightfall is a lightweight, server-side Fabric mod for Minecraft Java Edition 26.4.1. Each night you survive raises the health, damage and speed of newly spawned hostile mobs along a clear, capped curve. Every night brings its own modifier, every fifth night is an elite night, every tenth night is a blood moon, and the game tells you exactly what is coming.
+Nightfall is a lightweight Fabric mod for Minecraft Java Edition 26.4.1 with server-side gameplay and a small optional client side for visuals. Each night you survive raises the health, damage and speed of newly spawned hostile mobs along a clear, capped curve. Every night brings its own modifier, every fifth night is an elite night, every tenth night is a blood moon, and the game tells you exactly what is coming.
 
 ## Features
 
@@ -18,13 +18,15 @@ Nightfall is a lightweight, server-side Fabric mod for Minecraft Java Edition 26
 - **Blood moons** every 10 nights: extra hostile spawns around every player from a configurable mob list, and mobs that do not burn in sunlight.
 - **Night modifiers**: one random theme per night (Fog, Darkness, Swift, Swarm, Armored) picked deterministically from the night number, announced at sunset.
 - **Boss night** every 25 nights: a named mini-boss with its own boss bar rises near every player, drops a trophy and grants its killer a small permanent max health bonus.
+- **Advancements**: survive 10 nights, survive a blood moon, slay the Herald and reach night 50.
 - **Rewards that scale**: extra XP from night kills, bonus loot from elites and a short survivor buff after a blood moon.
 - **World record**: the highest night reached is tracked separately from the current streak, announced in chat when beaten and shown by `/nightinfo`.
 - **Difficulty profiles**: switch the whole curve with one command — `/nightprofile chill`, `normal` or `hardcore` — or edit the presets in the config.
-- **Per-player boss bar** showing the current night and how much of it is left.
-- **Minimal chat messages** at sunset, with a warning the night before a blood moon.
-- **Localized in 43 languages**: chat, boss bar and command feedback follow each player's Minecraft language setting, with English fallback. The client does not need the mod installed.
-- **Server-side**: install it on the server only; vanilla clients can join and see everything.
+- **Per-player boss bar** showing the current night, tonight's modifier and how much of it is left.
+- **Minimal chat messages** at sunset, with a warning the night before a blood moon or a boss night.
+- **Event nights cannot be skipped**: sleeping is blocked during blood moons and boss nights by default (`preventSleepOnEventNights`).
+- **Localized in 43 languages**: chat, boss bar and command feedback follow each player's Minecraft language setting, with English fallback.
+- **Server-side gameplay, optional client visuals**: install it on the server; vanilla clients can join and get the full difficulty curve, events, rewards, chat, boss bar and commands. Installing Nightfall on the client adds the fog and darkness visual overlays and localized advancement names.
 - **Configurable**: every mechanic has a toggle and tunable values in `config/nightfall.json`.
 - **Stable API** for other mods and command blocks via `NightfallApi`.
 
@@ -36,7 +38,7 @@ Requirements: Minecraft Java 26.4.1, Fabric Loader 0.20.1 or newer, Fabric API, 
 2. Put [Fabric API](https://modrinth.com/mod/fabric-api) and `nightfall-<version>-fabric-<minecraft_version>.jar` into the `mods/` folder.
 3. Start the game or server. The config file is created at `config/nightfall.json`.
 
-Nightfall is server-side: players joining a server do not need the mod. Installing it on a client is only useful for singleplayer or LAN worlds.
+Nightfall's gameplay runs on the server: players joining a server do not need the mod to play. Installing it on a client enables the fog and darkness visual overlays and localized advancement names; in singleplayer the client also hosts the integrated server, so the mod is required there.
 
 ## How it works
 
@@ -54,11 +56,13 @@ Examples: night 1 gives +0.5 HP, +0.25 damage and +0.5% speed; night 10 gives +5
 
 **Blood moons** (every 10 nights by default): the night starts with a horn and particles, extra hostile mobs spawn around players every 5 seconds up to a configurable nearby cap, and mobs spawned during the blood moon are immune to sunlight. Players are warned the night before. Blood moons only happen in the overworld: spawns, the horn/particle cue and the red boss bar apply to players in the overworld, while players in the Nether, the End or a custom dimension see no blood moon announcement and get no red boss bar. The spawned mobs come from `bloodMoonMobs` (default zombie, skeleton, spider, creeper); ids listed in `excludedEntities` are skipped, and the Ender Dragon and Wither are never spawned. If the list ends up empty or contains only excluded ids, it falls back to the default mobs that are not excluded.
 
-**Boss night** (every 25 nights by default): a named mini-boss, the Herald of the Long Night, rises near every overworld player at nightfall. It is an enlarged (1.6x) zombie or skeleton with diamond armor and sword, fire resistance, regeneration, knockback resistance and custom health `(20 + curve bonus) * bossHealthMultiplier` (130 HP on night 25 with defaults). It has its own red boss bar, visible only to players in its dimension. Killing it drops a Nightfall Trophy (a named, glinted nether star), counts the kill in the world state and gives the killer a permanent +1 max health per kill up to +5. If it is still alive at dawn it vanishes and the night still counts. Set `bossMob` to `minecraft:skeleton` for a skeleton boss instead of the default zombie.
+**Boss night** (every 25 nights by default): a named mini-boss, the Herald of the Long Night, rises near every overworld player at nightfall. Players are warned the night before. It is an enlarged (1.6x) zombie or skeleton with diamond armor and sword, fire resistance, regeneration, knockback resistance and custom health `(20 + curve bonus) * bossHealthMultiplier` (130 HP on night 25 with defaults). It has its own red boss bar, visible only to players in its dimension. Killing it drops a Nightfall Trophy (a named, glinted nether star), counts the kill in the world state and gives the killer a permanent +1 max health per kill up to +5. If it is still alive at dawn it vanishes and the night still counts. Set `bossMob` to `minecraft:skeleton` for a skeleton boss instead of the default zombie.
+
+**Sleeping on event nights**: with `preventSleepOnEventNights` on (the default), trying to sleep during a blood moon or a boss night fails with a short message in the action bar, so the night cannot be skipped. Setting it to `false` allows sleeping again; the night still counts unless `countOnlyWhenSleeping` is on.
 
 **Rewards**: hostile mobs killed at night drop extra XP — +5% per night, capped at +100% (reached on night 20). Elites have a 35% chance to drop bonus loot: an enchanted sword, bow or armor piece (tier and enchantment level grow with the night), a small stack of iron, gold or emeralds (diamonds from night 20) or a bottle o' enchanting. Surviving a blood moon gives every overworld player Regeneration I and Absorption I for 5 minutes. Every reward has its own toggle and value in the config.
 
-**Night modifiers**: every night except a blood moon gets one modifier, chosen by a stable hash of the night number, so it is the same after a restart and after `/nightreload`. It is announced in chat at sunset and listed by `/nightinfo`.
+**Night modifiers**: every night except a blood moon gets one modifier, chosen by a stable hash of the night number, so it is the same after a restart and after `/nightreload`. It is announced in chat at sunset, shown in the boss bar and listed by `/nightinfo`.
 
 | Modifier | Effect | Config |
 |---|---|---|
@@ -80,7 +84,9 @@ Blood moon nights never get a modifier, so the two events cannot stack. `allowed
 | `hardcore` | 0.75 (40) | 0.4 (8) | 0.0075 (0.25) | 0.25 | 3.0x |
 
 `/nightprofile <name>` copies the preset into the live config values and saves the file; `/nightprofile` with no argument lists the available profiles and the active one. `/nightinfo details` shows the active profile, which reads `custom` once the live values no longer match any preset. Add your own presets under `profiles` in the config, and set `defaultProfile` to the preset a brand-new world starts with.
-**Boss bar**: shows the night number and progress through the night, colored purple for a normal night, yellow for an elite night and red for a blood moon.
+**Boss bar**: shows the night number, tonight's modifier and progress through the night, colored purple for a normal night, yellow for an elite night and red for a blood moon.
+
+**Advancements**: four data-driven advancements track progress: **Ten Nights** (survive 10 nights, the root), **Blood Moon Survivor** (survive a blood moon), **Herald Slain** (kill the Herald of the Long Night) and **Fifty Nights** (reach night 50). Titles and descriptions are translated in all 43 bundled languages; because the advancement screen is drawn by the client, localized names need Nightfall installed on the client.
 
 ## Commands
 
@@ -105,6 +111,7 @@ The required permission level for administrative commands is set by `commandPerm
 {
   "enabled": true,
   "countOnlyWhenSleeping": false,
+  "preventSleepOnEventNights": true,
   "hpPerNight": 0.5,
   "hpCap": 20.0,
   "damagePerNight": 0.25,
@@ -186,6 +193,7 @@ The required permission level for administrative commands is set by `commandPerm
 ```
 
 - `countOnlyWhenSleeping`: when `true`, a night only counts if at least one player slept through it.
+- `preventSleepOnEventNights`: when `true` (default), players cannot sleep during blood moon or boss nights. Set to `false` to let players sleep through them.
 - `bloodMoonSpawnMultiplier`: extra spawn attempts per player every 5 seconds (2.0 = two attempts).
 - `bloodMoonMobCap`: maximum nearby monsters around a player during a blood moon (0 disables the cap).
 - `bloodMoonMobs`: entity ids blood moons may spawn (default `minecraft:zombie`, `minecraft:skeleton`, `minecraft:spider`, `minecraft:creeper`). Entries are trimmed and lowercased, duplicates are dropped, unknown or non-mob ids are ignored at spawn time, and anything in `excludedEntities` is skipped.
@@ -202,7 +210,7 @@ The required permission level for administrative commands is set by `commandPerm
 
 ## Languages
 
-Chat announcements, the boss bar and command feedback are sent in the player's own Minecraft language, resolved server-side from the mod jar. Unknown or unsupported languages fall back to English.
+Chat announcements, the boss bar and command feedback are sent in the player's own Minecraft language, resolved server-side from the mod jar. Advancement titles and descriptions use the same language files on the client. Unknown or unsupported languages fall back to English.
 
 Bundled languages (43): English (`en_us`), Russian (`ru_ru`), Ukrainian (`uk_ua`), Belarusian (`be_by`), Spanish (`es_es`), Chinese Simplified (`zh_cn`), Chinese Traditional (`zh_tw`), Japanese (`ja_jp`), Korean (`ko_kr`), German (`de_de`), French (`fr_fr`), Italian (`it_it`), Portuguese (`pt_br`), Dutch (`nl_nl`), Swedish (`sv_se`), Danish (`da_dk`), Norwegian (`nb_no`), Finnish (`fi_fi`), Polish (`pl_pl`), Czech (`cs_cz`), Slovak (`sk_sk`), Hungarian (`hu_hu`), Romanian (`ro_ro`), Bulgarian (`bg_bg`), Greek (`el_gr`), Turkish (`tr_tr`), Arabic (`ar_sa`), Hebrew (`he_il`), Hindi (`hi_in`), Indonesian (`id_id`), Vietnamese (`vi_vn`), Thai (`th_th`), Malay (`ms_my`), Kazakh (`kk_kz`), Uzbek (`uz_uz`), Georgian (`ka_ge`), Persian (`fa_ir`), Croatian (`hr_hr`), Serbian (`sr_rs`), Lithuanian (`lt_lt`), Latvian (`lv_lv`), Estonian (`et_ee`), Slovenian (`sl_si`).
 
@@ -212,17 +220,18 @@ Regional variants map to the closest bundled language (for example `en_gb` → `
 
 | Minecraft | Loader | Status |
 |---|---|---|
-| 26.4.1 | Fabric | Supported (Nightfall 1.0.0 – 1.7.0, Java 25) |
-| 26.4.1 | NeoForge | Not built — NeoForge 26.4.1 is beta-only and no NeoForge project exists yet |
-| 1.21.1 | Fabric | Not built — needs a separate source set against the 1.21.1 API |
+| 26.4.1 | Fabric | Supported (Nightfall 1.0.0 – 1.8.0, Java 25) |
+| 26.4.1 | NeoForge | Not built — NeoForge 26.4.1 is beta-only and no NeoForge project exists yet; tracked in issue #14 |
+| 1.21.1 | Fabric | Not built — needs a separate source fork against the 1.21.1 API; tracked in issue #14 |
 | 1.21.1 | NeoForge | Not built — depends on both rows above |
+| 1.20.1 | Fabric / Forge | Not planned yet — only after the 1.21.1 backport |
 
 See [docs/PORTING.md](docs/PORTING.md) for what each port needs and what blocks it.
 
 - Affects any hostile mob that uses standard attack damage and movement speed attributes, including modded mobs.
 - Never affects passive mobs or bosses; add modded bosses to `excludedEntities`.
 - Works in multiplayer; state is stored per world and messages are per player.
-- No mixins are required for difficulty scaling. Small mixins make blood-moon mobs immune to sunlight and let the `darkness` modifier ignore sky light; a client-only mixin draws the `fog` and `darkness` visuals.
+- No mixins are required for difficulty scaling. Small mixins make blood-moon mobs immune to sunlight, let the `darkness` modifier ignore sky light and block sleep on event nights; a client-only mixin draws the `fog` and `darkness` visuals.
 
 ## API
 

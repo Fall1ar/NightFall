@@ -54,5 +54,17 @@
   "nightfall.chat.new_record": "New record: %d nights survived!",
   "nightfall.command.details.record": "Record: %d nights",
   "nightfall.command.info.record": "Record: %d",
-  "nightfall.command.reset_record": "Night record wiped"
+  "nightfall.command.reset_record": "Night record wiped",
+  "nightfall.chat.boss_night_tomorrow": "Homme bossiöö",
+  "nightfall.sleep.blocked.blood_moon": "Verekuu hoiab sind ärkvel",
+  "nightfall.sleep.blocked.boss": "Herald of the Long Night on lähedal — täna öösel ei saa magada",
+  "nightfall.bossbar.with_modifier": "%s · %s",
+  "nightfall.advancements.survive_10_nights.title": "Kümme ööd",
+  "nightfall.advancements.survive_10_nights.description": "Jää ellu 10 ööd.",
+  "nightfall.advancements.survive_blood_moon.title": "Verekuu üleelaja",
+  "nightfall.advancements.survive_blood_moon.description": "Jää ellu verekuu.",
+  "nightfall.advancements.kill_herald.title": "Herald alistatud",
+  "nightfall.advancements.kill_herald.description": "Alista Herald of the Long Night.",
+  "nightfall.advancements.reach_night_50.title": "Viiskümmend ööd",
+  "nightfall.advancements.reach_night_50.description": "Jõua 50. ööni."
 }

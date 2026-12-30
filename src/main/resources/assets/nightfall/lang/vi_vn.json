@@ -54,5 +54,17 @@
   "nightfall.chat.new_record": "New record: %d nights survived!",
   "nightfall.command.details.record": "Record: %d nights",
   "nightfall.command.info.record": "Record: %d",
-  "nightfall.command.reset_record": "Night record wiped"
+  "nightfall.command.reset_record": "Night record wiped",
+  "nightfall.chat.boss_night_tomorrow": "Mai là đêm trùm",
+  "nightfall.sleep.blocked.blood_moon": "Trăng máu không cho bạn ngủ",
+  "nightfall.sleep.blocked.boss": "Herald of the Long Night đang ở gần — đêm nay bạn không thể ngủ",
+  "nightfall.bossbar.with_modifier": "%s · %s",
+  "nightfall.advancements.survive_10_nights.title": "Mười Đêm",
+  "nightfall.advancements.survive_10_nights.description": "Sống sót 10 đêm.",
+  "nightfall.advancements.survive_blood_moon.title": "Người sống sót Trăng Máu",
+  "nightfall.advancements.survive_blood_moon.description": "Sống sót qua trăng máu.",
+  "nightfall.advancements.kill_herald.title": "Hạ Sứ Giả",
+  "nightfall.advancements.kill_herald.description": "Hạ gục Herald of the Long Night.",
+  "nightfall.advancements.reach_night_50.title": "Năm Mươi Đêm",
+  "nightfall.advancements.reach_night_50.description": "Đạt tới đêm 50."
 }

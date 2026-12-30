@@ -54,5 +54,17 @@
   "nightfall.chat.new_record": "Yeni rekor: %d gece hayatta kaldınız!",
   "nightfall.command.details.record": "Rekor: %d gece",
   "nightfall.command.info.record": "Rekor: %d",
-  "nightfall.command.reset_record": "Gece rekoru silindi"
+  "nightfall.command.reset_record": "Gece rekoru silindi",
+  "nightfall.chat.boss_night_tomorrow": "Yarın boss gecesi",
+  "nightfall.sleep.blocked.blood_moon": "Kanlı ay uyumana izin vermiyor",
+  "nightfall.sleep.blocked.boss": "Uzun Gecenin Habercisi yakında — bu gece uyuyamazsın",
+  "nightfall.bossbar.with_modifier": "%s · %s",
+  "nightfall.advancements.survive_10_nights.title": "On Gece",
+  "nightfall.advancements.survive_10_nights.description": "10 gece hayatta kal.",
+  "nightfall.advancements.survive_blood_moon.title": "Kanlı Ay Hayatta Kalanı",
+  "nightfall.advancements.survive_blood_moon.description": "Bir kanlı aydan sağ çık.",
+  "nightfall.advancements.kill_herald.title": "Haberci Öldürüldü",
+  "nightfall.advancements.kill_herald.description": "Uzun Gecenin Habercisi öldür.",
+  "nightfall.advancements.reach_night_50.title": "Elli Gece",
+  "nightfall.advancements.reach_night_50.description": "50. geceye ulaş."
 }

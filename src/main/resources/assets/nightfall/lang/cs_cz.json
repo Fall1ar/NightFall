@@ -54,5 +54,17 @@
   "nightfall.chat.new_record": "New record: %d nights survived!",
   "nightfall.command.details.record": "Record: %d nights",
   "nightfall.command.info.record": "Record: %d",
-  "nightfall.command.reset_record": "Night record wiped"
+  "nightfall.command.reset_record": "Night record wiped",
+  "nightfall.chat.boss_night_tomorrow": "Zítra je noc bosse",
+  "nightfall.sleep.blocked.blood_moon": "Krvavý měsíc ti nedovolí spát",
+  "nightfall.sleep.blocked.boss": "Herald of the Long Night je blízko — dnes nemůžeš spát",
+  "nightfall.bossbar.with_modifier": "%s · %s",
+  "nightfall.advancements.survive_10_nights.title": "Deset nocí",
+  "nightfall.advancements.survive_10_nights.description": "Přežij 10 nocí.",
+  "nightfall.advancements.survive_blood_moon.title": "Přežil krvavý měsíc",
+  "nightfall.advancements.survive_blood_moon.description": "Přežij krvavý měsíc.",
+  "nightfall.advancements.kill_herald.title": "Herald poražen",
+  "nightfall.advancements.kill_herald.description": "Poraz Herald of the Long Night.",
+  "nightfall.advancements.reach_night_50.title": "Padesát nocí",
+  "nightfall.advancements.reach_night_50.description": "Dosáhni noci 50."
 }

@@ -247,6 +247,7 @@ public final class BossNightHandler {
         if (entity.getKillCredit() instanceof ServerPlayer killer) {
             NightfallState state = NightfallState.get(level.getServer());
             state.incrementBossKills();
+            Advancements.award(killer, Advancements.KILL_HERALD);
             double bonus = bossBonusHealth(state.getBossKills(), cfg);
             applyKillerReward(killer, bonus);
             if (bonus > 0.0) {

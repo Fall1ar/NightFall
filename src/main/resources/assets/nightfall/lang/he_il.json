@@ -54,5 +54,17 @@
   "nightfall.chat.new_record": "New record: %d nights survived!",
   "nightfall.command.details.record": "Record: %d nights",
   "nightfall.command.info.record": "Record: %d",
-  "nightfall.command.reset_record": "Night record wiped"
+  "nightfall.command.reset_record": "Night record wiped",
+  "nightfall.chat.boss_night_tomorrow": "מחר ליל בוס",
+  "nightfall.sleep.blocked.blood_moon": "ירח הדם לא נותן לך לישון",
+  "nightfall.sleep.blocked.boss": "Herald of the Long Night קרוב — לא תוכל לישון הלילה",
+  "nightfall.bossbar.with_modifier": "%s · %s",
+  "nightfall.advancements.survive_10_nights.title": "עשר לילות",
+  "nightfall.advancements.survive_10_nights.description": "שרוד 10 לילות.",
+  "nightfall.advancements.survive_blood_moon.title": "ניצול ירח דם",
+  "nightfall.advancements.survive_blood_moon.description": "שרוד ירח דם.",
+  "nightfall.advancements.kill_herald.title": "המבשר הובס",
+  "nightfall.advancements.kill_herald.description": "הבס את Herald of the Long Night.",
+  "nightfall.advancements.reach_night_50.title": "חמישים לילות",
+  "nightfall.advancements.reach_night_50.description": "הגע ללילה 50."
 }

@@ -54,5 +54,17 @@
   "nightfall.chat.new_record": "신기록: %d일 밤 생존!",
   "nightfall.command.details.record": "기록: %d일 밤",
   "nightfall.command.info.record": "기록: %d",
-  "nightfall.command.reset_record": "밤 기록이 초기화되었습니다"
+  "nightfall.command.reset_record": "밤 기록이 초기화되었습니다",
+  "nightfall.chat.boss_night_tomorrow": "내일 보스의 밤",
+  "nightfall.sleep.blocked.blood_moon": "블러드 문이 잠을 허락하지 않는다",
+  "nightfall.sleep.blocked.boss": "긴 밤의 전령이(가) 가까이 있다 — 오늘 밤은 잘 수 없다",
+  "nightfall.bossbar.with_modifier": "%s · %s",
+  "nightfall.advancements.survive_10_nights.title": "열 밤",
+  "nightfall.advancements.survive_10_nights.description": "10번의 밤을 버텨내세요.",
+  "nightfall.advancements.survive_blood_moon.title": "블러드 문 생존자",
+  "nightfall.advancements.survive_blood_moon.description": "블러드 문을 버텨내세요.",
+  "nightfall.advancements.kill_herald.title": "전령 처치",
+  "nightfall.advancements.kill_herald.description": "긴 밤의 전령을(를) 처치하세요.",
+  "nightfall.advancements.reach_night_50.title": "쉰 밤",
+  "nightfall.advancements.reach_night_50.description": "50번째 밤에 도달하세요."
 }

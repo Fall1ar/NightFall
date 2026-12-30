@@ -54,5 +54,17 @@
   "nightfall.chat.new_record": "New record: %d nights survived!",
   "nightfall.command.details.record": "Record: %d nights",
   "nightfall.command.info.record": "Record: %d",
-  "nightfall.command.reset_record": "Night record wiped"
+  "nightfall.command.reset_record": "Night record wiped",
+  "nightfall.chat.boss_night_tomorrow": "Bossnat i morgen",
+  "nightfall.sleep.blocked.blood_moon": "Blodmånen holder dig vågen",
+  "nightfall.sleep.blocked.boss": "Herald of the Long Night er nær — du kan ikke sove i nat",
+  "nightfall.bossbar.with_modifier": "%s · %s",
+  "nightfall.advancements.survive_10_nights.title": "Ti nætter",
+  "nightfall.advancements.survive_10_nights.description": "Overlev 10 nætter.",
+  "nightfall.advancements.survive_blood_moon.title": "Overlevende fra blodmåne",
+  "nightfall.advancements.survive_blood_moon.description": "Overlev en blodmåne.",
+  "nightfall.advancements.kill_herald.title": "Herald besejret",
+  "nightfall.advancements.kill_herald.description": "Besejr Herald of the Long Night.",
+  "nightfall.advancements.reach_night_50.title": "Halvtreds nætter",
+  "nightfall.advancements.reach_night_50.description": "Nå nat 50."
 }

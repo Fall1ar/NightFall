@@ -54,5 +54,17 @@
   "nightfall.chat.new_record": "Новы рэкорд: перажыта начэй — %d!",
   "nightfall.command.details.record": "Рэкорд: %d начэй",
   "nightfall.command.info.record": "Рэкорд: %d",
-  "nightfall.command.reset_record": "Рэкорд начэй скінуты"
+  "nightfall.command.reset_record": "Рэкорд начэй скінуты",
+  "nightfall.chat.boss_night_tomorrow": "Заўтра ноч боса",
+  "nightfall.sleep.blocked.blood_moon": "Крывавы месяц не дае заснуць",
+  "nightfall.sleep.blocked.boss": "Веснік доўгай ночы побач — сёння заснуць не ўдасца",
+  "nightfall.bossbar.with_modifier": "%s · %s",
+  "nightfall.advancements.survive_10_nights.title": "Дзесяць ночаў",
+  "nightfall.advancements.survive_10_nights.description": "Перажывіце 10 ночаў.",
+  "nightfall.advancements.survive_blood_moon.title": "Перажыў крывавы месяц",
+  "nightfall.advancements.survive_blood_moon.description": "Перажывіце крывавы месяц.",
+  "nightfall.advancements.kill_herald.title": "Веснік пераможаны",
+  "nightfall.advancements.kill_herald.description": "Перамажыце Веснік доўгай ночы.",
+  "nightfall.advancements.reach_night_50.title": "Пяцьдзясят ночаў",
+  "nightfall.advancements.reach_night_50.description": "Дасягніце 50-й ночы."
 }

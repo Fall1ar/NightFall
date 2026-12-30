@@ -52,6 +52,11 @@ public final class DifficultyCurve {
                 && night % cfg.bossNightEveryNights == 0;
     }
 
+    /** Whether the given night is an event night (a blood moon or a boss night). */
+    public static boolean isEventNight(int night, NightfallConfig cfg) {
+        return isBloodMoonNight(night, cfg) || isBossNight(night, cfg);
+    }
+
     /**
      * Smallest multiple of {@code every} that is greater than or equal to {@code night}
      * (always at least one interval). Returns {@code 0} when the event is disabled.

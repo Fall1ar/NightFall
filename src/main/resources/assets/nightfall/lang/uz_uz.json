@@ -54,5 +54,17 @@
   "nightfall.chat.new_record": "Yangi rekord: o'tkazilgan tunlar — %d!",
   "nightfall.command.details.record": "Rekord: %d tun",
   "nightfall.command.info.record": "Rekord: %d",
-  "nightfall.command.reset_record": "Tunlar rekordi tozalandi"
+  "nightfall.command.reset_record": "Tunlar rekordi tozalandi",
+  "nightfall.chat.boss_night_tomorrow": "Ertaga boss tuni",
+  "nightfall.sleep.blocked.blood_moon": "Qonli oy uxlashga qo'ymaydi",
+  "nightfall.sleep.blocked.boss": "Uzoq tunning jarchisi yaqin — bugun kechasi uxlay olmaysan",
+  "nightfall.bossbar.with_modifier": "%s · %s",
+  "nightfall.advancements.survive_10_nights.title": "O'n tun",
+  "nightfall.advancements.survive_10_nights.description": "10 tundan omon o't.",
+  "nightfall.advancements.survive_blood_moon.title": "Qonli oydan omon qolgan",
+  "nightfall.advancements.survive_blood_moon.description": "Qonli oydan omon o't.",
+  "nightfall.advancements.kill_herald.title": "Jarchi yengildi",
+  "nightfall.advancements.kill_herald.description": "Uzoq tunning jarchisini yeng.",
+  "nightfall.advancements.reach_night_50.title": "Ellik tun",
+  "nightfall.advancements.reach_night_50.description": "50-tunga yet."
 }

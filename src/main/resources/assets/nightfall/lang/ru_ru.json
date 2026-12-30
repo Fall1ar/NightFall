@@ -54,5 +54,17 @@
   "nightfall.chat.new_record": "Новый рекорд: пережито ночей — %d!",
   "nightfall.command.details.record": "Рекорд: %d ночей",
   "nightfall.command.info.record": "Рекорд: %d",
-  "nightfall.command.reset_record": "Рекорд ночей сброшен"
+  "nightfall.command.reset_record": "Рекорд ночей сброшен",
+  "nightfall.chat.boss_night_tomorrow": "Завтра ночь босса",
+  "nightfall.sleep.blocked.blood_moon": "Кровавая луна не даёт уснуть",
+  "nightfall.sleep.blocked.boss": "Вестник долгой ночи рядом — сегодня уснуть не получится",
+  "nightfall.bossbar.with_modifier": "%s · %s",
+  "nightfall.advancements.survive_10_nights.title": "Десять ночей",
+  "nightfall.advancements.survive_10_nights.description": "Переживите 10 ночей.",
+  "nightfall.advancements.survive_blood_moon.title": "Переживший кровавую луну",
+  "nightfall.advancements.survive_blood_moon.description": "Переживите кровавую луну.",
+  "nightfall.advancements.kill_herald.title": "Вестник повержен",
+  "nightfall.advancements.kill_herald.description": "Победите Вестник долгой ночи.",
+  "nightfall.advancements.reach_night_50.title": "Пятьдесят ночей",
+  "nightfall.advancements.reach_night_50.description": "Достигните 50-й ночи."
 }

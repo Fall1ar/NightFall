@@ -54,5 +54,17 @@
   "nightfall.chat.new_record": "¡Nuevo récord: %d noches sobrevividas!",
   "nightfall.command.details.record": "Récord: %d noches",
   "nightfall.command.info.record": "Récord: %d",
-  "nightfall.command.reset_record": "Récord de noches borrado"
+  "nightfall.command.reset_record": "Récord de noches borrado",
+  "nightfall.chat.boss_night_tomorrow": "Noche de jefe mañana",
+  "nightfall.sleep.blocked.blood_moon": "La luna de sangre te mantiene despierto",
+  "nightfall.sleep.blocked.boss": "Heraldo de la Larga Noche está cerca: esta noche no puedes dormir",
+  "nightfall.bossbar.with_modifier": "%s · %s",
+  "nightfall.advancements.survive_10_nights.title": "Diez noches",
+  "nightfall.advancements.survive_10_nights.description": "Sobrevive 10 noches.",
+  "nightfall.advancements.survive_blood_moon.title": "Superviviente de la luna de sangre",
+  "nightfall.advancements.survive_blood_moon.description": "Sobrevive a una luna de sangre.",
+  "nightfall.advancements.kill_herald.title": "Heraldo derrotado",
+  "nightfall.advancements.kill_herald.description": "Derrota al Heraldo de la Larga Noche.",
+  "nightfall.advancements.reach_night_50.title": "Cincuenta noches",
+  "nightfall.advancements.reach_night_50.description": "Alcanza la noche 50."
 }

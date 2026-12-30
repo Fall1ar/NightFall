@@ -29,6 +29,8 @@ public final class NightfallConfig {
     public boolean enabled = true;
     /** When true, a night only counts if at least one player slept through it. */
     public boolean countOnlyWhenSleeping = false;
+    /** When true, players cannot sleep during a blood moon or boss night. */
+    public boolean preventSleepOnEventNights = true;
 
     /** Bonus max health per night and its cap. */
     public double hpPerNight = 0.5;
@@ -282,6 +284,7 @@ public final class NightfallConfig {
     public void copyFrom(NightfallConfig other) {
         this.enabled = other.enabled;
         this.countOnlyWhenSleeping = other.countOnlyWhenSleeping;
+        this.preventSleepOnEventNights = other.preventSleepOnEventNights;
         this.hpPerNight = other.hpPerNight;
         this.hpCap = other.hpCap;
         this.damagePerNight = other.damagePerNight;

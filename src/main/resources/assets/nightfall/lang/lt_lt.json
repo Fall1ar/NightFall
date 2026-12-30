@@ -54,5 +54,17 @@
   "nightfall.chat.new_record": "New record: %d nights survived!",
   "nightfall.command.details.record": "Record: %d nights",
   "nightfall.command.info.record": "Record: %d",
-  "nightfall.command.reset_record": "Night record wiped"
+  "nightfall.command.reset_record": "Night record wiped",
+  "nightfall.chat.boss_night_tomorrow": "Rytoj boso naktis",
+  "nightfall.sleep.blocked.blood_moon": "Kruvinas mėnulis neleidžia užmigti",
+  "nightfall.sleep.blocked.boss": "Herald of the Long Night netoliese — šiąnakt negalėsi miegoti",
+  "nightfall.bossbar.with_modifier": "%s · %s",
+  "nightfall.advancements.survive_10_nights.title": "Dešimt naktų",
+  "nightfall.advancements.survive_10_nights.description": "Išgyvenk 10 naktų.",
+  "nightfall.advancements.survive_blood_moon.title": "Kruvino mėnulio išgyvenęs",
+  "nightfall.advancements.survive_blood_moon.description": "Išgyvenk kruviną mėnulį.",
+  "nightfall.advancements.kill_herald.title": "Šauklys nugalėtas",
+  "nightfall.advancements.kill_herald.description": "Nugalėk Herald of the Long Night.",
+  "nightfall.advancements.reach_night_50.title": "Penkiasdešimt naktų",
+  "nightfall.advancements.reach_night_50.description": "Pasiek 50-ąją naktį."
 }

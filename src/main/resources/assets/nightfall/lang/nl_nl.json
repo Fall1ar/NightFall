@@ -54,5 +54,17 @@
   "nightfall.chat.new_record": "New record: %d nights survived!",
   "nightfall.command.details.record": "Record: %d nights",
   "nightfall.command.info.record": "Record: %d",
-  "nightfall.command.reset_record": "Night record wiped"
+  "nightfall.command.reset_record": "Night record wiped",
+  "nightfall.chat.boss_night_tomorrow": "Morgen baasnacht",
+  "nightfall.sleep.blocked.blood_moon": "De bloedmaan houdt je wakker",
+  "nightfall.sleep.blocked.boss": "Herald of the Long Night is dichtbij — je kunt vannacht niet slapen",
+  "nightfall.bossbar.with_modifier": "%s · %s",
+  "nightfall.advancements.survive_10_nights.title": "Tien nachten",
+  "nightfall.advancements.survive_10_nights.description": "Overleef 10 nachten.",
+  "nightfall.advancements.survive_blood_moon.title": "Bloedmaan-overlevende",
+  "nightfall.advancements.survive_blood_moon.description": "Overleef een bloedmaan.",
+  "nightfall.advancements.kill_herald.title": "Heraut verslagen",
+  "nightfall.advancements.kill_herald.description": "Versla Herald of the Long Night.",
+  "nightfall.advancements.reach_night_50.title": "Vijftig nachten",
+  "nightfall.advancements.reach_night_50.description": "Bereik nacht 50."
 }

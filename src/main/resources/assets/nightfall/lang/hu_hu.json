@@ -54,5 +54,17 @@
   "nightfall.chat.new_record": "New record: %d nights survived!",
   "nightfall.command.details.record": "Record: %d nights",
   "nightfall.command.info.record": "Record: %d",
-  "nightfall.command.reset_record": "Night record wiped"
+  "nightfall.command.reset_record": "Night record wiped",
+  "nightfall.chat.boss_night_tomorrow": "Holnap főnök-éjszaka",
+  "nightfall.sleep.blocked.blood_moon": "A vérhold ébren tart",
+  "nightfall.sleep.blocked.boss": "Herald of the Long Night a közelben van — ma éjjel nem aludhatsz",
+  "nightfall.bossbar.with_modifier": "%s · %s",
+  "nightfall.advancements.survive_10_nights.title": "Tíz éjszaka",
+  "nightfall.advancements.survive_10_nights.description": "Élj túl 10 éjszakát.",
+  "nightfall.advancements.survive_blood_moon.title": "Vérhold-túlélő",
+  "nightfall.advancements.survive_blood_moon.description": "Élj túl egy vérholdat.",
+  "nightfall.advancements.kill_herald.title": "A hírnök elesett",
+  "nightfall.advancements.kill_herald.description": "Győzd le: Herald of the Long Night.",
+  "nightfall.advancements.reach_night_50.title": "Ötven éjszaka",
+  "nightfall.advancements.reach_night_50.description": "Érj el az 50. éjszakáig."
 }

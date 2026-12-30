@@ -54,5 +54,17 @@
   "nightfall.chat.new_record": "New record: %d nights survived!",
   "nightfall.command.details.record": "Record: %d nights",
   "nightfall.command.info.record": "Record: %d",
-  "nightfall.command.reset_record": "Night record wiped"
+  "nightfall.command.reset_record": "Night record wiped",
+  "nightfall.chat.boss_night_tomorrow": "Rīt bosa nakts",
+  "nightfall.sleep.blocked.blood_moon": "Asins mēness neļauj aizmigt",
+  "nightfall.sleep.blocked.boss": "Herald of the Long Night ir tuvu — šonakt nevarēsi gulēt",
+  "nightfall.bossbar.with_modifier": "%s · %s",
+  "nightfall.advancements.survive_10_nights.title": "Desmit naktis",
+  "nightfall.advancements.survive_10_nights.description": "Izdzīvo 10 naktis.",
+  "nightfall.advancements.survive_blood_moon.title": "Asins mēness pārcietušais",
+  "nightfall.advancements.survive_blood_moon.description": "Pārciet asins mēnesi.",
+  "nightfall.advancements.kill_herald.title": "Vēstnesis sakauts",
+  "nightfall.advancements.kill_herald.description": "Uzveic Herald of the Long Night.",
+  "nightfall.advancements.reach_night_50.title": "Piecdesmit naktis",
+  "nightfall.advancements.reach_night_50.description": "Sasniedz 50. nakti."
 }

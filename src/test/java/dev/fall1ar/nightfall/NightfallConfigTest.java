@@ -14,6 +14,7 @@ class NightfallConfigTest {
     void defaultsMatchDesign() {
         NightfallConfig cfg = new NightfallConfig();
         assertTrue(cfg.enabled);
+        assertTrue(cfg.preventSleepOnEventNights);
         assertEquals(0.5, cfg.hpPerNight);
         assertEquals(20.0, cfg.hpCap);
         assertEquals(0.25, cfg.damagePerNight);
@@ -84,6 +85,7 @@ class NightfallConfigTest {
         NightfallConfig source = new NightfallConfig();
         source.enabled = false;
         source.countOnlyWhenSleeping = true;
+        source.preventSleepOnEventNights = false;
         source.hpPerNight = 1.25;
         source.hpCap = 9.0;
         source.damagePerNight = 0.75;
@@ -112,6 +114,7 @@ class NightfallConfigTest {
 
         assertEquals(false, target.enabled);
         assertEquals(true, target.countOnlyWhenSleeping);
+        assertEquals(false, target.preventSleepOnEventNights);
         assertEquals(1.25, target.hpPerNight);
         assertEquals(9.0, target.hpCap);
         assertEquals(0.75, target.damagePerNight);

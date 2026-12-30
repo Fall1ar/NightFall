@@ -54,5 +54,17 @@
   "nightfall.chat.new_record": "New record: %d nights survived!",
   "nightfall.command.details.record": "Record: %d nights",
   "nightfall.command.info.record": "Record: %d",
-  "nightfall.command.reset_record": "Night record wiped"
+  "nightfall.command.reset_record": "Night record wiped",
+  "nightfall.chat.boss_night_tomorrow": "Sutra je noć šefa",
+  "nightfall.sleep.blocked.blood_moon": "Krvavi mjesec te drži budnim",
+  "nightfall.sleep.blocked.boss": "Herald of the Long Night je blizu — večeras ne možeš spavati",
+  "nightfall.bossbar.with_modifier": "%s · %s",
+  "nightfall.advancements.survive_10_nights.title": "Deset noći",
+  "nightfall.advancements.survive_10_nights.description": "Preživi 10 noći.",
+  "nightfall.advancements.survive_blood_moon.title": "Preživjeli krvavi mjesec",
+  "nightfall.advancements.survive_blood_moon.description": "Preživi krvavi mjesec.",
+  "nightfall.advancements.kill_herald.title": "Glasnik poražen",
+  "nightfall.advancements.kill_herald.description": "Pobijedi Herald of the Long Night.",
+  "nightfall.advancements.reach_night_50.title": "Pedeset noći",
+  "nightfall.advancements.reach_night_50.description": "Dostigni noć 50."
 }

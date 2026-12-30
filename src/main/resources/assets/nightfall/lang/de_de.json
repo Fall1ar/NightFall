@@ -54,5 +54,17 @@
   "nightfall.chat.new_record": "Neuer Rekord: %d Nächte überlebt!",
   "nightfall.command.details.record": "Rekord: %d Nächte",
   "nightfall.command.info.record": "Rekord: %d",
-  "nightfall.command.reset_record": "Nächte-Rekord gelöscht"
+  "nightfall.command.reset_record": "Nächte-Rekord gelöscht",
+  "nightfall.chat.boss_night_tomorrow": "Morgen ist Bossnacht",
+  "nightfall.sleep.blocked.blood_moon": "Der Blutmond hält dich wach",
+  "nightfall.sleep.blocked.boss": "Herold der langen Nacht ist nah — du kannst heute Nacht nicht schlafen",
+  "nightfall.bossbar.with_modifier": "%s · %s",
+  "nightfall.advancements.survive_10_nights.title": "Zehn Nächte",
+  "nightfall.advancements.survive_10_nights.description": "Überlebe 10 Nächte.",
+  "nightfall.advancements.survive_blood_moon.title": "Blutmond-Überlebender",
+  "nightfall.advancements.survive_blood_moon.description": "Überlebe einen Blutmond.",
+  "nightfall.advancements.kill_herald.title": "Herold besiegt",
+  "nightfall.advancements.kill_herald.description": "Besiege Herold der langen Nacht.",
+  "nightfall.advancements.reach_night_50.title": "Fünfzig Nächte",
+  "nightfall.advancements.reach_night_50.description": "Erreiche Nacht 50."
 }

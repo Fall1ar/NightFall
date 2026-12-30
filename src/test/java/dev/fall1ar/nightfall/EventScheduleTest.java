@@ -70,4 +70,17 @@ class EventScheduleTest {
         assertEquals(6, DifficultyCurve.nextEliteNight(5, cfg));
         assertEquals(14, DifficultyCurve.nextBloodMoonNight(10, cfg));
     }
+
+    @Test
+    void eventNightsAreBloodMoonsOrBossNights() {
+        NightfallConfig cfg = new NightfallConfig();
+        assertFalse(DifficultyCurve.isEventNight(0, cfg));
+        assertFalse(DifficultyCurve.isEventNight(5, cfg));
+        assertTrue(DifficultyCurve.isEventNight(10, cfg));
+        assertTrue(DifficultyCurve.isEventNight(25, cfg));
+        cfg.bloodMoonEnabled = false;
+        cfg.bossNightEnabled = false;
+        assertFalse(DifficultyCurve.isEventNight(10, cfg));
+        assertFalse(DifficultyCurve.isEventNight(25, cfg));
+    }
 }

@@ -54,5 +54,17 @@
   "nightfall.chat.new_record": "Nouveau record : %d nuits survécues !",
   "nightfall.command.details.record": "Record : %d nuits",
   "nightfall.command.info.record": "Record : %d",
-  "nightfall.command.reset_record": "Record de nuits effacé"
+  "nightfall.command.reset_record": "Record de nuits effacé",
+  "nightfall.chat.boss_night_tomorrow": "Nuit de boss demain",
+  "nightfall.sleep.blocked.blood_moon": "La lune de sang te tient éveillé",
+  "nightfall.sleep.blocked.boss": "Héraut de la Longue Nuit est proche — tu ne peux pas dormir cette nuit",
+  "nightfall.bossbar.with_modifier": "%s · %s",
+  "nightfall.advancements.survive_10_nights.title": "Dix nuits",
+  "nightfall.advancements.survive_10_nights.description": "Survis 10 nuits.",
+  "nightfall.advancements.survive_blood_moon.title": "Survivant de la lune de sang",
+  "nightfall.advancements.survive_blood_moon.description": "Survis à une lune de sang.",
+  "nightfall.advancements.kill_herald.title": "Héraut vaincu",
+  "nightfall.advancements.kill_herald.description": "Terrasse Héraut de la Longue Nuit.",
+  "nightfall.advancements.reach_night_50.title": "Cinquante nuits",
+  "nightfall.advancements.reach_night_50.description": "Atteins la nuit 50."
 }

@@ -54,5 +54,17 @@
   "nightfall.chat.new_record": "New record: %d nights survived!",
   "nightfall.command.details.record": "Record: %d nights",
   "nightfall.command.info.record": "Record: %d",
-  "nightfall.command.reset_record": "Night record wiped"
+  "nightfall.command.reset_record": "Night record wiped",
+  "nightfall.chat.boss_night_tomorrow": "Malam bos esok",
+  "nightfall.sleep.blocked.blood_moon": "Bulan Darah menghalang anda tidur",
+  "nightfall.sleep.blocked.boss": "Herald of the Long Night sudah dekat — anda tidak boleh tidur malam ini",
+  "nightfall.bossbar.with_modifier": "%s · %s",
+  "nightfall.advancements.survive_10_nights.title": "Sepuluh Malam",
+  "nightfall.advancements.survive_10_nights.description": "Bertahan 10 malam.",
+  "nightfall.advancements.survive_blood_moon.title": "Penyelamat Bulan Darah",
+  "nightfall.advancements.survive_blood_moon.description": "Bertahan daripada bulan darah.",
+  "nightfall.advancements.kill_herald.title": "Herald Tewas",
+  "nightfall.advancements.kill_herald.description": "Kalahkan Herald of the Long Night.",
+  "nightfall.advancements.reach_night_50.title": "Lima Puluh Malam",
+  "nightfall.advancements.reach_night_50.description": "Capai malam 50."
 }

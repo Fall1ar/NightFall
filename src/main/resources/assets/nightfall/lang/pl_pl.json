@@ -54,5 +54,17 @@
   "nightfall.chat.new_record": "Nowy rekord: przetrwane noce — %d!",
   "nightfall.command.details.record": "Rekord: %d nocy",
   "nightfall.command.info.record": "Rekord: %d",
-  "nightfall.command.reset_record": "Rekord nocy wymazany"
+  "nightfall.command.reset_record": "Rekord nocy wymazany",
+  "nightfall.chat.boss_night_tomorrow": "Jutro noc bossa",
+  "nightfall.sleep.blocked.blood_moon": "Krwawy księżyc nie pozwala zasnąć",
+  "nightfall.sleep.blocked.boss": "Herold Długiej Nocy jest blisko — tej nocy nie możesz spać",
+  "nightfall.bossbar.with_modifier": "%s · %s",
+  "nightfall.advancements.survive_10_nights.title": "Dziesięć nocy",
+  "nightfall.advancements.survive_10_nights.description": "Przetrwaj 10 nocy.",
+  "nightfall.advancements.survive_blood_moon.title": "Ocalony z krwawego księżyca",
+  "nightfall.advancements.survive_blood_moon.description": "Przetrwaj krwawy księżyc.",
+  "nightfall.advancements.kill_herald.title": "Herold pokonany",
+  "nightfall.advancements.kill_herald.description": "Pokonaj: Herold Długiej Nocy.",
+  "nightfall.advancements.reach_night_50.title": "Pięćdziesiąt nocy",
+  "nightfall.advancements.reach_night_50.description": "Dotrzyj do nocy 50."
 }

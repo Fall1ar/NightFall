@@ -2,6 +2,31 @@
 
 All notable changes to Nightfall are documented here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses [Semantic Versioning](https://semver.org/).
 
+## [1.8.0] - 2026-12-30
+
+### Added
+
+- Config option `preventSleepOnEventNights` (default `true`): players cannot sleep during blood moon or boss nights, so the night cannot be skipped. The bed shows a short action-bar message in the player's language; set it to `false` to allow sleeping again.
+- Boss night warning the night before: `Boss night tomorrow` is sent at sunset the evening before a boss night, alongside the existing blood moon warning.
+- Four advancements: **Ten Nights** (survive 10 nights), **Blood Moon Survivor** (survive a blood moon), **Herald Slain** (kill the Herald of the Long Night) and **Fifty Nights** (reach night 50). Titles and descriptions are translated in all 43 bundled languages.
+- The night's modifier is now shown in the boss bar text, so players joining mid-night can see it without opening `/nightinfo`.
+- New message keys localized in all 43 bundled languages: boss night warning, blocked-sleep messages, boss bar modifier text and advancement titles/descriptions.
+- Unit tests for event-night detection, the new config option, advancement data files and advancement translations.
+
+### Fixed
+
+- Sleeping through a blood moon or boss night no longer skips the event: sleeping is blocked during event nights by default, and the night still counts as survived only through normal play.
+- README no longer claims the client needs nothing installed and sees everything: gameplay, chat, boss bar and commands are server-side, while the fog and darkness visual overlays (and localized advancement names) require Nightfall on the client.
+
+### Changed
+
+- README features, boss bar, sleeping, advancements, configuration and compatibility sections updated for 1.8.0.
+- `docs/PORTING.md` support matrix updated for 1.8.0.
+
+### Notes
+
+- This release ships the Fabric 26.4.1 jar only. The NeoForge 26.4.1 port and the Fabric/NeoForge 1.21.1 backport (and 1.20.1 after that) are still tracked in issue #14; see `docs/PORTING.md` for the current blockers.
+
 ## [1.7.1] - 2026-12-30
 
 ### Fixed

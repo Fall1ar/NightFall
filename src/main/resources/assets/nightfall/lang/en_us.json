@@ -54,5 +54,17 @@
   "nightfall.profile.chill": "Chill",
   "nightfall.profile.normal": "Normal",
   "nightfall.profile.hardcore": "Hardcore",
-  "nightfall.profile.custom": "Custom"
+  "nightfall.profile.custom": "Custom",
+  "nightfall.chat.boss_night_tomorrow": "Boss night tomorrow",
+  "nightfall.sleep.blocked.blood_moon": "The blood moon keeps you awake",
+  "nightfall.sleep.blocked.boss": "Herald of the Long Night is near — you cannot sleep tonight",
+  "nightfall.bossbar.with_modifier": "%s · %s",
+  "nightfall.advancements.survive_10_nights.title": "Ten Nights",
+  "nightfall.advancements.survive_10_nights.description": "Survive 10 nights.",
+  "nightfall.advancements.survive_blood_moon.title": "Blood Moon Survivor",
+  "nightfall.advancements.survive_blood_moon.description": "Survive a blood moon.",
+  "nightfall.advancements.kill_herald.title": "Herald Slain",
+  "nightfall.advancements.kill_herald.description": "Slay Herald of the Long Night.",
+  "nightfall.advancements.reach_night_50.title": "Fifty Nights",
+  "nightfall.advancements.reach_night_50.description": "Reach night 50."
 }

@@ -54,5 +54,17 @@
   "nightfall.chat.new_record": "Жаңа рекорд: өткерілген түндер — %d!",
   "nightfall.command.details.record": "Рекорд: %d түн",
   "nightfall.command.info.record": "Рекорд: %d",
-  "nightfall.command.reset_record": "Түн рекорды қалпына келтірілді"
+  "nightfall.command.reset_record": "Түн рекорды қалпына келтірілді",
+  "nightfall.chat.boss_night_tomorrow": "Ертең босс түні",
+  "nightfall.sleep.blocked.blood_moon": "Қанды ай ұйықтауға мүмкіндік бермейді",
+  "nightfall.sleep.blocked.boss": "Ұзақ түннің жаршысы жақын — бүгін түнде ұйықтай алмайсың",
+  "nightfall.bossbar.with_modifier": "%s · %s",
+  "nightfall.advancements.survive_10_nights.title": "Он түн",
+  "nightfall.advancements.survive_10_nights.description": "10 түннен аман өт.",
+  "nightfall.advancements.survive_blood_moon.title": "Қанды айдан аман қалған",
+  "nightfall.advancements.survive_blood_moon.description": "Қанды айдан аман өт.",
+  "nightfall.advancements.kill_herald.title": "Жаршы жеңілді",
+  "nightfall.advancements.kill_herald.description": "Ұзақ түннің жаршысы-ты жең.",
+  "nightfall.advancements.reach_night_50.title": "Елу түн",
+  "nightfall.advancements.reach_night_50.description": "50-түнге жет."
 }

@@ -54,5 +54,17 @@
   "nightfall.chat.new_record": "新纪录：已生存 %d 个夜晚！",
   "nightfall.command.details.record": "纪录：%d 个夜晚",
   "nightfall.command.info.record": "纪录：%d",
-  "nightfall.command.reset_record": "夜晚纪录已清除"
+  "nightfall.command.reset_record": "夜晚纪录已清除",
+  "nightfall.chat.boss_night_tomorrow": "明晚是首领之夜",
+  "nightfall.sleep.blocked.blood_moon": "血月让你无法入睡",
+  "nightfall.sleep.blocked.boss": "长夜先驱就在附近——今晚你无法入睡",
+  "nightfall.bossbar.with_modifier": "%s · %s",
+  "nightfall.advancements.survive_10_nights.title": "十个夜晚",
+  "nightfall.advancements.survive_10_nights.description": "存活 10 个夜晚。",
+  "nightfall.advancements.survive_blood_moon.title": "血月幸存者",
+  "nightfall.advancements.survive_blood_moon.description": "在血月中存活。",
+  "nightfall.advancements.kill_herald.title": "击败先驱",
+  "nightfall.advancements.kill_herald.description": "击败长夜先驱。",
+  "nightfall.advancements.reach_night_50.title": "五十个夜晚",
+  "nightfall.advancements.reach_night_50.description": "到达第 50 夜。"
 }
