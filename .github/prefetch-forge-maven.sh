@@ -10,7 +10,8 @@ set -euo pipefail
 
 DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 MANIFEST="$DIR/forge-1.20.1-maven.txt"
-MAVENIZER_CACHE="${MAVENIZER_CACHE:-${GRADLE_USER_HOME:-$HOME/.gradle}/caches/minecraftforge/forgegradle/mavenizer/caches/maven}"
+GRADLE_HOME="${GRADLE_USER_HOME:-$HOME/.gradle}"
+MAVENIZER_CACHE="${MAVENIZER_CACHE:-$GRADLE_HOME/caches/minecraftforge/forgegradle/mavenizer/caches/maven}"
 LOCAL_REPO="${LOCAL_REPO:?LOCAL_REPO must point to the local Maven repository directory}"
 
 FORGE_URL="https://maven.minecraftforge.net/"
@@ -83,13 +84,39 @@ fetch_pom() {
     echo "no pom for $repo/$path"
 }
 
-export MAVENIZER_CACHE LOCAL_REPO FORGE_URL MOJANG_URL CENTRAL_URL
-export -f base_url fetch_artifact stage_artifact fetch_pom
+# ForgeGradle downloads its own tool jars (mavenizer, renamer) with the same
+# 5 second timeout, so place them in its tools cache ahead of time.
+fetch_tool() {
+    local subdir="$1" name="$2" path="$3" dest_dir dest url hash tmp
+    dest_dir="$GRADLE_HOME/caches/minecraftforge/$subdir"
+    dest="$dest_dir/$name"
+    url="$FORGE_URL$path"
+    if [ -s "$dest" ] && [ -s "$dest.cache" ]; then
+        return 0
+    fi
+    mkdir -p "$dest_dir"
+    tmp="$dest.part.$$"
+    curl -fsSL --retry 8 --retry-all-errors --retry-delay 3 \
+        --connect-timeout 30 --max-time 600 -o "$tmp" "$url"
+    mv "$tmp" "$dest"
+    hash="$(printf '%s' "$url" | sha1sum | cut -d' ' -f1)"
+    printf 'url=%s\n' "$hash" > "$dest.cache"
+    echo "tool $subdir/$name"
+}
+
+export GRADLE_HOME MAVENIZER_CACHE LOCAL_REPO FORGE_URL MOJANG_URL CENTRAL_URL
+export -f base_url fetch_artifact stage_artifact fetch_pom fetch_tool
 
 # 1. Seed ForgeGradle's mavenizer cache so it finds these files locally.
 xargs -P 8 -n 2 bash -c 'fetch_artifact "$1" "$2"' _ < "$MANIFEST"
 
-# 2. Stage every artifact plus its POM in a local Maven repository for Gradle.
+# 2. Seed ForgeGradle's tools cache (mavenizer and renamer).
+fetch_tool "forgegradle/tools" "minecraft-mavenizer-0.5.21.jar" \
+    "net/minecraftforge/minecraft-mavenizer/0.5.21/minecraft-mavenizer-0.5.21.jar"
+fetch_tool "renamer/tools" "renamer-2.2.3-all.jar" \
+    "net/minecraftforge/renamer/2.2.3/renamer-2.2.3-all.jar"
+
+# 3. Stage every artifact plus its POM in a local Maven repository for Gradle.
 UNIQUE="$(mktemp)"
 trap 'rm -f "$UNIQUE"' EXIT
 awk '!seen[$2]++ {print $1, $2}' "$MANIFEST" | sort -k2 > "$UNIQUE"
