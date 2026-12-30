@@ -65,7 +65,7 @@ One behavioural note on Fabric 1.21.1: Fabric API 1.21.1 has no `EntityLoadData`
 
 ## What is still open: 1.20.1
 
-The 1.20.1 backport (Legacy Fabric and Forge) is not part of 1.8.1 and stays tracked in issue #14. It is a third source fork, not a build flag, because the API gap is larger than between 26.4.1 and 1.21.1:
+The 1.20.1 backport (Legacy Fabric and Forge) is not part of 1.8.1 and stays tracked in issue #15 (with #14 open until it lands). It is a third source fork, not a build flag, because the API gap is larger than between 26.4.1 and 1.21.1:
 
 - Networking: 1.20.1 Fabric API has no `CustomPacketPayload`/`PayloadTypeRegistry`; packets use `FabricPacket`/`PacketByteBuf`, and Forge uses `SimpleChannel`.
 - Items: no `DataComponents`; item names, glint and enchantments use NBT tags and `EnchantmentHelper`.

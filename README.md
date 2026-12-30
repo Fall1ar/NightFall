@@ -233,7 +233,7 @@ Regional variants map to the closest bundled language (for example `en_gb` → `
 | 1.21.1 | Fabric | Supported since 1.8.1 (Java 21) | `nightfall-<version>-fabric-1.21.1.jar` |
 | 1.21.1 | NeoForge | Supported since 1.8.1 (NeoForge 21.1.269, Java 21) | `nightfall-<version>-neoforge-1.21.1.jar` |
 | 1.21.1 | Forge | Not planned | — |
-| 1.20.1 | Legacy Fabric / Forge | Not built yet — needs a separate 1.20.1 source fork; tracked in issue #14 | — |
+| 1.20.1 | Legacy Fabric / Forge | Not built yet — needs a separate 1.20.1 source fork; tracked in issue #15, with #14 open until it lands | — |
 
 Each loader/version pair ships its own jar and needs its own game-version tags on Modrinth and CurseForge. See [docs/PORTING.md](docs/PORTING.md) for how the ports are organised and what is still open.
 
