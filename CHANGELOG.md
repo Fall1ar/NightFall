@@ -6,15 +6,20 @@ All notable changes to Nightfall are documented here. The format follows [Keep a
 - NeoForge 26.4.1 support: `nightfall-1.8.1-neoforge-26.4.1.jar`, built with ModDevGradle against NeoForge 26.4.1.7-beta and Java 25.
 - Fabric 1.21.1 support: `nightfall-1.8.1-fabric-1.21.1.jar`, a separate source fork for Minecraft 1.21.1 and Java 21.
 - NeoForge 1.21.1 support: `nightfall-1.8.1-neoforge-1.21.1.jar`, sharing the 1.21.1 source fork and built against NeoForge 21.1.269 and Java 21.
-- Each loader/version pair is its own Gradle project (`neoforge-26.4.1/`, `fabric-1.21.1/`, `neoforge-1.21.1/`), with its own jar, its own CI job and its own row in the README support table.
-- NeoForge jars ship `META-INF/neoforge.mods.toml`; Fabric jars keep `fabric.mod.json`.
+- Fabric 1.20.1 support: `nightfall-1.8.1-fabric-1.20.1.jar`, a separate source fork for Minecraft 1.20.1 and Java 17 (Fabric Loader 0.16.14, Fabric API 0.92.13+1.20.1).
+- Forge 1.20.1 support: `nightfall-1.8.1-forge-1.20.1.jar`, sharing the 1.20.1 source fork and built with ForgeGradle 7 against Forge 47.4.32 and a Java 17 toolchain.
+- Each loader/version pair is its own Gradle project (`neoforge-26.4.1/`, `fabric-1.21.1/`, `neoforge-1.21.1/`, `fabric-1.20.1/`, `forge-1.20.1/`), with its own jar, its own CI job and its own row in the README support table.
+- NeoForge jars ship `META-INF/neoforge.mods.toml`, the Forge jar ships `META-INF/mods.toml`, and Fabric jars keep `fabric.mod.json`.
 ### Changed
 - The shared 26.4.1 code is now loader-agnostic: `NightfallMod` no longer implements a Fabric entry point, the Fabric API wiring lives in `dev.fall1ar.nightfall.fabric.FabricEntrypoint` and the client packet receiver in `FabricClientEntrypoint`; NeoForge uses `NeoForgeEntrypoint` and `NeoForgeClientEntrypoint`.
 - 1.21.1 API differences handled in the fork: `ResourceLocation` instead of `Identifier`, `MobSpawnType`/`EntityType`, `StringArgumentType` commands, `SavedData.Factory`, `getDayTime()`, `ServerBossEvent(Component, ...)`, the 1.21.1 fog renderer and the 1.21.1 sleep hook.
-- README support table, installation and building sections now cover Fabric and NeoForge on 26.4.1 and 1.21.1; `docs/PORTING.md` rewritten with what actually shipped and what is still open.
-- GitHub Actions builds and releases each loader/version target in its own job and attaches all four jars.
+- 1.20.1 API differences handled in the fork: `PacketByteBuf` networking on Fabric and a `SimpleChannel` message on Forge, NBT-based item names, glint and enchantments instead of `DataComponents`, public `ResourceLocation` constructors, UUID attribute modifiers, `getDataStorage().computeIfAbsent(...)` for saved data, `data/nightfall/advancements/` JSON, `pack_format` 15 and `JAVA_17` mixin configs. The shared sleep-block logic now lives in `NightEventHandler.blockSleepOnEventNight`, called by the Fabric mixin and the Forge event.
+- README support table, installation and building sections now cover Fabric and NeoForge on 26.4.1 and 1.21.1, and Fabric and Forge on 1.20.1; `docs/PORTING.md` rewritten with what actually shipped, the 1.20.1 differences and the Forge event mapping.
+- GitHub Actions builds and releases each of the six loader/version targets in its own job and attaches all six mod jars (plus their sources jars).
 ### Notes
-- The 1.20.1 backport (Legacy Fabric and Forge) is not part of 1.8.1. It needs a third source fork against the 1.20.1 API (no `CustomPacketPayload` networking, no `DataComponents`, public `ResourceLocation` constructors, plural `advancements` data folder) plus a Legacy Fabric API and a ForgeGradle build; issue #14 stays open for it.
+- On Minecraft 1.20.1 the server cannot read a player's client language, so `language: "auto"` uses English there; set `language` in `config/nightfall.json` to force one of the 43 bundled languages for chat, boss bar, command feedback and entity nameplates.
+- The Forge 1.20.1 jar ships no mixins: sleep blocking, blood-moon sun immunity, the `darkness` spawn rule and the fog visuals are wired through Forge events (`PlayerSleepInBedEvent`, `LivingAttackEvent`, `MobSpawnEvent.SpawnPlacementCheck`/`PositionCheck`, `ViewportEvent.RenderFog`). Blood-moon mobs on Forge ignore attacker-less burning damage while it is daytime and they can see the sky; flames still render. The Forge jar is reobfuscated to SRG by ForgeGradle's renamer.
+- The Fabric 1.20.1 project runs Gradle on JDK 21 because Fabric Loom 1.11 requires it, and compiles to Java 17; the Forge 1.20.1 project uses a Java 17 toolchain.
 - On Fabric 1.21.1, Fabric API has no "loaded from disk" flag, so Nightfall approximates it from the entity's age (entities loaded from a saved chunk already have a non-zero age); the gameplay effect is unchanged except for the first tick after a chunk loads.
 
 ## [1.8.0] - 2026-12-30

@@ -2,14 +2,15 @@
 
 [![Build](https://github.com/Fall1ar/nightfall/actions/workflows/build.yml/badge.svg)](https://github.com/Fall1ar/nightfall/actions/workflows/build.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
-![Minecraft](https://img.shields.io/badge/Minecraft-26.4.1%20%7C%201.21.1-62b47a)
+![Minecraft](https://img.shields.io/badge/Minecraft-26.4.1%20%7C%201.21.1%20%7C%201.20.1-62b47a)
 ![Fabric](https://img.shields.io/badge/loader-Fabric-dbb86b)
 ![NeoForge](https://img.shields.io/badge/loader-NeoForge-e07b3c)
-![Java](https://img.shields.io/badge/Java-25%20%7C%2021-orange)
+![Forge](https://img.shields.io/badge/loader-Forge-1f4e79)
+![Java](https://img.shields.io/badge/Java-25%20%7C%2021%20%7C%2017-orange)
 
 **Every survived night makes hostile mobs a little stronger. Day stays vanilla.**
 
-Nightfall is a lightweight mod for Minecraft Java Edition with server-side gameplay and a small optional client side for visuals. It ships for Fabric and NeoForge on 26.4.1 (Java 25) and 1.21.1 (Java 21). Each night you survive raises the health, damage and speed of newly spawned hostile mobs along a clear, capped curve. Every night brings its own modifier, every fifth night is an elite night, every tenth night is a blood moon, and the game tells you exactly what is coming.
+Nightfall is a lightweight mod for Minecraft Java Edition with server-side gameplay and a small optional client side for visuals. It ships for Fabric and NeoForge on 26.4.1 (Java 25) and 1.21.1 (Java 21), and for Fabric and Forge on 1.20.1 (Java 17). Each night you survive raises the health, damage and speed of newly spawned hostile mobs along a clear, capped curve. Every night brings its own modifier, every fifth night is an elite night, every tenth night is a blood moon, and the game tells you exactly what is coming.
 
 ## Features
 
@@ -26,7 +27,7 @@ Nightfall is a lightweight mod for Minecraft Java Edition with server-side gamep
 - **Per-player boss bar** showing the current night, tonight's modifier and how much of it is left.
 - **Minimal chat messages** at sunset, with a warning the night before a blood moon or a boss night.
 - **Event nights cannot be skipped**: sleeping is blocked during blood moons and boss nights by default (`preventSleepOnEventNights`).
-- **Localized in 43 languages**: chat, boss bar and command feedback follow each player's Minecraft language setting, with English fallback.
+- **Localized in 43 languages**: chat, boss bar and command feedback follow each player's Minecraft language setting, with English fallback. On 1.20.1 the server cannot read the client language, so `language` in the config chooses the language there.
 - **Server-side gameplay, optional client visuals**: install it on the server; vanilla clients can join and get the full difficulty curve, events, rewards, chat, boss bar and commands. Installing Nightfall on the client adds the fog and darkness visual overlays and localized advancement names.
 - **Configurable**: every mechanic has a toggle and tunable values in `config/nightfall.json`.
 - **Stable API** for other mods and command blocks via `NightfallApi`.
@@ -41,8 +42,10 @@ Pick the jar that matches your Minecraft version and loader. Every jar follows t
 | 26.4.1 | NeoForge | `nightfall-<version>-neoforge-26.4.1.jar` | NeoForge 26.4.1.7-beta or newer, Java 25 |
 | 1.21.1 | Fabric | `nightfall-<version>-fabric-1.21.1.jar` | Fabric Loader 0.16.14+, Fabric API 0.116.19+1.21.1, Java 21 |
 | 1.21.1 | NeoForge | `nightfall-<version>-neoforge-1.21.1.jar` | NeoForge 21.1.269 or newer, Java 21 |
+| 1.20.1 | Fabric | `nightfall-<version>-fabric-1.20.1.jar` | Fabric Loader 0.16.14+, Fabric API 0.92.13+1.20.1, Java 17 |
+| 1.20.1 | Forge | `nightfall-<version>-forge-1.20.1.jar` | Forge 47.4.32 or newer for 1.20.1, Java 17 |
 
-1. Install Fabric Loader or NeoForge for your Minecraft version on your server (and client, if you play singleplayer).
+1. Install Fabric Loader, NeoForge or Forge for your Minecraft version on your server (and client, if you play singleplayer).
 2. Put the matching Nightfall jar into the `mods/` folder; on Fabric, add [Fabric API](https://modrinth.com/mod/fabric-api) as well.
 3. Start the game or server. The config file is created at `config/nightfall.json`.
 
@@ -211,14 +214,14 @@ The required permission level for administrative commands is set by `commandPerm
 - `eliteLootChance`: chance (0–1) that an elite drops bonus loot on death.
 - `bloodMoonSurvivorBuffSeconds`: length of the Regeneration + Absorption buff after surviving a blood moon (0 disables it).
 - `allowedModifiers`: modifier ids that may be picked (`fog`, `darkness`, `swift`, `swarm`, `armored`); an empty list allows all of them.
-- `language`: `"auto"` follows each player's Minecraft language. Set a language code such as `"en_us"` to force one language for all server-side messages and entity nameplates.
+- `language`: `"auto"` follows each player's Minecraft language. Set a language code such as `"en_us"` to force one language for all server-side messages and entity nameplates. On Minecraft 1.20.1 the server cannot read a player's client language, so `"auto"` falls back to English there and setting a language code is the way to pick one.
 - `excludedEntities`: entity ids that never receive bonuses or elite status. The Ender Dragon and Wither are always excluded in code as well.
 - `defaultProfile`: profile applied when the config file is first created (default `normal`). Changing it later does not touch existing values; use `/nightprofile` for that.
 - `profiles`: named presets used by `/nightprofile`. The three built-in names are always available even if you remove them from the file; keys are lowercased, and out-of-range values are clamped like the main options.
 
 ## Languages
 
-Chat announcements, the boss bar and command feedback are sent in the player's own Minecraft language, resolved server-side from the mod jar. Advancement titles and descriptions use the same language files on the client. Unknown or unsupported languages fall back to English.
+Chat announcements, the boss bar and command feedback are sent in the player's own Minecraft language, resolved server-side from the mod jar. Advancement titles and descriptions use the same language files on the client. Unknown or unsupported languages fall back to English. Minecraft 1.20.1 has no server-side API for a player's client language, so on the 1.20.1 jars `language: "auto"` uses English; set `language` in the config to force one of the bundled languages there.
 
 Bundled languages (43): English (`en_us`), Russian (`ru_ru`), Ukrainian (`uk_ua`), Belarusian (`be_by`), Spanish (`es_es`), Chinese Simplified (`zh_cn`), Chinese Traditional (`zh_tw`), Japanese (`ja_jp`), Korean (`ko_kr`), German (`de_de`), French (`fr_fr`), Italian (`it_it`), Portuguese (`pt_br`), Dutch (`nl_nl`), Swedish (`sv_se`), Danish (`da_dk`), Norwegian (`nb_no`), Finnish (`fi_fi`), Polish (`pl_pl`), Czech (`cs_cz`), Slovak (`sk_sk`), Hungarian (`hu_hu`), Romanian (`ro_ro`), Bulgarian (`bg_bg`), Greek (`el_gr`), Turkish (`tr_tr`), Arabic (`ar_sa`), Hebrew (`he_il`), Hindi (`hi_in`), Indonesian (`id_id`), Vietnamese (`vi_vn`), Thai (`th_th`), Malay (`ms_my`), Kazakh (`kk_kz`), Uzbek (`uz_uz`), Georgian (`ka_ge`), Persian (`fa_ir`), Croatian (`hr_hr`), Serbian (`sr_rs`), Lithuanian (`lt_lt`), Latvian (`lv_lv`), Estonian (`et_ee`), Slovenian (`sl_si`).
 
@@ -233,14 +236,15 @@ Regional variants map to the closest bundled language (for example `en_gb` → `
 | 1.21.1 | Fabric | Supported since 1.8.1 (Java 21) | `nightfall-<version>-fabric-1.21.1.jar` |
 | 1.21.1 | NeoForge | Supported since 1.8.1 (NeoForge 21.1.269, Java 21) | `nightfall-<version>-neoforge-1.21.1.jar` |
 | 1.21.1 | Forge | Not planned | — |
-| 1.20.1 | Legacy Fabric / Forge | Not built yet — needs a separate 1.20.1 source fork; tracked in issue #15, with #14 open until it lands | — |
+| 1.20.1 | Fabric | Supported since 1.8.1 (Fabric Loader 0.16.14, Fabric API 0.92.13+1.20.1, Java 17) | `nightfall-<version>-fabric-1.20.1.jar` |
+| 1.20.1 | Forge | Supported since 1.8.1 (Forge 47.4.32, Java 17) | `nightfall-<version>-forge-1.20.1.jar` |
 
-Each loader/version pair ships its own jar and needs its own game-version tags on Modrinth and CurseForge. See [docs/PORTING.md](docs/PORTING.md) for how the ports are organised and what is still open.
+Each loader/version pair ships its own jar and needs its own game-version tags on Modrinth and CurseForge. See [docs/PORTING.md](docs/PORTING.md) for how the ports are organised.
 
 - Affects any hostile mob that uses standard attack damage and movement speed attributes, including modded mobs.
 - Never affects passive mobs or bosses; add modded bosses to `excludedEntities`.
 - Works in multiplayer; state is stored per world and messages are per player.
-- No mixins are required for difficulty scaling. Small mixins make blood-moon mobs immune to sunlight, let the `darkness` modifier ignore sky light and block sleep on event nights; a client-only mixin draws the `fog` and `darkness` visuals.
+- No mixins are required for difficulty scaling. On Fabric and NeoForge, small mixins make blood-moon mobs immune to sunlight, let the `darkness` modifier ignore sky light and block sleep on event nights, and a client-only mixin draws the `fog` and `darkness` visuals. The Forge 1.20.1 jar ships no mixins: the same behaviours are wired through Forge events (cancelling daylight burning damage, a spawn placement/position check, the sleep-in-bed event and the viewport fog event).
 
 ## API
 
@@ -261,7 +265,7 @@ See [docs/API.md](docs/API.md) for the full list of methods.
 
 ## Building
 
-Each loader/version pair is its own Gradle project. The 26.4.1 targets use Java 25; the 1.21.1 targets use Java 21.
+Each loader/version pair is its own Gradle project. The 26.4.1 targets use Java 25 and the 1.21.1 targets use Java 21. The 1.20.1 targets compile to Java 17; the Fabric 1.20.1 project runs Gradle on JDK 21 because Fabric Loom 1.11 requires it.
 
 ```bash
 # Fabric 26.4.1 (root project, Java 25)
@@ -278,9 +282,15 @@ Each loader/version pair is its own Gradle project. The 26.4.1 targets use Java 
 
 # NeoForge 1.21.1 (Java 21, shares the 1.21.1 source fork)
 ./gradlew -p neoforge-1.21.1 build
+
+# Fabric 1.20.1 (Java 21 runtime for Gradle/Loom, compiles to Java 17)
+./gradlew -p fabric-1.20.1 build
+
+# Forge 1.20.1 (Java 17, shares the 1.20.1 source fork)
+./gradlew -p forge-1.20.1 build
 ```
 
-The root project holds the loader-agnostic 26.4.1 code plus the Fabric entry point (`dev.fall1ar.nightfall.fabric`); `neoforge-26.4.1/` compiles the same sources with a NeoForge entry point. `fabric-1.21.1/` is the 1.21.1 source fork, and `neoforge-1.21.1/` compiles that fork with a NeoForge entry point. Each project runs the same JUnit suite.
+The root project holds the loader-agnostic 26.4.1 code plus the Fabric entry point (`dev.fall1ar.nightfall.fabric`); `neoforge-26.4.1/` compiles the same sources with a NeoForge entry point. `fabric-1.21.1/` is the 1.21.1 source fork, and `neoforge-1.21.1/` compiles that fork with a NeoForge entry point. `fabric-1.20.1/` is the 1.20.1 source fork, and `forge-1.20.1/` compiles that fork with a Forge entry point and ForgeGradle. Each project runs the same JUnit suite.
 
 ## Documentation
 
