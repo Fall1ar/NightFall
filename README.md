@@ -9,8 +9,7 @@
 ![Java](https://img.shields.io/badge/Java-25%20%7C%2021%20%7C%2017-orange)
 
 **Every survived night makes hostile mobs a little stronger. Day stays vanilla.**
-
-Nightfall is a lightweight mod for Minecraft Java Edition with server-side gameplay and a small optional client side for visuals. It ships for Fabric and NeoForge on 26.4.1 (Java 25) and 1.21.1 (Java 21), and for Fabric and Forge on 1.20.1 (Java 17). Each night you survive raises the health, damage and speed of newly spawned hostile mobs along a clear, capped curve. Every night brings its own modifier, every fifth night is an elite night, every tenth night is a blood moon, and the game tells you exactly what is coming.
+Nightfall is a lightweight mod for Minecraft Java Edition with server-side gameplay and a small optional client side for visuals. Each night you survive raises the health, damage and speed of newly spawned hostile mobs along a clear, capped curve. Every night brings its own modifier, every fifth night is an elite night, every tenth night is a blood moon, and the game tells you exactly what is coming. The exact Minecraft versions, loaders and Java requirements are in the table under [Installation](#installation).
 
 ## Features
 
